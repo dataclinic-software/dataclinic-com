@@ -65,6 +65,8 @@ HOME = page("/", "Data Recovery Software for Windows — See Your Files Before Y
 <span class="pill free">Completely free</span></div></a>
 <a class="prod wide" href="/drive-health-check/"><div><h3>Drive Health Check <span class="pill">New: Drive Health Monitor</span></h3><p>Is a drive about to fail? Checks every hard drive, SSD and USB drive in your PC and gives a plain verdict. Never writes to a drive.</p>
 <span class="pill free">Completely free</span></div></a>
+<a class="prod wide" href="/photo-video-repair/"><div><h3>Photo &amp; Video Repair <span class="pill">New</span></h3><p>Photos or videos that won't open, or open broken? Repairs damaged JPEGs and MP4/MOV videos — including videos recorded when a camera or phone lost power. Never changes your originals.</p>
+<span class="pill">Free diagnosis and preview · included with every licence</span></div></a>
 </div>
 <p class="center muted small">Not sure? <a href="/which-software/">Answer two questions</a> and we'll point you to the right one.</p>
 </div></section>
@@ -210,7 +212,7 @@ HDD_PAGE = page("/hard-drive-recovery-software/", "Hard Drive & SSD Recovery Sof
 
 <section><div class="wrap">
 <div class="center"><p class="eyebrow blue">Pricing</p><h2>One feature set. Choose how long you need it.</h2>
-<p class="intro">Every licence includes everything above. Your licence key arrives by email straight after payment.</p></div>
+<p class="intro">Every licence includes everything above, and also unlocks <a href="/photo-video-repair/">Photo &amp; Video Repair</a>. Your licence key arrives by email straight after payment.</p></div>
 {PRICE_CARDS('hdd_page')}
 {CUR_NOTE}
 <p class="center muted small" style="margin-top:14px">Secure checkout by Stripe. Licences are sold through Onelink (or "Link"), Stripe's merchant-of-record service, which handles payment, tax and receipts. <a href="/pricing/">Pricing details and refunds →</a></p>
@@ -304,6 +306,7 @@ CARD_PAGE = page("/memory-card-recovery-software/", "Free Memory Card & SD Card 
 
 # ---------------------------------------------------------------- PRICING
 PRICING_FAQ = [
+    ("Does my licence work with Photo & Video Repair?", "Yes. Data Clinic Photo & Video Repair uses the same licence key, and all three Recovery for Hard Drives licences include it. <a href=\"/photo-video-repair/\">About Photo & Video Repair →</a>"),
     ("What currency will I pay in?", "Prices are set in pounds sterling. Checkout shows the price in your own currency, with any sales tax for your country worked out automatically."),
     ("How do I get my licence key?", "By email, straight after payment. Open the software, go to Help → Licence… (or the Save files step), paste the key and press Apply key."),
     ("Which licence do I need?", "For your own drives, a Personal licence: 28 days for a single recovery job, or a year if you'd like it on hand. If you recover data for customers — a PC repair shop or IT support — you need the Business licence, which allows commercial use on up to three PCs at one business."),
@@ -320,7 +323,7 @@ PRICING = page("/pricing/", "Pricing — Data Clinic Recovery Software",
 <h2 class="center">Recovery for Hard Drives</h2>
 {PRICE_CARDS('pricing')}
 {CUR_NOTE}
-<p class="center muted small" style="margin-top:14px">Every licence includes everything the software does — quick scan, deep scan, imaging, Ask Rex and the job report. What differs is who may use it, for how long, and the business extras.</p>
+<p class="center muted small" style="margin-top:14px">Every licence includes everything the software does — quick scan, deep scan, imaging, Ask Rex and the job report. What differs is who may use it, for how long, and the business extras. Every licence also unlocks <a href="/photo-video-repair/">Data Clinic Photo &amp; Video Repair</a>.</p>
 </div></section>
 <section class="alt tight"><div class="wrap split">
 <div><h2>Recovery for Memory Cards</h2><p>SD and microSD cards. <b>Free</b> — no trial, no registration, no upsell inside the app.</p>{dl_card("Free download", "btn line")}</div>
@@ -389,7 +392,7 @@ DOWNLOAD = page("/download/", "Download Data Clinic Recovery Software for Window
                 "Download Data Clinic Recovery for Hard Drives and the free Recovery for Memory Cards. Signed installers for Windows 10 and 11, checksums and installation help.",
                 f"""
 <section class="pagehead"><div class="wrap center"><h1>Downloads</h1>
-<p class="intro">All three installers are digitally signed by Data Clinic Ltd. Windows 10 or 11, 64-bit.</p>{NOT_WINDOWS}</div></section>
+<p class="intro">All four installers are digitally signed by Data Clinic Ltd. Windows 10 or 11, 64-bit.</p>{NOT_WINDOWS}</div></section>
 <section class="tight"><div class="wrap">
 <div class="dlrow">
 <div class="dlbox"><h2>Recovery for Hard Drives</h2>
@@ -410,6 +413,12 @@ DOWNLOAD = page("/download/", "Download Data Clinic Recovery Software for Window
 {dl_health("Download " + HEALTH['version'])}
 <p class="meta">SHA-256: <code>{HEALTH['sha256']}</code></p>
 <p class="small"><a href="/drive-health-check/">Product details</a></p></div>
+<div class="dlbox"><h2>Photo &amp; Video Repair</h2>
+<p>Repairs photos and videos that won't open. Free diagnosis and preview; saving needs a Data Clinic licence key.</p>
+<p class="meta">Version {REPAIR['version']} · {REPAIR['released']} · {REPAIR['size']} · no administrator rights needed</p>
+{dl_repair("Download " + REPAIR['version'])}
+<p class="meta">SHA-256: <code>{REPAIR['sha256']}</code></p>
+<p class="small"><a href="/photo-video-repair/">Product details</a></p></div>
 </div>
 </div></section>
 <section class="alt tight"><div class="wrap narrow">
@@ -638,3 +647,89 @@ HEALTH_PAGE = page("/drive-health-check/", "Free Drive Health Check for Windows 
 {band("Check your drives — free", "Windows 10 and 11, 64-bit. It never writes to any drive.", dl_health("Free download"))}
 """, uk_twin=HEALTH["cot_uk"], schema=[HEALTH_APP, faq_schema(HEALTH_FAQ)],
                    crumbs=[("/", "Home"), ("/drive-health-check/", "Drive Health Check")])
+
+
+# ---------------------------------------------------------------- PHOTO & VIDEO REPAIR (1.0.0 30-11-2026)
+# Facts only from the Software project's note of 30-11-2026. No UK-lab sales copy on the .com.
+REPAIR_APP = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": REPAIR["name"],
+              "operatingSystem": "Windows 10, Windows 11 (64-bit)", "applicationCategory": "MultimediaApplication",
+              "softwareVersion": REPAIR["version"], "downloadUrl": REPAIR["installer"], "fileSize": REPAIR["size"],
+              "url": SITE + "/photo-video-repair/",
+              "publisher": {"@type": "Organization", "name": "Data Clinic Ltd"},
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP", "description": "Free diagnosis and preview; saving repaired files needs a Data Clinic licence key"},
+              "featureList": ["Repairs JPEG photos that are cut short or damaged part-way through",
+                              "Rescues the embedded preview from damaged photos, including RAW files (CR2, NEF, ARW, DNG and others)",
+                              "Rebuilds MP4 and MOV videos (H.264 or HEVC) recorded when power was lost, picture and sound",
+                              "Plays cut-short videos up to where they stop", "Never changes your original files", "13 languages"]}
+REPAIR_FAQ = [
+    ("Is Photo & Video Repair free?", "You can try it free: add your files, see the diagnosis, and preview the repaired photo or the first frame and first few seconds of the repaired video. Saving repaired files needs a Data Clinic licence key."),
+    ("I already have a Recovery for Hard Drives licence. Do I need another?", "No. It's the same licence key, and all three Recovery for Hard Drives licences include Photo & Video Repair. If you don't have one yet, <a href=\"/pricing/\">see the licences</a>."),
+    ("Will it change my original files?", "No. It never changes your original files. Repaired copies are saved as new files."),
+    ("Which files can it repair?", "Photos in JPEG format, and videos in MP4 and MOV format (H.264 or HEVC). When a photo can't be repaired, it can often rescue the smaller copy the camera stored inside the file, including from RAW files (CR2, NEF, ARW, DNG and others)."),
+    ("My video was recorded when the camera or phone lost power. Can it be fixed?", "Often, yes. This is the most common broken video. Photo & Video Repair rebuilds it, picture and sound, using a good video recorded on the same device. If the sound couldn't be rebuilt, it tells you before you save."),
+    ("Part of my photo is grey after repair. Why?", "The photo was cut short or damaged part-way through. Everything before the damage is kept, the missing part shows grey, and the program tells you roughly how much of the photo survived. It never says “fixed” when it isn't."),
+    ("The start of my photo is damaged. Can it still be repaired?", "Often, yes, if you also have a good photo taken with the same camera. The program uses it to repair the damaged one."),
+    ("Can it bring back data that was overwritten?", "No. Overwritten data can't come back, with this or any other program."),
+    ("Does it recover deleted photos and videos?", "No. It repairs files you already have that won't open, or open broken. To find deleted photos on a memory card, try the free <a href=\"/memory-card-recovery-software/\">Recovery for Memory Cards</a>; for hard drives, SSDs and USB sticks, use <a href=\"/hard-drive-recovery-software/\">Recovery for Hard Drives</a>. If the recovered files then open broken, Photo & Video Repair can try to fix them."),
+    ("What if my file can't be repaired?", "The program tells you so, and suggests a professional data recovery lab."),
+    ("What does it send over the internet?", "Nothing about you or your files. It works only on the files you add, and your photos and videos never leave your PC. It checks once at start-up whether a newer version is available. No usage counts are collected in this version, and licence keys are checked on your PC. See the <a href=\"/legal/privacy/\">privacy policy</a>."),
+    ("Does it need administrator permission?", "No. It only works on files, so it doesn't need administrator rights."),
+    ("Windows says “Windows protected your PC”. Is it safe?", "The installer is signed by Data Clinic Ltd. Because it's a brand-new file, Windows may show this warning until enough people have downloaded it. Click <b>More info</b>, check the publisher says Data Clinic Ltd, then <b>Run anyway</b>."),
+]
+REPAIR_PAGE = page("/photo-video-repair/", "Photo & Video Repair Software for Windows | Data Clinic",
+                   "Repair photos and videos that won't open: JPEGs cut short, MP4/MOV videos from a phone or camera that lost power. Free preview. Originals never changed.",
+                   f"""
+<section class="hero"><div class="wrap grid">
+<div>
+<p class="eyebrow">Windows software · photos and videos</p>
+<h1>Photos or videos that won't open? <em>Repair them.</em></h1>
+<p class="lead">Data Clinic Photo &amp; Video Repair fixes photos and videos that won't open, or open broken — after a memory card or drive fails, after a recovery, or when a camera or phone lost power while recording. It tells you in plain words what's wrong and how much can be saved, shows you the result before you save it, and never changes your original files.</p>
+<div class="ctas">{dl_repair(f"Download free to try — {REPAIR['size']}")}<a class="btn ghost" href="#repairs">What it repairs</a></div>
+<p class="fine">Windows 10/11, 64-bit · no administrator rights needed · version {REPAIR['version']} · signed by Data Clinic Ltd</p>
+{NOT_WINDOWS}
+</div>
+<div><div class="cards" style="grid-template-columns:1fr;gap:10px">
+<div class="card"><h3>📷 JPEG photos cut short or damaged</h3></div>
+<div class="card"><h3>🎞️ Previews rescued from RAW files</h3></div>
+<div class="card"><h3>🔋 Videos recorded when the power was lost</h3></div>
+</div></div>
+</div></section>
+<div class="trust"><div class="wrap"><span>Free diagnosis and preview</span><span>Originals never changed</span><span>JPEG, MP4 and MOV</span><span>No admin rights needed</span><span>13 languages</span></div></div>
+
+<section id="repairs"><div class="wrap">
+<div class="center"><h2>What it repairs</h2></div>
+<div class="cards">
+<div class="card"><h3>Photos (JPEG)</h3><p>A photo cut short or damaged part-way through keeps everything before the damage; the missing part shows grey, and the program says roughly how much survived. A photo whose start is damaged can be repaired using a good photo from the same camera.</p></div>
+<div class="card"><h3>Photos that can't be repaired</h3><p>It can often rescue the smaller copy the camera stored inside the file — including from RAW files (CR2, NEF, ARW, DNG and others).</p></div>
+<div class="card"><h3>Videos cut short (MP4, MOV)</h3><p>A video that was cut short plays up to where it stops. H.264 and HEVC are supported.</p></div>
+<div class="card"><h3>Videos recorded when the power was lost</h3><p>The most common broken video. It's rebuilt — picture and sound — using a good video from the same device.</p></div>
+</div>
+<p class="center"><b>It never changes your original files.</b> Repaired copies are saved as new files.</p>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+<h2>Honest about what it can save</h2>
+<ul>
+<li><b>It shows you before you save.</b> Preview the repaired photo, or the video's first frame and first few seconds.</li>
+<li><b>It never says “fixed” when it isn't.</b> It tells you how much of a photo survived, and if a video's sound couldn't be rebuilt, it says so before you save.</li>
+<li><b>Overwritten data can't come back</b> — with this or any other program.</li>
+<li><b>If a file can't be repaired</b>, it says so and suggests a professional data recovery lab.</li>
+</ul>
+</div></section>
+
+<section><div class="wrap narrow">
+<h2>Free to try</h2>
+<p>Add your photos or videos and you'll see the diagnosis and a preview of the result, free. Saving repaired files needs a Data Clinic licence key — the same key as <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>, and all three of its licences include it. Already have one? Just enter your key. <a href="/pricing/">See the licences →</a></p>
+<p>Lost the files altogether? Photo &amp; Video Repair repairs files you already have; it doesn't search for deleted ones. Find deleted photos on a memory card with the free <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a>, or on a hard drive, SSD or USB stick with <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> — then repair any that open broken.</p>
+<h2>What you need</h2>
+<ul>
+<li>Windows 10 or 11, 64-bit.</li>
+<li>No administrator rights — it only works on files.</li>
+<li>For a video recorded when the power was lost, or a photo whose start is damaged: a good file from the same camera or phone.</li>
+</ul>
+<p class="muted small">Version {REPAIR['version']} ({REPAIR['released']}): first release. Repairs damaged JPEG photos and MP4/MOV videos, including videos recorded when the power was lost (picture and sound).</p>
+</div></section>
+{faq_block(REPAIR_FAQ)}
+{band("Repair your photos and videos", "Free diagnosis and preview on Windows 10 and 11. Your originals are never changed.", dl_repair("Download free to try"))}
+""", uk_twin=REPAIR["cot_uk"], schema=[REPAIR_APP, faq_schema(REPAIR_FAQ)],
+                   crumbs=[("/", "Home"), ("/photo-video-repair/", "Photo & Video Repair")])

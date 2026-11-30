@@ -5,6 +5,7 @@
 ## Products
 - [Data Clinic Recovery for Hard Drives](https://www.dataclinic.com/hard-drive-recovery-software/): Windows 10/11 (64-bit). Hard drives, SSDs and USB sticks; reads NTFS, exFAT, FAT32 and Mac APFS, HFS+, HFS. Quick scan, deep scan, imaging, SMART health check before scanning, strictly read-only, Ask Rex AI assistant (optional, off by default). Free scan and preview; licences £39.99 (28 days), £69.99 (1 year), £149 (Business, 1 year). Current version 1.1.2.
 - [Data Clinic Recovery for Memory Cards](https://www.dataclinic.com/memory-card-recovery-software/): free; SD and microSD cards (FAT32/exFAT); deep scan recognises 17 formats. Version 1.1.0.
+- [Data Clinic Photo & Video Repair](https://www.dataclinic.com/photo-video-repair/): Windows 10/11 (64-bit). Repairs photos and videos that won't open or open broken: JPEG photos cut short or damaged (embedded previews rescued, including from RAW files), MP4/MOV videos (H.264, HEVC) cut short or recorded when power was lost. Never changes the originals. Free diagnosis and preview; saving needs a Data Clinic licence key (the Recovery for Hard Drives licence). Version 1.0.0.
 
 ## Honest limits
 - Overwritten data cannot be recovered by any software.

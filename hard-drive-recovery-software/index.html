@@ -90,7 +90,7 @@
 
 <section><div class="wrap">
 <div class="center"><p class="eyebrow blue">Pricing</p><h2>One feature set. Choose how long you need it.</h2>
-<p class="intro">Every licence includes everything above. Your licence key arrives by email straight after payment.</p></div>
+<p class="intro">Every licence includes everything above, and also unlocks <a href="/photo-video-repair/">Photo &amp; Video Repair</a>. Your licence key arrives by email straight after payment.</p></div>
 <div class="prices">
 <div class="price"><h3>Personal — 28 days</h3><div class="amt">£39.99</div><div class="per">One-off. Never renews.</div>
 <ul><li>A single recovery job on your own drives</li><li>Everything the software does</li><li>Changed your mind? Refund within 14 days</li></ul>
@@ -129,7 +129,7 @@
 <div class="cols">
 <div><img src="/img/logo.png" alt="Data Clinic" width="140" height="24" style="margin-bottom:12px">
 <p>Data recovery software from Data Clinic Ltd, a data recovery company working since 2002.</p></div>
-<div><h4>Software</h4><a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a><a href="/memory-card-recovery-software/">Recovery for Memory Cards (free)</a><a href="/drive-health-check/">Drive Health Check (free)</a><a href="/which-software/">Which one do I need?</a><a href="/pricing/">Pricing</a><a href="/download/">Downloads</a></div>
+<div><h4>Software</h4><a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a><a href="/memory-card-recovery-software/">Recovery for Memory Cards (free)</a><a href="/drive-health-check/">Drive Health Check (free)</a><a href="/photo-video-repair/">Photo &amp; Video Repair</a><a href="/which-software/">Which one do I need?</a><a href="/pricing/">Pricing</a><a href="/download/">Downloads</a></div>
 <div><h4>Help</h4><a href="/guides/">Guides</a><a href="/support/">Support</a><a href="/about/">About Data Clinic</a><a href="https://www.dataclinic.co.uk/">UK data recovery lab</a></div>
 <div><h4>Legal</h4><a href="/legal/refund-policy/">Refund policy</a><a href="/legal/licence-agreement/">Licence agreement</a><a href="/legal/privacy/">Privacy</a><a href="#" onclick="return dcCookieSettings()">Cookie settings</a></div>
 </div>
@@ -152,7 +152,7 @@ function dcCookieSettings(){document.getElementById('ckbar').hidden=false;return
 function dcEv(n,p){if(window.dcGaOn)gtag('event',n,p||{})}
 (function(){var v=null;try{v=localStorage.getItem('dcCk')}catch(e){}if(v==='y')dcGa();else if(v!=='n')document.getElementById('ckbar').hidden=false})();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';
-if(/\.exe($|[?&])/i.test(h))dcEv('dc_com_download_click',{product:/HardDrive/i.test(h)?'hdd':/HealthCheck/i.test(h)?'health':'card',page:location.pathname});
+if(/\.exe($|[?&])/i.test(h))dcEv('dc_com_download_click',{product:/HardDrive/i.test(h)?'hdd':/HealthCheck/i.test(h)?'health':/PhotoVideo/i.test(h)?'repair':'card',page:location.pathname});
 else if(/buy\.stripe\.com/.test(h))dcEv('dc_com_buy_click',{plan:(/bJe5k/.test(h)?'personal_28d':/dRm6o/.test(h)?'personal_1y':'business_1y'),page:location.pathname})});
 </script>
 </body></html>

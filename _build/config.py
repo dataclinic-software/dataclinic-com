@@ -40,6 +40,16 @@ HEALTH = {
     "cot_uk": CO_UK + "/free-drive-health-check/",
 }
 
+REPAIR = {
+    "name": "Data Clinic Photo & Video Repair",
+    "version": "1.0.0",
+    "released": "November 2026",
+    "installer": CO_UK + "/drive-rescue/DataClinic-PhotoVideoRepair-Setup-1.0.0.exe",
+    "sha256": "354d8ee932ca7a1bf9540d4320df9d326ccb74934c8a05d1982d530f6a4c0b34",
+    "size": "59.6 MB",
+    "cot_uk": CO_UK + "/photo-video-repair-software/",
+}
+
 PAY = {
     "personal_28d": "https://buy.stripe.com/bJe5kCboi4ebdoObaEao800",
     "personal_1y": "https://buy.stripe.com/dRm6oG4ZU9yvgB0fqUao801",
