@@ -36,6 +36,10 @@ For Claude sessions and scheduled tasks. Read before changing the site. Owner: C
 - Read counts with the WP app password (Mac: wp-credentials.env, user `claude`): `GET https://www.dataclinic.co.uk/wp-json/dc/v1/dl-stats` → `{"yyyy-mm-dd|file|src": n}` (UTC days). Ignore src `claude-test`.
 - GA4 still only sees visitors who accept cookies; report the counter as the true .com download figure, GA4 / Search Console for visits.
 
+## Content priorities (Chris, 30-11-2026)
+- Chris wants maximum exposure, downloads and licence sales for **Photo & Video Repair** (/photo-video-repair/, launched 30-11-2026). The Thursday content task's next NEW guides are PVR guides, then one PVR guide in every three new guides: "repair corrupted MP4 / MOV video" (camera, phone, dashcam or drone lost power while recording), "JPEG photo won't open / opens half grey", "repair corrupted camera RAW (CR2, NEF, ARW)", "photos recovered but won't open".
+- Facts only as on /photo-video-repair/ (REPAIR in config.py, REPAIR_FAQ in pages.py): JPEG, camera RAW, MP4/MOV; a good file from the same camera helps for photos with no header and power-cut videos; originals never changed; free check and preview; saving needs a licence (one key works for both programs). Use the `pv_fig()` screenshots. Download button = `dl_repair()`. Link the guide from /photo-video-repair/, /memory-card-recovery-software/ and the most related existing guides.
+
 ## UK twins (hreflang on both sites)
 - .com side: `uk_twin=` argument on `page()` in `pages.py`/`guides.py`.
 - .co.uk side: WPCode PHP snippet **18648** "dc-hreflang-com-twins" (frontend only) holds the path → .com URL map. **Add a line there whenever a new .com page gets a .co.uk twin**, then check both pages show matching hreflang.
