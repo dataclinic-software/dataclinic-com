@@ -354,6 +354,7 @@ CHOOSER = page("/which-software/", "Which Data Recovery Software Do I Need? | Da
 </fieldset>
 <div class="answer" id="ans" aria-live="polite"><p class="muted">Choose an answer to each question.</p></div>
 </div>
+<p class="center small" style="margin-top:14px"><b>Already have the files, but they won't open?</b> Photos that are half grey or won't open, or videos that won't play after the power went, need <a href="/photo-video-repair/">Photo &amp; Video Repair</a>.</p>
 </div></section>
 <section class="alt tight"><div class="wrap narrow">
 <h2>At a glance</h2>
@@ -649,78 +650,108 @@ HEALTH_PAGE = page("/drive-health-check/", "Free Drive Health Check for Windows 
                    crumbs=[("/", "Home"), ("/drive-health-check/", "Drive Health Check")])
 
 
-# ---------------------------------------------------------------- PHOTO & VIDEO REPAIR (1.0.0 30-11-2026)
-# Facts only from the Software project's note of 30-11-2026. No UK-lab sales copy on the .com.
+# ---------------------------------------------------------------- PHOTO & VIDEO REPAIR (1.0.0 30-11-2026; screenshots + rewrite 30-11-2026)
+# Facts only from the Software project's note of 30-11-2026 and Chris's app screenshots. No UK-lab sales copy on the .com.
+PV_SHOTS = [("pvr-01-add-files-and-see-what-can-be-saved", 1264, 825, "Photo & Video Repair file list: five photos and videos checked, each marked Opens fine, Can be repaired or Needs a reference file"),
+            ("pvr-02-photo-cut-short-before-and-after", 1264, 825, "A JPEG photo cut short, before and after repair: about 73% survives and the missing part shows grey"),
+            ("pvr-03-photo-wont-open-needs-a-good-photo", 1264, 494, "A photo whose start is damaged, with a button to add a reference photo from the same camera"),
+            ("pvr-04-photo-repaired-with-a-good-photo", 1264, 825, "Photo repaired using a reference photo: Windows could not show it before, the repaired copy opens"),
+            ("pvr-05-raw-camera-copy-rescued", 1264, 825, "A damaged CR2 RAW file: the smaller copy the camera stored inside it is rescued as a new photo"),
+            ("pvr-06-video-power-cut-needs-a-good-video", 1264, 514, "An MP4 recorded when the camera lost power: the index is missing and a reference video is needed"),
+            ("pvr-07-video-rebuilt-picture-and-sound", 1264, 825, "MP4 video rebuilt frame by frame from a reference video, picture and sound"),
+            ("pvr-08-repaired-copies-saved", 1264, 825, "Repaired copies saved as new files; the originals are never changed")]
+_PV = {k: (w, h, a) for k, w, h, a in PV_SHOTS}
+def pv_fig(k, cap, eager=False):
+    w, h, a = _PV[k]
+    lz = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return f'<figure><img src="/img/{k}.jpg" alt="{E(a)}" width="{w}" height="{h}" {lz}>' + (f'<figcaption>{cap}</figcaption>' if cap else '') + '</figure>'
+
 REPAIR_APP = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": REPAIR["name"],
+              "alternateName": ["Photo and video repair software", "JPEG and MP4 repair tool"],
               "operatingSystem": "Windows 10, Windows 11 (64-bit)", "applicationCategory": "MultimediaApplication",
               "softwareVersion": REPAIR["version"], "downloadUrl": REPAIR["installer"], "fileSize": REPAIR["size"],
-              "url": SITE + "/photo-video-repair/",
+              "url": SITE + "/photo-video-repair/", "image": SITE + "/img/pvr-01-add-files-and-see-what-can-be-saved.jpg",
+              "screenshot": [SITE + f"/img/{k}.jpg" for k, *_ in PV_SHOTS],
               "publisher": {"@type": "Organization", "name": "Data Clinic Ltd"},
-              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP", "description": "Free diagnosis and preview; saving repaired files needs a Data Clinic licence key"},
-              "featureList": ["Repairs JPEG photos that are cut short or damaged part-way through",
-                              "Rescues the embedded preview from damaged photos, including RAW files (CR2, NEF, ARW, DNG and others)",
-                              "Rebuilds MP4 and MOV videos (H.264 or HEVC) recorded when power was lost, picture and sound",
-                              "Plays cut-short videos up to where they stop", "Never changes your original files", "13 languages"]}
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP", "description": "Free check and preview; saving repaired files needs a Data Clinic licence key"},
+              "featureList": ["Repairs JPEG photos that are cut short or damaged part-way through, and says how much survives",
+                              "Repairs photos with a damaged start using a reference photo from the same camera",
+                              "Rescues the camera's embedded copy from damaged RAW files (CR2, NEF, ARW, DNG and others)",
+                              "Rebuilds MP4 and MOV videos (H.264, HEVC) recorded when power was lost, picture and sound",
+                              "Checks whole folders and saves all repaired copies at once", "Never changes your original files", "13 languages"]}
 REPAIR_FAQ = [
-    ("Is Photo & Video Repair free?", "You can try it free: add your files, see the diagnosis, and preview the repaired photo or the first frame and first few seconds of the repaired video. Saving repaired files needs a Data Clinic licence key."),
-    ("I already have a Recovery for Hard Drives licence. Do I need another?", "No. It's the same licence key, and all three Recovery for Hard Drives licences include Photo & Video Repair. If you don't have one yet, <a href=\"/pricing/\">see the licences</a>."),
-    ("Will it change my original files?", "No. It never changes your original files. Repaired copies are saved as new files."),
-    ("Which files can it repair?", "Photos in JPEG format, and videos in MP4 and MOV format (H.264 or HEVC). When a photo can't be repaired, it can often rescue the smaller copy the camera stored inside the file, including from RAW files (CR2, NEF, ARW, DNG and others)."),
-    ("My video was recorded when the camera or phone lost power. Can it be fixed?", "Often, yes. This is the most common broken video. Photo & Video Repair rebuilds it, picture and sound, using a good video recorded on the same device. If the sound couldn't be rebuilt, it tells you before you save."),
-    ("Part of my photo is grey after repair. Why?", "The photo was cut short or damaged part-way through. Everything before the damage is kept, the missing part shows grey, and the program tells you roughly how much of the photo survived. It never says “fixed” when it isn't."),
-    ("The start of my photo is damaged. Can it still be repaired?", "Often, yes, if you also have a good photo taken with the same camera. The program uses it to repair the damaged one."),
-    ("Can it bring back data that was overwritten?", "No. Overwritten data can't come back, with this or any other program."),
-    ("Does it recover deleted photos and videos?", "No. It repairs files you already have that won't open, or open broken. To find deleted photos on a memory card, try the free <a href=\"/memory-card-recovery-software/\">Recovery for Memory Cards</a>; for hard drives, SSDs and USB sticks, use <a href=\"/hard-drive-recovery-software/\">Recovery for Hard Drives</a>. If the recovered files then open broken, Photo & Video Repair can try to fix them."),
+    ("How do I repair a corrupted JPEG photo?", "Add it to Photo & Video Repair. It checks the file and tells you in plain words what is wrong: cut short, damaged part-way through, or damaged at the start. You see the repaired photo before you save it. A photo whose start is damaged needs a reference photo: a good photo taken with the same camera, at the same size and quality settings — ideally on the same day."),
+    ("How do I fix an MP4 or MOV video that won't play?", "The most common cause is a camera or phone losing power, or the card being removed, while recording. The video's index — the list of where every frame is — is never written, but the frames are usually still there. Add the broken video plus a reference video: a good video from the same camera or phone, at the same resolution and frame rate. A few seconds is enough. The program rebuilds the index frame by frame, picture and sound. H.264 and HEVC are supported."),
+    ("Why is half my photo grey?", "The photo was cut short, often after a recovery or when a card was removed while copying. The end of the file is missing, so that part shows grey. The repair keeps every part that is intact and closes the file properly so it opens everywhere, and tells you roughly how much survives. The missing part was not saved, or was overwritten, and can't be brought back."),
+    ("Can it repair RAW files (CR2, NEF, ARW, DNG)?", "When too little of a RAW file's own picture data is readable, it rescues the smaller complete copy the camera stored inside the file and saves it as a new photo. It tells you the size of that copy before you save."),
+    ("Is Photo & Video Repair free?", "Checking your files and previewing the repairs is free. Saving repaired files needs a Data Clinic licence key — the same key as Recovery for Hard Drives, so one key works for both. All three Recovery for Hard Drives licences include it. <a href=\"/pricing/\">See the licences</a>."),
+    ("I already have a Recovery for Hard Drives licence. Do I need another?", "No. Paste the same key into Photo & Video Repair."),
+    ("Will it change my original files?", "No. Your original files are never changed. Repaired copies are saved as new files with “(repaired)” in the name, in the same folder as each original or a folder you choose."),
+    ("What if the repaired video looks scrambled?", "The reference video was recorded with different settings. Try another reference video from the same camera, at the same resolution and frame rate. A short click in the sound where the recording was cut off is normal."),
+    ("Can I repair lots of files at once?", "Yes. Add files or a whole folder, or drag them onto the window. Every file gets a plain verdict — Opens fine, Can be repaired, Needs a reference file or Can't be repaired — and you can save all the repaired copies in one go."),
+    ("Can it bring back data that was overwritten?", "No. Overwritten data can't come back, with this or any other program. It never says “fixed” when it isn't: it tells you how much survived, and if a video's sound couldn't be rebuilt, it says so before you save."),
+    ("Does it recover deleted photos and videos?", "No. It repairs files you already have. To find deleted photos on a memory card, try the free <a href=\"/memory-card-recovery-software/\">Recovery for Memory Cards</a>; for hard drives, SSDs and USB sticks, use <a href=\"/hard-drive-recovery-software/\">Recovery for Hard Drives</a>. If the recovered files then open broken, Photo & Video Repair can try to fix them."),
     ("What if my file can't be repaired?", "The program tells you so, and suggests a professional data recovery lab."),
     ("What does it send over the internet?", "Nothing about you or your files. It works only on the files you add, and your photos and videos never leave your PC. It checks once at start-up whether a newer version is available. No usage counts are collected in this version, and licence keys are checked on your PC. See the <a href=\"/legal/privacy/\">privacy policy</a>."),
     ("Does it need administrator permission?", "No. It only works on files, so it doesn't need administrator rights."),
     ("Windows says “Windows protected your PC”. Is it safe?", "The installer is signed by Data Clinic Ltd. Because it's a brand-new file, Windows may show this warning until enough people have downloaded it. Click <b>More info</b>, check the publisher says Data Clinic Ltd, then <b>Run anyway</b>."),
 ]
-REPAIR_PAGE = page("/photo-video-repair/", "Photo & Video Repair Software for Windows | Data Clinic",
-                   "Repair photos and videos that won't open: JPEGs cut short, MP4/MOV videos from a phone or camera that lost power. Free preview. Originals never changed.",
+REPAIR_PAGE = page("/photo-video-repair/", "Fix Corrupted Photos & Videos – JPEG, MP4, MOV | Data Clinic",
+                   "Repair corrupted JPEG photos and MP4/MOV videos that won't open, including videos cut off by a power loss. Free check and preview on Windows.",
                    f"""
 <section class="hero"><div class="wrap grid">
 <div>
-<p class="eyebrow">Windows software · photos and videos</p>
+<p class="eyebrow">Data Clinic Photo &amp; Video Repair · Windows</p>
 <h1>Photos or videos that won't open? <em>Repair them.</em></h1>
-<p class="lead">Data Clinic Photo &amp; Video Repair fixes photos and videos that won't open, or open broken — after a memory card or drive fails, after a recovery, or when a camera or phone lost power while recording. It tells you in plain words what's wrong and how much can be saved, shows you the result before you save it, and never changes your original files.</p>
-<div class="ctas">{dl_repair(f"Download free to try — {REPAIR['size']}")}<a class="btn ghost" href="#repairs">What it repairs</a></div>
-<p class="fine">Windows 10/11, 64-bit · no administrator rights needed · version {REPAIR['version']} · signed by Data Clinic Ltd</p>
+<p class="lead">Repairs corrupted JPEG photos, camera RAW files and MP4/MOV videos — even videos cut off when the camera or phone lost power. Add your files and it checks each one, telling you plainly what can be saved. See the result before you save. Your originals are never changed.</p>
+<div class="ctas">{dl_repair(f"Download free — {REPAIR['size']}")}<a class="btn ghost" href="#repairs">See what it repairs</a></div>
+<p class="fine">Free to check and preview · Windows 10/11, 64-bit · no administrator rights needed · version {REPAIR['version']} · signed by Data Clinic Ltd</p>
 {NOT_WINDOWS}
 </div>
-<div><div class="cards" style="grid-template-columns:1fr;gap:10px">
-<div class="card"><h3>📷 JPEG photos cut short or damaged</h3></div>
-<div class="card"><h3>🎞️ Previews rescued from RAW files</h3></div>
-<div class="card"><h3>🔋 Videos recorded when the power was lost</h3></div>
-</div></div>
+<div class="shot"><img src="/img/pvr-01-add-files-and-see-what-can-be-saved.jpg" alt="{E(_PV['pvr-01-add-files-and-see-what-can-be-saved'][2])}" width="1264" height="825" fetchpriority="high"></div>
 </div></section>
-<div class="trust"><div class="wrap"><span>Free diagnosis and preview</span><span>Originals never changed</span><span>JPEG, MP4 and MOV</span><span>No admin rights needed</span><span>13 languages</span></div></div>
+<div class="trust"><div class="wrap"><span>Free check and preview</span><span>Originals never changed</span><span>JPEG, RAW, MP4, MOV</span><span>Whole folders at once</span><span>13 languages</span></div></div>
 
-<section id="repairs"><div class="wrap">
-<div class="center"><h2>What it repairs</h2></div>
-<div class="cards">
-<div class="card"><h3>Photos (JPEG)</h3><p>A photo cut short or damaged part-way through keeps everything before the damage; the missing part shows grey, and the program says roughly how much survived. A photo whose start is damaged can be repaired using a good photo from the same camera.</p></div>
-<div class="card"><h3>Photos that can't be repaired</h3><p>It can often rescue the smaller copy the camera stored inside the file — including from RAW files (CR2, NEF, ARW, DNG and others).</p></div>
-<div class="card"><h3>Videos cut short (MP4, MOV)</h3><p>A video that was cut short plays up to where it stops. H.264 and HEVC are supported.</p></div>
-<div class="card"><h3>Videos recorded when the power was lost</h3><p>The most common broken video. It's rebuilt — picture and sound — using a good video from the same device.</p></div>
+<section><div class="wrap">
+<div class="center"><h2>How it works</h2></div>
+<div class="steps">
+<div class="step"><h3>Add files</h3><p>Add photos and videos, a whole folder, or drag them onto the window.</p><span class="tag">Free</span></div>
+<div class="step"><h3>See what can be saved</h3><p>Each file gets a plain verdict: Opens fine, Can be repaired, Needs a reference file or Can't be repaired.</p><span class="tag">Free</span></div>
+<div class="step"><h3>Preview the repair</h3><p>See what's wrong in plain words, and the photo or video as it will look after the repair.</p><span class="tag">Free</span></div>
+<div class="step"><h3>Save repaired copies</h3><p>One or all of them, as new files. Needs a Data Clinic licence key.</p><span class="tag">Licence</span></div>
 </div>
-<p class="center"><b>It never changes your original files.</b> Repaired copies are saved as new files.</p>
 </div></section>
 
-<section class="alt"><div class="wrap narrow">
+<section class="alt" id="repairs"><div class="wrap">
+<div class="center"><h2>What it repairs</h2></div>
+<div class="pvrow"><div><h3>Photos cut short — half grey, or refused by phones and printers</h3>
+<p>The end of the photo is missing, often after a recovery or when a card was removed while copying. Windows may show part of it, but many programs, phones and printing services refuse it. The repair keeps every intact part and closes the file properly, so the repaired copy opens everywhere. It tells you how much survives; the missing part shows grey.</p></div>
+<div class="hcshots">{pv_fig("pvr-02-photo-cut-short-before-and-after", "<b>Before and after.</b> About 73% of this photo survives.")}</div></div>
+<div class="pvrow rev"><div><h3>Photos that won't open at all</h3>
+<p>When the start of a photo — the part that tells a viewer how to read it — is damaged, nothing can open it, but the picture data after it may still be fine. Add a reference photo: a good photo taken with the same camera, at the same size and quality settings, ideally on the same day. The repair gives the photo a new start and keeps all of its own picture data.</p></div>
+<div class="hcshots">{pv_fig("pvr-03-photo-wont-open-needs-a-good-photo", "<b>Needs a reference file.</b> It tells you exactly what to add.")}{pv_fig("pvr-04-photo-repaired-with-a-good-photo", "<b>Repaired.</b> Windows couldn't show it before; the repaired copy opens.")}</div></div>
+<div class="pvrow"><div><h3>Camera RAW files (CR2, NEF, ARW, DNG)</h3>
+<p>When too little of a RAW file's own picture data can be read, it rescues the smaller complete copy the camera stored inside the file and saves it as a new photo — and tells you its size first. The same works for JPEGs that can't be repaired.</p></div>
+<div class="hcshots">{pv_fig("pvr-05-raw-camera-copy-rescued", "<b>RAW rescue.</b> The 800 × 600 copy the camera stored inside a CR2 file.")}</div></div>
+<div class="pvrow rev"><div><h3>Videos that won't play after the power went</h3>
+<p>If a camera or phone loses power, or the card is removed, while recording, the video's index — the list of where every frame is — is never written. The frames are usually still there. Add a reference video from the same camera or phone, at the same resolution and frame rate; a few seconds is enough. The repair rebuilds the index frame by frame, picture and sound, and tells you the length, frames and resolution. MP4 and MOV, H.264 and HEVC. A video that was simply cut short plays up to where it stops.</p></div>
+<div class="hcshots">{pv_fig("pvr-06-video-power-cut-needs-a-good-video", "<b>Power cut while recording.</b> Add a good video from the same camera.")}{pv_fig("pvr-07-video-rebuilt-picture-and-sound", "<b>Rebuilt.</b> 134 frames, picture and sound.")}</div></div>
+<div class="pvrow"><div><h3>Save them all at once — originals untouched</h3>
+<p>Repaired copies are new files with “(repaired)” in the name, in the same folder as each original or a folder you choose. Your original files are never changed.</p><p>{dl_repair("Download free for Windows")}</p></div>
+<div class="hcshots">{pv_fig("pvr-08-repaired-copies-saved", "<b>Done.</b> Four repaired copies saved; the photo that opened fine was left alone.")}</div></div>
+</div></section>
+
+<section><div class="wrap narrow">
 <h2>Honest about what it can save</h2>
 <ul>
-<li><b>It shows you before you save.</b> Preview the repaired photo, or the video's first frame and first few seconds.</li>
+<li><b>It shows you before you save.</b> Preview the repaired photo or video.</li>
 <li><b>It never says “fixed” when it isn't.</b> It tells you how much of a photo survived, and if a video's sound couldn't be rebuilt, it says so before you save.</li>
 <li><b>Overwritten data can't come back</b> — with this or any other program.</li>
 <li><b>If a file can't be repaired</b>, it says so and suggests a professional data recovery lab.</li>
 </ul>
-</div></section>
-
-<section><div class="wrap narrow">
-<h2>Free to try</h2>
-<p>Add your photos or videos and you'll see the diagnosis and a preview of the result, free. Saving repaired files needs a Data Clinic licence key — the same key as <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>, and all three of its licences include it. Already have one? Just enter your key. <a href="/pricing/">See the licences →</a></p>
-<p>Lost the files altogether? Photo &amp; Video Repair repairs files you already have; it doesn't search for deleted ones. Find deleted photos on a memory card with the free <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a>, or on a hard drive, SSD or USB stick with <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> — then repair any that open broken.</p>
+<h2>Free to check. One licence for both programs.</h2>
+<p>Checking files and previewing every repair is free. Saving repaired files needs a Data Clinic licence key — the same key as <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>, and all three of its licences include Photo &amp; Video Repair. Already have one? Just paste your key. <a href="/pricing/">See the licences →</a></p>
+<p>Lost the files altogether? Photo &amp; Video Repair repairs files you already have. Find deleted photos on a memory card with the free <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a>, or on a hard drive, SSD or USB stick with <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> — then repair any that open broken.</p>
 <h2>What you need</h2>
 <ul>
 <li>Windows 10 or 11, 64-bit.</li>
@@ -730,6 +761,6 @@ REPAIR_PAGE = page("/photo-video-repair/", "Photo & Video Repair Software for Wi
 <p class="muted small">Version {REPAIR['version']} ({REPAIR['released']}): first release. Repairs damaged JPEG photos and MP4/MOV videos, including videos recorded when the power was lost (picture and sound).</p>
 </div></section>
 {faq_block(REPAIR_FAQ)}
-{band("Repair your photos and videos", "Free diagnosis and preview on Windows 10 and 11. Your originals are never changed.", dl_repair("Download free to try"))}
+{band("Repair your photos and videos", "Free check and preview on Windows 10 and 11. Your originals are never changed.", dl_repair("Download free for Windows"))}
 """, uk_twin=REPAIR["cot_uk"], schema=[REPAIR_APP, faq_schema(REPAIR_FAQ)],
                    crumbs=[("/", "Home"), ("/photo-video-repair/", "Photo & Video Repair")])

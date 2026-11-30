@@ -21,10 +21,9 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Data 
                    "addressLocality": "Bury", "postalCode": "BL9 7NX", "addressCountry": "GB"},
        "email": SUPPORT_EMAIL, "foundingDate": "2002"}
 
-NAV = [("/", "Home"), ("/drive-health-check/", "Drive Health Check"),
-       ("/hard-drive-recovery-software/", "Hard Drive Software"),
-       ("/memory-card-recovery-software/", "Memory Card Software"), ("/pricing/", "Pricing"),
-       ("/guides/", "Guides"), ("/support/", "Support")]
+NAV = [("/hard-drive-recovery-software/", "Hard Drives"), ("/memory-card-recovery-software/", "Memory Cards"),
+       ("/photo-video-repair/", "Photo & Video Repair"), ("/drive-health-check/", "Health Check"),
+       ("/pricing/", "Pricing"), ("/guides/", "Guides"), ("/support/", "Support")]
 
 
 def page(path, title, desc, body, *, uk_twin=None, schema=(), crumbs=None, noindex=False, active=None):
