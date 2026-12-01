@@ -40,6 +40,11 @@ For Claude sessions and scheduled tasks. Read before changing the site. Owner: C
 - Chris wants maximum exposure, downloads and licence sales for **Photo & Video Repair** (/photo-video-repair/, launched 30-11-2026). The Thursday content task's next NEW guides are PVR guides, then one PVR guide in every three new guides: "repair corrupted MP4 / MOV video" (camera, phone, dashcam or drone lost power while recording), "JPEG photo won't open / opens half grey", "repair corrupted camera RAW (CR2, NEF, ARW)", "photos recovered but won't open".
 - Facts only as on /photo-video-repair/ (REPAIR in config.py, REPAIR_FAQ in pages.py): JPEG, camera RAW, MP4/MOV; a good file from the same camera helps for photos with no header and power-cut videos; originals never changed; free check and preview; saving needs a licence (one key works for both programs). Use the `pv_fig()` screenshots. Download button = `dl_repair()`. Link the guide from /photo-video-repair/, /memory-card-recovery-software/ and the most related existing guides.
 
+## Low-CTR title/meta refresh (Chris, 01-12-2026)
+- The Tuesday weekly run may, without asking, rewrite the `title` and `desc` (meta description) of a .com page that is on Google's first page (average position ≤10 over the last 28 days, at least 200 impressions) but has a click rate under about 2%.
+- Title and description only: the h1, body, links, prices and legal pages stay as they are. Use the page's real Search Console queries; honest claims only (e.g. "free scan and preview", never "free recovery" for paid products). At most 2 pages per run, and don't touch a page again within 28 days of its last refresh.
+- Log the baseline (impressions, clicks, CTR, position) in CONTENT-LOG.md as "REFRESH (title + meta only)". Two weeks later, compare: if CTR or clicks fell, put the old title/description back and log it.
+
 ## UK twins (hreflang on both sites)
 - .com side: `uk_twin=` argument on `page()` in `pages.py`/`guides.py`.
 - .co.uk side: WPCode PHP snippet **18648** "dc-hreflang-com-twins" (frontend only) holds the path → .com URL map. **Add a line there whenever a new .com page gets a .co.uk twin**, then check both pages show matching hreflang.
