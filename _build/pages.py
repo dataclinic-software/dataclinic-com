@@ -653,7 +653,7 @@ HEALTH_PAGE = page("/drive-health-check/", "Free Drive Health Check for Windows 
 # ---------------------------------------------------------------- PHOTO & VIDEO REPAIR (1.0.0 30-11-2026; screenshots + rewrite 30-11-2026)
 # Facts only from the Software project's note of 30-11-2026 and Chris's app screenshots. No UK-lab sales copy on the .com.
 PV_SHOTS = [("pvr-01-add-files-and-see-what-can-be-saved", 1264, 825, "Photo & Video Repair file list: five photos and videos checked, each marked Opens fine, Can be repaired or Needs a reference file"),
-            ("pvr-02-photo-cut-short-before-and-after", 1264, 825, "A JPEG photo cut short, before and after repair: about 73% survives and the missing part shows grey"),
+            ("pvr-02-photo-cut-short-before-and-after", 1264, 825, "A JPEG photo cut short, shown as it is now and after repair: the picture is the same because about 73% survives and the missing part stays grey, but the repaired copy opens everywhere"),
             ("pvr-03-photo-wont-open-needs-a-good-photo", 1264, 494, "A photo whose start is damaged, with a button to add a reference photo from the same camera"),
             ("pvr-04-photo-repaired-with-a-good-photo", 1264, 825, "Photo repaired using a reference photo: Windows could not show it before, the repaired copy opens"),
             ("pvr-05-raw-camera-copy-rescued", 1264, 825, "A damaged CR2 RAW file: the smaller copy the camera stored inside it is rescued as a new photo"),
@@ -726,7 +726,7 @@ REPAIR_PAGE = page("/photo-video-repair/", "Fix Corrupted Photos & Videos – JP
 <div class="center"><h2>What it repairs</h2></div>
 <div class="pvrow"><div><h3>Photos cut short — half grey, or refused by phones and printers</h3>
 <p>The end of the photo is missing, often after a recovery or when a card was removed while copying. Windows may show part of it, but many programs, phones and printing services refuse it. The repair keeps every intact part and closes the file properly, so the repaired copy opens everywhere. It tells you how much survives; the missing part shows grey.</p></div>
-<div class="hcshots">{pv_fig("pvr-02-photo-cut-short-before-and-after", "<b>Before and after.</b> About 73% of this photo survives.")}</div></div>
+<div class="hcshots">{pv_fig("pvr-02-photo-cut-short-before-and-after", "<b>Same picture &mdash; now a file that opens.</b> About 73% of this photo survives, so it looks the same after the repair. What changes is the file: it now opens in every program, phone and printing service. The grey part is gone for good.")}</div></div>
 <div class="pvrow rev"><div><h3>Photos that won't open at all</h3>
 <p>When the start of a photo — the part that tells a viewer how to read it — is damaged, nothing can open it, but the picture data after it may still be fine. Add a reference photo: a good photo taken with the same camera, at the same size and quality settings, ideally on the same day. The repair gives the photo a new start and keeps all of its own picture data.</p></div>
 <div class="hcshots">{pv_fig("pvr-03-photo-wont-open-needs-a-good-photo", "<b>Needs a reference file.</b> It tells you exactly what to add.")}{pv_fig("pvr-04-photo-repaired-with-a-good-photo", "<b>Repaired.</b> Windows couldn't show it before; the repaired copy opens.")}</div></div>
