@@ -180,9 +180,9 @@ dict(slug="recover-deleted-files-external-hard-drive", product="hdd", twin=CO_UK
       ("Does it work with Seagate, WD, Toshiba and other brands?", "Yes — the brand doesn't matter for deleted files. What matters is that the drive still works.")]),
 # ------------------------------------------------------------------ 6
 dict(slug="read-mac-drive-on-windows", product="hdd", twin=CO_UK + "/read-mac-drive-on-windows/",
- title="Mac Drive on a Windows PC? How to Read It and Get Your Files Off",
+ title="How to Read a Mac Drive on Windows 10/11 (APFS & HFS+)",
  h1="Read a Mac drive on Windows and copy your files off",
- desc="Windows can't open Mac APFS or HFS+ drives and offers to format them. How to read a Mac-formatted drive on Windows and copy your files to a Windows drive — no Mac needed.",
+ desc="Windows says your Mac drive needs formatting? Don't. Read APFS and HFS+ (Mac OS Extended) drives on Windows 10/11 and copy your files off. Free scan and preview.",
  answer="Windows can't read drives formatted on a Mac (APFS, HFS+ or HFS), so it shows them as unreadable or asks you to format them — don't. The drive is fine. Recovery for Hard Drives reads Mac drives on Windows and copies the files onto a Windows drive, including files the Mac had deleted where an old copy of the file table survives.",
  body=f"""
 <h2>Why Windows can't open it</h2>
