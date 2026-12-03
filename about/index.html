@@ -67,7 +67,7 @@ function dcConsent(v){try{localStorage.setItem('dcCk',v)}catch(e){}document.getE
 function dcCookieSettings(){document.getElementById('ckbar').hidden=false;return false}
 function dcEv(n,p){if(window.dcGaOn)gtag('event',n,p||{})}
 (function(){var v=null;try{v=localStorage.getItem('dcCk')}catch(e){}if(v==='y')dcGa();else if(v!=='n')document.getElementById('ckbar').hidden=false})();
-(function(){try{if(!navigator.sendBeacon||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;var r='';try{if(document.referrer){var u=new URL(document.referrer);r=u.hostname}}catch(e){}navigator.sendBeacon('https://www.dataclinic.co.uk/wp-json/dc/v1/pv?p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(r))}catch(e){}})();
+(function(){try{if(!window.fetch||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;var r='';try{if(document.referrer){var u=new URL(document.referrer);r=u.hostname}}catch(e){}fetch('https://www.dataclinic.co.uk/wp-json/dc/v1/pv?p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(r),{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){})}catch(e){}})();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';
 if(/\.exe($|[?&])/i.test(h))dcEv('dc_com_download_click',{product:/HardDrive/i.test(h)?'hdd':/HealthCheck/i.test(h)?'health':/PhotoVideo/i.test(h)?'repair':'card',page:location.pathname});
 else if(/buy\.stripe\.com/.test(h))dcEv('dc_com_buy_click',{plan:(/bJe5k/.test(h)?'personal_28d':/dRm6o/.test(h)?'personal_1y':'business_1y'),page:location.pathname})});

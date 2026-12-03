@@ -37,7 +37,7 @@ For Claude sessions and scheduled tasks. Read before changing the site. Owner: C
 - GA4 still only sees visitors who accept cookies; report the counter as the true .com download figure, GA4 / Search Console for visits.
 
 ### Page views (cookieless) — added 03-12-2026 (Chris)
-- Every page sends one `navigator.sendBeacon` to `https://www.dataclinic.co.uk/wp-json/dc/v1/pv?p=<path>&r=<referring host>` (script in layout.py, after the cookie code). Server side = the same WPCode snippet 18722 (route `dc/v1/pv`); it stores only `day|path|referrer host` counts in the option `dc_pv_counts` (no IP, no cookies, no user agent; bots skipped; ~90 days kept). Chris approved the privacy-note sentence about it.
+- Every page sends one cookieless `fetch` (POST, no-cors, keepalive, credentials omitted — sendBeacon was silently dropped in testing) to `https://www.dataclinic.co.uk/wp-json/dc/v1/pv?p=<path>&r=<referring host>` (script in layout.py, after the cookie code). Server side = the same WPCode snippet 18722 (route `dc/v1/pv`); it stores only `day|path|referrer host` counts in the option `dc_pv_counts` (no IP, no cookies, no user agent; bots skipped; ~90 days kept). Chris approved the privacy-note sentence about it.
 - Read with the WP app password: `GET https://www.dataclinic.co.uk/wp-json/dc/v1/pv-stats` → `{"yyyy-mm-dd|/path/|host": n}` (UTC days). Referrer `direct` = none, `internal` = another dataclinic.com page. Ignore `claude-test`. Report these as the true .com visit figures; GA4 stays consent-only.
 
 ## Content priorities (Chris, 30-11-2026)
