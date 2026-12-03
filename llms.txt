@@ -25,3 +25,4 @@
 - [Recover deleted or formatted photos from an SD card](https://www.dataclinic.com/guides/recover-deleted-photos-sd-card/)
 - [Is my hard drive failing? The signs, and when to stop](https://www.dataclinic.com/guides/is-my-hard-drive-failing/)
 - [Recuva not finding your files? Why, and what to try next](https://www.dataclinic.com/guides/recuva-not-finding-files/)
+- [Repair a corrupted MP4 or MOV video that won't play](https://www.dataclinic.com/guides/repair-corrupted-mp4-video/)

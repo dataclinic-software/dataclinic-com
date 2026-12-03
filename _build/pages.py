@@ -297,6 +297,7 @@ CARD_PAGE = page("/memory-card-recovery-software/", "Free Memory Card & SD Card 
 <section><div class="wrap center">
 <h2>Files on a hard drive, SSD or USB stick?</h2>
 <p class="intro">USB sticks hold many file types the card tool doesn't look for — spreadsheets, presentations, archives. Use <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> instead: free to scan and preview.</p>
+<p class="intro">Video on the card won't play after the camera, dashcam or drone lost power? <a href="/guides/repair-corrupted-mp4-video/">How to repair a corrupted MP4 or MOV video →</a></p>
 <p class="muted small">What's new in {CARD['version']} ({CARD['released']}): memory cards only (USB sticks are covered by Recovery for Hard Drives); deep scan checks every photo all the way through and marks damaged ones honestly; new results screen with filters and helper tips.</p>
 </div></section>
 {faq_block(CARD_FAQ)}
@@ -761,6 +762,7 @@ REPAIR_PAGE = page("/photo-video-repair/", "Fix Corrupted Photos & Videos – JP
 <h2>Free to check. One licence for both programs.</h2>
 <p>Checking files and previewing every repair is free. Saving repaired files needs a Data Clinic licence key — the same key as <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>, and all three of its licences include Photo &amp; Video Repair. Already have one? Just paste your key. <a href="/pricing/">See the licences →</a></p>
 <p>Lost the files altogether? Photo &amp; Video Repair repairs files you already have. Find deleted photos on a memory card with the free <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a>, or on a hard drive, SSD or USB stick with <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> — then repair any that open broken.</p>
+<p>Step by step for videos: <a href="/guides/repair-corrupted-mp4-video/">repair a corrupted MP4 or MOV video that won't play →</a></p>
 <h2>What you need</h2>
 <ul>
 <li>Windows 10 or 11, 64-bit.</li>

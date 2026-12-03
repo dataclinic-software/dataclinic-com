@@ -1,5 +1,6 @@
 """Guides for dataclinic.com. Each: direct answer first, safe steps, what not to do, software steps, honest limits, FAQ."""
 from config import *
+from pages import pv_fig
 
 HDD_DL = HDD["installer"]
 LAB = (f'Data Clinic\'s own lab is in the UK (<a href="{CO_UK}/">dataclinic.co.uk</a>); elsewhere, '
@@ -83,7 +84,7 @@ dict(slug="recover-formatted-hard-drive", product="hdd", twin=CO_UK + "/recover-
 <h2>Honest limits</h2>
 <ul>
 <li>Anything copied onto the drive since the format has overwritten something.</li>
-<li>Large videos are often stored in fragments; a deep scan may recover them incomplete.</li>
+<li>Large videos are often stored in fragments; a deep scan may recover them incomplete. If a recovered video won't play, see <a href="/guides/repair-corrupted-mp4-video/">how to repair a corrupted MP4 or MOV</a>.</li>
 <li>Files found only by content have no original names or folders.</li>
 </ul>
 <p>Tried Recuva or another free tool after the format and found little? <a href="/guides/recuva-not-finding-files/">Recuva not finding files →</a></p>
@@ -279,7 +280,7 @@ dict(slug="recover-deleted-photos-sd-card", product="card",
 <ul>
 <li>Photos that have been overwritten can't be recovered.</li>
 <li>Deep-scan results come back without their original file names.</li>
-<li>Videos stored in fragments can come back incomplete.</li>
+<li>Videos stored in fragments can come back incomplete. A recovered video that won't play may still be repairable — <a href="/guides/repair-corrupted-mp4-video/">repair a corrupted MP4 or MOV →</a></li>
 <li>A card that shows <b>0 MB</b>, isn't recognised or gives constant errors has failed physically — no software can fix that. If many recovered photos are damaged, the card itself may be failing; stop using it.</li>
 </ul>
 <p>Camera raw formats not in the list above, or a card in a USB card reader with other file types? <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> can also scan a card in a reader and recognises many more formats.</p>
@@ -392,4 +393,82 @@ dict(slug="recuva-not-finding-files", product="hdd", twin=CO_UK + "/recuva-alter
       ("Can another program find files Recuva missed?", "Sometimes — mainly on formatted, RAW or Mac-formatted drives, where a different scan method or file system support makes the difference. Never for overwritten files or files an SSD has erased. With Recovery for Hard Drives the scan and preview are free, so you can check before you pay."),
       ("Recuva recovered my files but they won't open. Why?", "They were probably partly overwritten, stored in fragments, or read from a drive that is starting to fail. If the drive has been slow or noisy, stop using it and read the signs of a failing drive."),
       ("Is Recovery for Hard Drives free?", "Scanning and previewing are free. Saving recovered files needs a licence, from £39.99 for 28 days. It runs on Windows 10 and 11, 64-bit.")]),
+# ------------------------------------------------------------------ 12
+dict(slug="repair-corrupted-mp4-video", product="repair", published="2026-12-03",
+ title="Repair a Corrupted MP4 or MOV Video That Won't Play (After a Power Loss)",
+ h1="Repair a corrupted MP4 or MOV video that won't play",
+ desc="Camera, phone, dashcam or drone lost power while recording and the video won't play? Why it happens, what not to do, and how to rebuild MP4/MOV video and sound on Windows.",
+ answer="When a camera, phone, dashcam or drone loses power — or the card is pulled out — while recording, the video's <b>index</b> (the list of where every frame is) never gets written. The picture and sound are usually still in the file, but no player can find them, so it won't open. Make a copy, keep the original safe, and rebuild the index using a good video from the same device, recorded at the same resolution and frame rate. A few seconds of reference video is enough.",
+ body=f"""
+<h2>Which problem do you have?</h2>
+<div style="overflow-x:auto"><table class="tbl">
+<thead><tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>The file is a normal size (often hundreds of MB) but won't open in any player</td><td>Recording stopped suddenly — battery died, power cut, card removed — so the index was never written</td><td>Repair it with a reference video (below)</td></tr>
+<tr><td>It plays, then stops early or freezes at the same point</td><td>The file was cut short, often during copying or recovery</td><td>The part that's there can be kept; the missing end can't be brought back</td></tr>
+<tr><td>The file is 0 KB, or missing altogether</td><td>Nothing was saved, or the file was deleted</td><td>Nothing to repair — try to <a href="#deleted">recover it first</a></td></tr>
+<tr><td>The card or drive isn't detected, shows 0 MB or keeps disconnecting</td><td>A hardware fault in the card or drive</td><td>Stop — see the box below</td></tr>
+</tbody></table></div>
+
+<h2>Do this first</h2>
+<ul>
+<li><b>Copy the broken video to your PC</b> and keep the original card or folder as it is. Work on copies only.</li>
+<li><b>Stop recording on that card.</b> New footage can overwrite what's left of anything else you need from it.</li>
+<li><b>Find a reference video</b>: a good, playable video from the <i>same</i> camera, phone, dashcam or drone, recorded at the <i>same resolution and frame rate</i>. A few seconds is enough. If you don't have one, record a short clip now with the same settings.</li>
+</ul>
+<div class="callout warn"><b>Stop if the card or drive is physically failing.</b> A memory card, USB stick or drive that isn't recognised, shows 0 MB, gives constant errors or keeps disconnecting has a hardware fault, and no software can fix it. Stop using it — use a data recovery lab. {LAB}</div>
+
+<h2>What not to do</h2>
+<ul>
+<li><b>Don't format the card in the camera</b> “to fix it” before every file you need is copied off.</li>
+<li><b>Don't rename the file</b> to another extension, or convert it to another format, hoping it will play. It's the missing index that stops it, not the name or the player.</li>
+<li><b>Don't edit or overwrite the original.</b> Every repair attempt should start from an untouched copy.</li>
+<li><b>Think twice before uploading private footage</b> to a website to be repaired. With software on your own PC, the video never leaves it.</li>
+</ul>
+
+<h2>Rebuild the video with Photo &amp; Video Repair</h2>
+<p><a href="/photo-video-repair/">Data Clinic Photo &amp; Video Repair</a> rebuilds MP4 and MOV videos (H.264 and HEVC) recorded when the power was lost — picture and sound. Checking the file and previewing the repair are free.</p>
+<ol class="numbered">
+<li><b>Download and install</b> Photo &amp; Video Repair on a Windows 10 or 11 PC. It doesn't need administrator rights.</li>
+<li><b>Add the broken video</b> — or a whole folder, or drag files onto the window. Each file gets a plain verdict: <i>Opens fine</i>, <i>Can be repaired</i>, <i>Needs a reference file</i> or <i>Can't be repaired</i>.</li>
+<li><b>Add the reference video</b> when it asks. A video recorded when the power was lost will say it needs one.</li>
+<li><b>Preview the result.</b> It rebuilds the index frame by frame and tells you the length, number of frames and resolution, so you can see what you're getting before you save.</li>
+<li><b>Save the repaired copy.</b> It's saved as a new file with “(repaired)” in the name; your original is never changed. Saving needs a Data Clinic licence key — the same key as Recovery for Hard Drives. <a href="/pricing/">See the licences</a>.</li>
+</ol>
+<div class="hcshots">
+{pv_fig("pvr-06-video-power-cut-needs-a-good-video", "<b>Power cut while recording.</b> The index is missing, so it asks for a good video from the same camera.")}
+{pv_fig("pvr-07-video-rebuilt-picture-and-sound", "<b>Rebuilt.</b> 134 frames, picture and sound, previewed before saving.")}
+</div>
+
+<h2>If the result isn't right</h2>
+<ul>
+<li><b>The picture looks scrambled:</b> the reference video was recorded with different settings. Try another reference from the same device, at the same resolution and frame rate.</li>
+<li><b>A short click in the sound</b> where the recording was cut off is normal.</li>
+<li><b>No sound:</b> if the sound couldn't be rebuilt, the program tells you before you save, rather than saying “fixed”.</li>
+</ul>
+
+<h2 id="deleted">If the video was deleted, or the card was formatted</h2>
+<p>Photo &amp; Video Repair repairs files you already have — it doesn't find deleted ones. Recover the video first, then repair it if it won't play:</p>
+<ul>
+<li><b>SD or microSD card</b> (cameras, dashcams, drones, action cameras): the free <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a>. <a href="/guides/recover-deleted-photos-sd-card/">Card recovery guide →</a></li>
+<li><b>Hard drive, SSD or USB stick:</b> <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>. <a href="/guides/recover-formatted-usb-stick/">Formatted USB stick guide →</a></li>
+</ul>
+<p>Large videos are often stored in pieces, so a deep scan can bring them back incomplete. That missing footage can't be repaired back in.</p>
+
+<h2>Honest limits</h2>
+<ul>
+<li><b>Footage that was never written, or has been overwritten, is gone</b> — with this or any other program.</li>
+<li>A video that was simply cut short plays up to where it stops; the rest can't be added back.</li>
+<li>You need a reference video from the same device at the same settings. Without one, a power-cut video can't be rebuilt.</li>
+<li>If a file can't be repaired, the program says so and suggests a professional data recovery lab.</li>
+<li>It runs on Windows 10 and 11, 64-bit. Copy videos off a phone or Mac to a Windows PC first.</li>
+</ul>
+<p>Photos that won't open either? The same program repairs JPEG photos and rescues pictures from damaged camera RAW files. <a href="/photo-video-repair/">What it repairs →</a></p>
+""",
+ faq=[("Why won't my MP4 play after the battery died?", "An MP4 or MOV file keeps its index — the list of where every frame is — and the camera or phone writes it when recording stops normally. If the power goes first, the index is never written, so players can't open the file even though the picture and sound are usually still there."),
+      ("Can a corrupted MP4 be repaired without a reference video?", "Not when the index is missing after a power loss: the reference video, from the same device at the same resolution and frame rate, tells the program how the footage was recorded. A video that was only cut short plays up to where it stops."),
+      ("Does it work on dashcam, drone, action camera and phone videos?", "It works on MP4 and MOV files using H.264 or HEVC, which most of these devices record. What matters is having a good video from the same device at the same settings to use as the reference."),
+      ("Will repairing change my original video?", "No. The repaired video is saved as a new file with “(repaired)” in the name, and the original is never changed."),
+      ("Is it free?", "Checking the video and previewing the repair are free. Saving the repaired copy needs a Data Clinic licence key — the same key as Recovery for Hard Drives, so one key works for both."),
+      ("The repaired video looks scrambled. What now?", "The reference video was recorded with different settings. Use another reference from the same device, recorded at the same resolution and frame rate.")]),
 ]

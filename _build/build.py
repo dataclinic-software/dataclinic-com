@@ -1,7 +1,7 @@
 """Build dataclinic.com into ../dist. Run from src/: python3 build.py"""
 import os, shutil, datetime
 from config import *
-from layout import page, faq_block, faq_schema, band, dl_hdd, dl_card, jsonld, E
+from layout import page, faq_block, faq_schema, band, dl_hdd, dl_card, dl_repair, jsonld, E
 import pages
 from guides import GUIDES
 
@@ -42,14 +42,18 @@ cards = []
 for g in GUIDES:
     path = f"/guides/{g['slug']}/"
     prod = g["product"]
-    cta = (band("See what's recoverable — free", "Scan and preview for free on Windows 10 or 11. Pay only to save files.", dl_hdd("Download Recovery for Hard Drives"))
-           if prod == "hdd" else
-           band("Recover your photos — free", "Data Clinic Recovery for Memory Cards. Windows 10 or 11.", dl_card("Download free")))
-    side = ('<aside class="side"><div class="sidebox"><h3>Recovery for Hard Drives</h3><p>Free scan and preview. Strictly read-only. Checks drive health first.</p>'
-            f'{dl_hdd("Download free", "btn sm")}<p class="small"><a href="/hard-drive-recovery-software/">How it works →</a></p></div></aside>'
-            if prod == "hdd" else
-            '<aside class="side"><div class="sidebox"><h3>Recovery for Memory Cards</h3><p>Free for SD and microSD cards. No registration.</p>'
-            f'{dl_card("Download free", "btn sm")}<p class="small"><a href="/memory-card-recovery-software/">How it works →</a></p></div></aside>')
+    if prod == "repair":
+        cta = band("Repair your photos and videos", "Free check and preview on Windows 10 and 11. Your originals are never changed.", dl_repair("Download Photo &amp; Video Repair"))
+        side = ('<aside class="side"><div class="sidebox"><h3>Photo &amp; Video Repair</h3><p>Repairs JPEG, camera RAW and MP4/MOV files. Free check and preview. Originals never changed.</p>'
+                f'{dl_repair("Download free to try", "btn sm")}<p class="small"><a href="/photo-video-repair/">How it works →</a></p></div></aside>')
+    elif prod == "hdd":
+        cta = band("See what's recoverable — free", "Scan and preview for free on Windows 10 or 11. Pay only to save files.", dl_hdd("Download Recovery for Hard Drives"))
+        side = ('<aside class="side"><div class="sidebox"><h3>Recovery for Hard Drives</h3><p>Free scan and preview. Strictly read-only. Checks drive health first.</p>'
+                f'{dl_hdd("Download free", "btn sm")}<p class="small"><a href="/hard-drive-recovery-software/">How it works →</a></p></div></aside>')
+    else:
+        cta = band("Recover your photos — free", "Data Clinic Recovery for Memory Cards. Windows 10 or 11.", dl_card("Download free"))
+        side = ('<aside class="side"><div class="sidebox"><h3>Recovery for Memory Cards</h3><p>Free for SD and microSD cards. No registration.</p>'
+                f'{dl_card("Download free", "btn sm")}<p class="small"><a href="/memory-card-recovery-software/">How it works →</a></p></div></aside>')
     article = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
                "author": {"@type": "Organization", "name": "Data Clinic Ltd"},
                "publisher": {"@type": "Organization", "name": "Data Clinic Ltd", "logo": {"@type": "ImageObject", "url": SITE + "/img/logo.png"}},
