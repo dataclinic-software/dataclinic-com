@@ -681,6 +681,11 @@ REPAIR_APP = {"@context": "https://schema.org", "@type": "SoftwareApplication", 
                               "Rescues the camera's embedded copy from damaged RAW files (CR2, NEF, ARW, DNG and others)",
                               "Rebuilds MP4 and MOV videos (H.264, HEVC) recorded when power was lost, picture and sound",
                               "Checks whole folders and saves all repaired copies at once", "Never changes your original files", "13 languages"]}
+REPAIR_VIDEO = {"@context": "https://schema.org", "@type": "VideoObject", "name": "Data Clinic Photo & Video Repair – how it works",
+                "description": "How Data Clinic Photo & Video Repair checks photos and videos that won't open, previews the repair for free, rebuilds damaged photos and power-cut videos using a good file from the same camera, and saves repaired copies without changing the originals.",
+                "thumbnailUrl": SITE + "/img/photo-video-repair-video-poster.jpg", "contentUrl": SITE + "/img/photo-video-repair-how-it-works.mp4",
+                "uploadDate": "2026-12-03T11:00:00+00:00", "duration": "PT1M4S",
+                "publisher": {"@type": "Organization", "name": "Data Clinic Ltd"}}
 REPAIR_FAQ = [
     ("How do I repair a corrupted JPEG photo?", "Add it to Photo & Video Repair. It checks the file and tells you in plain words what is wrong: cut short, damaged part-way through, or damaged at the start. You see the repaired photo before you save it. A photo whose start is damaged needs a reference photo: a good photo taken with the same camera, at the same size and quality settings — ideally on the same day."),
     ("How do I fix an MP4 or MOV video that won't play?", "The most common cause is a camera or phone losing power, or the card being removed, while recording. The video's index — the list of where every frame is — is never written, but the frames are usually still there. Add the broken video plus a reference video: a good video from the same camera or phone, at the same resolution and frame rate. A few seconds is enough. The program rebuilds the index frame by frame, picture and sound. H.264 and HEVC are supported."),
@@ -722,6 +727,8 @@ REPAIR_PAGE = page("/photo-video-repair/", "Fix Corrupted Photos & Videos – JP
 <div class="step"><h3>Preview the repair</h3><p>See what's wrong in plain words, and the photo or video as it will look after the repair.</p><span class="tag">Free</span></div>
 <div class="step"><h3>Save repaired copies</h3><p>One or all of them, as new files. Needs a Data Clinic licence key.</p><span class="tag">Licence</span></div>
 </div>
+<div class="pvvid" id="video"><h3>Watch it in a minute</h3><p class="muted">Real screens from the program, step by step. Captions on screen, so no sound needed.</p>
+<video controls playsinline preload="none" width="1920" height="1080" poster="/img/photo-video-repair-video-poster.jpg" onplay="if(!this.dataset.p){{this.dataset.p=1;dcEv('dc_com_video_play',{{video:'pvr-how-it-works'}})}}"><source src="/img/photo-video-repair-how-it-works.mp4" type="video/mp4">Your browser can't play this video. <a href="/img/photo-video-repair-how-it-works.mp4">Download it (6.4 MB)</a>.</video></div>
 </div></section>
 
 <section class="alt" id="repairs"><div class="wrap">
@@ -764,5 +771,5 @@ REPAIR_PAGE = page("/photo-video-repair/", "Fix Corrupted Photos & Videos – JP
 </div></section>
 {faq_block(REPAIR_FAQ)}
 {band("Repair your photos and videos", "Free check and preview on Windows 10 and 11. Your originals are never changed.", dl_repair("Download free for Windows"))}
-""", uk_twin=REPAIR["cot_uk"], schema=[REPAIR_APP, faq_schema(REPAIR_FAQ)],
+""", uk_twin=REPAIR["cot_uk"], schema=[REPAIR_APP, REPAIR_VIDEO, faq_schema(REPAIR_FAQ)],
                    crumbs=[("/", "Home"), ("/photo-video-repair/", "Photo & Video Repair")])
