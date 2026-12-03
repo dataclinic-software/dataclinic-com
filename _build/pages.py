@@ -135,6 +135,26 @@ HOME = page("/", "Data Recovery Software for Windows — See Your Files Before Y
 """, schema=[ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "Data Clinic Recovery Software", "url": SITE + "/"}])
 
 # ---------------------------------------------------------------- HDD PRODUCT
+
+def how_video(slug, ev, mins, mb, heading):
+    return (f'<div class="pvvid" id="video"><h3>{heading}</h3><p class="muted">Real screens from the program, step by step. Captions on screen, so no sound needed.</p>\n'
+            f'<video controls playsinline preload="none" width="1920" height="1080" poster="/img/{slug}-video-poster.jpg" '
+            f'onplay="if(!this.dataset.p){{this.dataset.p=1;dcEv(\'dc_com_video_play\',{{video:\'{ev}\'}})}}">'
+            f'<source src="/img/{slug}-how-it-works.mp4" type="video/mp4">Your browser can\'t play this video. '
+            f'<a href="/img/{slug}-how-it-works.mp4">Download it ({mb} MB)</a>.</video></div>')
+
+def video_schema(slug, name, desc, dur):
+    return {"@context": "https://schema.org", "@type": "VideoObject", "name": name, "description": desc,
+            "thumbnailUrl": SITE + f"/img/{slug}-video-poster.jpg", "contentUrl": SITE + f"/img/{slug}-how-it-works.mp4",
+            "uploadDate": "2026-12-03T23:30:00+00:00", "duration": dur, "publisher": {"@type": "Organization", "name": "Data Clinic Ltd"}}
+
+HDD_VIDEO = video_schema("recovery-for-hard-drives", "Data Clinic Recovery for Hard Drives – how it works",
+    "How Data Clinic Recovery for Hard Drives checks a drive's health first, scans for deleted and lost files, shows how likely each file is to come back, previews them for free, saves them to a different drive, and how the Ask Rex assistant can do it for you.", "PT1M38S")
+CARD_VIDEO = video_schema("memory-card-recovery", "Data Clinic Memory Card Recovery – how it works",
+    "How the free Data Clinic Memory Card Recovery scans an SD or microSD card, shows deleted photos with thumbnails, previews them, saves them to a folder on your computer and warns you if the card is physically failing.", "PT1M6S")
+HEALTH_VIDEO = video_schema("drive-health-check", "Data Clinic Drive Health Check – how it works",
+    "How the free Data Clinic Drive Health Check gives every drive a plain verdict, explains early warning signs, runs a read-only surface test, and how the Drive Health Monitor warns you as soon as a drive starts to fail.", "PT1M")
+
 HDD_FAQ = [
     ("Is the scan really free?", "Yes. Choosing the drive, scanning, imaging, previewing files, the job report and CSV export are all free. You only need a licence at the final step, to save recovered files."),
     ("Can this software damage my drive or make things worse?", "No. It opens the drive strictly read-only and never writes to, repairs or formats it. The one caution: if a drive is physically failing, any reading — by any software — makes the failing hardware work. That's why it checks the drive's own health report before every scan, and stops and tells you when it sees failure symptoms."),
@@ -203,6 +223,7 @@ HDD_PAGE = page("/hard-drive-recovery-software/", "Hard Drive & SSD Recovery Sof
 <div class="step"><h3>Pick files</h3><p>Browse with thumbnail previews, folders and filters. Files that can't be recovered are hidden by default.</p><span class="tag">Free</span></div>
 <div class="step"><h3>Save files</h3><p>Choose another drive to save to. Enter your licence key here — and only here.</p><span class="tag pay">Licence needed</span></div>
 </div>
+{how_video("recovery-for-hard-drives", "hdd-how-it-works", 0, 9.2, "Watch it in 90 seconds")}
 <div class="split" style="margin-top:56px">
 <div class="shot"><img src="/img/hdd-01-drive-picker.jpg" alt="The drive picker only lists drives that can safely be read" width="925" height="511" loading="lazy"></div>
 <div><h3>It can't touch the wrong drive</h3><p class="muted">The picker only lists drives that can safely be read. The drive Windows runs from never appears, so it can never be scanned or changed — and recovered files can only be saved to a different drive. Enforced, not just advised.</p>
@@ -235,7 +256,7 @@ HDD_PAGE = page("/hard-drive-recovery-software/", "Hard Drive & SSD Recovery Sof
 </div></section>
 {faq_block(HDD_FAQ)}
 {band("See what's recoverable — before you pay", f"Free download for Windows 10 and 11. Version {H['version']}.", dl_hdd("Download free"))}
-""", uk_twin=H["cot_uk"], schema=[HDD_APP, faq_schema(HDD_FAQ)],
+""", uk_twin=H["cot_uk"], schema=[HDD_APP, HDD_VIDEO, faq_schema(HDD_FAQ)],
                 crumbs=[("/", "Home"), ("/hard-drive-recovery-software/", "Recovery for Hard Drives")])
 
 # ---------------------------------------------------------------- CARD PRODUCT
@@ -272,6 +293,7 @@ CARD_PAGE = page("/memory-card-recovery-software/", "Free Memory Card & SD Card 
 <div class="step"><h3>Scan</h3><p>A <b>quick scan</b> finds recently deleted files with their names; a <b>deep scan</b> finds photos and videos on a formatted card or one with a damaged file table.</p></div>
 <div class="step"><h3>Save</h3><p>Preview what was found and save it to a different drive — never back onto the card.</p></div>
 </div>
+{how_video("memory-card-recovery", "card-how-it-works", 0, 6.1, "Watch it in a minute")}
 </div></section>
 
 <section class="alt"><div class="wrap split">
@@ -302,7 +324,7 @@ CARD_PAGE = page("/memory-card-recovery-software/", "Free Memory Card & SD Card 
 </div></section>
 {faq_block(CARD_FAQ)}
 {band("Get your photos back — free", "Windows 10 and 11, 64-bit. No registration.", dl_card("Free download"))}
-""", uk_twin=CARD["cot_uk"], schema=[CARD_APP, faq_schema(CARD_FAQ)],
+""", uk_twin=CARD["cot_uk"], schema=[CARD_APP, CARD_VIDEO, faq_schema(CARD_FAQ)],
                  crumbs=[("/", "Home"), ("/memory-card-recovery-software/", "Recovery for Memory Cards")])
 
 # ---------------------------------------------------------------- PRICING
@@ -603,6 +625,7 @@ HEALTH_PAGE = page("/drive-health-check/", "Free Drive Health Check for Windows 
 <div class="card"><h3>🔴 Stop using it</h3><p>The report shows the drive is failing. Every further use can make it worse — take it to a professional data recovery lab if the files matter.</p></div>
 <div class="card"><h3>⚪ Can't read the health report</h3><p>Common with USB cases and memory sticks, which often don't pass the report through to Windows.</p></div>
 </div>
+{how_video("drive-health-check", "health-how-it-works", 0, 3.5, "Watch it in a minute")}
 </div></section>
 
 <section id="monitor"><div class="wrap">
@@ -649,7 +672,7 @@ HEALTH_PAGE = page("/drive-health-check/", "Free Drive Health Check for Windows 
 </div></section>
 {faq_block(HEALTH_FAQ)}
 {band("Check your drives — free", "Windows 10 and 11, 64-bit. It never writes to any drive.", dl_health("Free download"))}
-""", uk_twin=HEALTH["cot_uk"], schema=[HEALTH_APP, faq_schema(HEALTH_FAQ)],
+""", uk_twin=HEALTH["cot_uk"], schema=[HEALTH_APP, HEALTH_VIDEO, faq_schema(HEALTH_FAQ)],
                    crumbs=[("/", "Home"), ("/drive-health-check/", "Drive Health Check")])
 
 
