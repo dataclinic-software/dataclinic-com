@@ -539,6 +539,8 @@ PRIVACY = PRIVACY.replace('<section class="tight"><div class="wrap narrow prose 
                           '<b>This website (dataclinic.com)</b> sets no cookies unless you agree. If you choose "Yes" in the cookie '
                           'message, it uses Google Analytics cookies to count visits and see which pages help people; '
                           'you can change your mind at any time with "Cookie settings" at the bottom of every page. '
+                          'Without cookies, we also count page views: just the page, the day and the website you came from, '
+                          'with no IP address and nothing that identifies you. '
                           'It does not collect personal information. Downloads and some links go to our UK '
                           f'website, <a href="{CO_UK}/">dataclinic.co.uk</a>. The policy below is Data Clinic Ltd\'s '
                           'privacy policy and covers our software.</div>', 1)
