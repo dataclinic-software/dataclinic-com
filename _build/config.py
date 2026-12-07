@@ -55,6 +55,22 @@ PAY = {
     "personal_1y": "https://buy.stripe.com/dRm6oG4ZU9yvgB0fqUao801",
     "business_1y": "https://buy.stripe.com/14AdR83VQ9yv84u0w0ao802",
 }
+# Mac licences (Software project note 06-12-2026): separate products with metadata platform=mac -> DCHM- keys.
+# Use ONLY on the Mac page, and only once the signed Mac builds exist.
+PAY_MAC = {
+    "personal_28d": "https://buy.stripe.com/fZu28qgIC5iffwW4Mgao803",
+    "personal_1y": "https://buy.stripe.com/3cIeVc3VQaCz84u0w0ao804",
+    "business_1y": "https://buy.stripe.com/eVq00i782263fwWfqUao805",
+}
+MAC = {
+    "name": "Data Clinic Recovery for Hard Drives for Mac",
+    "installer": "",   # fill with the signed, notarised build when it ships
+    "version": "",
+    "sha256": "",
+    "cot_uk": CO_UK + "/data-recovery-software-for-hard-drives-mac/",
+}
+MAC_LAUNCHED = False  # page stays noindex and out of nav/sitemap until True
+
 # client_reference_id labels the Stripe checkout session by origin (agreed with the Software project 21-11-2026)
 PAY_REF = "web_com_"
 

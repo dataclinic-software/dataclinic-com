@@ -35,11 +35,12 @@
 <p class="intro">Your licence key:</p>
 <div class="keybox"><button class="btn" id="ty-copy">Copy licence key</button><code id="ty-key"></code></div>
 <p id="ty-type" class="muted"></p><p id="ty-valid" class="muted"></p>
-<p>Open Data Clinic Recovery for Hard Drives, choose <b>Help → Licence…</b> (or enter it on the <b>Save files</b> step), paste the key and press <b>Apply key</b>. We've also emailed it to you.</p>
+<p id="ty-how">Open Data Clinic Recovery for Hard Drives, choose <b>Help → Licence…</b> (or enter it on the <b>Save files</b> step), paste the key and press <b>Apply key</b>. We've also emailed it to you.</p>
 </div>
 <div id="ty-mail" hidden><p class="intro">Your key is in your email.</p></div>
 <div id="ty-late" hidden><p class="intro">Your key will arrive by email within a few minutes. If it hasn't come in 30 minutes, contact <a href="mailto:support@dataclinic.com">support@dataclinic.com</a>.</p></div>
-<p style="margin-top:26px"><a class="btn" href="https://www.dataclinic.co.uk/wp-json/dc/v1/dl?f=DataClinic-HardDriveRecovery-Setup-1.1.2.exe&amp;src=com">Download Data Clinic Recovery for Hard Drives</a></p>
+<p style="margin-top:26px" id="ty-dlrow"><a class="btn" href="https://www.dataclinic.co.uk/wp-json/dc/v1/dl?f=DataClinic-HardDriveRecovery-Setup-1.1.2.exe&amp;src=com">Download Data Clinic Recovery for Hard Drives</a></p>
+<p class="muted small" id="ty-macnote">Bought a licence for Mac? Mac keys start DCHM- and work in the Mac programs only; your licence email has the Mac download link.</p>
 </div></section>
 <script>
 (function(){
@@ -51,6 +52,7 @@ var done=false;function show(id){if(done)return;done=true;$('ty-pending').hidden
 if(!sid){show('ty-mail');return}
 var t0=Date.now(),fails=0;
 function ready(j){show('ty-ready');dcEv('dc_com_licence_key_shown',{type:j.type||''});$('ty-key').textContent=j.key;var t=j.type||'',y=!!j.renews||/1y|year/i.test(t);$('ty-type').textContent=TYPES[t]||'';
+ if(j.platform==='mac'||/^DCHM-/i.test(j.key||'')){$('ty-type').textContent=TYPES[t]?TYPES[t].replace('licence','licence for Mac'):'Licence for Mac';$('ty-how').textContent='Open the Data Clinic program on your Mac and paste the key where it asks for your licence key. Mac keys work in the Mac programs only. We’ve also emailed it to you, with the Mac download link.';$('ty-dlrow').hidden=true;$('ty-macnote').hidden=true}else{$('ty-macnote').hidden=true}
  if(y){$('ty-valid').textContent=j.renews?('Renews automatically on '+fmt(j.renews)):'Renews automatically each year.'}else if(j.expires){$('ty-valid').textContent='Valid until '+fmt(j.expires)+' (does not renew)'}}
 function tick(){if(done)return;if(Date.now()-t0>120000){show('ty-late');return}
  fetch(API+'?session='+encodeURIComponent(sid),{cache:'no-store',credentials:'omit'}).then(function(r){if(r.status===429||r.status===400){show('ty-late');return null}return r.json()}).then(function(j){

@@ -35,6 +35,8 @@ w("/legal/refund-policy/", pages.REFUND)
 w("/legal/licence-agreement/", pages.EULA)
 w("/legal/privacy/", pages.PRIVACY)
 w("/licence/", pages.LICENCE, index=False)
+if MAC_LAUNCHED:  # Mac page is built only once the signed Mac builds exist (Chris, 06-12-2026)
+    w("/hard-drive-recovery-software-mac/", pages.MAC_PAGE)
 w("/404.html", pages.NOTFOUND, index=False)
 
 # ---------------- guides

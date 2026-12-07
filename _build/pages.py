@@ -511,11 +511,12 @@ LICENCE = page("/licence/", "Thank you for your order — Data Clinic Recovery f
 <p class="intro">Your licence key:</p>
 <div class="keybox"><button class="btn" id="ty-copy">Copy licence key</button><code id="ty-key"></code></div>
 <p id="ty-type" class="muted"></p><p id="ty-valid" class="muted"></p>
-<p>Open Data Clinic Recovery for Hard Drives, choose <b>Help → Licence…</b> (or enter it on the <b>Save files</b> step), paste the key and press <b>Apply key</b>. We've also emailed it to you.</p>
+<p id="ty-how">Open Data Clinic Recovery for Hard Drives, choose <b>Help → Licence…</b> (or enter it on the <b>Save files</b> step), paste the key and press <b>Apply key</b>. We've also emailed it to you.</p>
 </div>
 <div id="ty-mail" hidden><p class="intro">Your key is in your email.</p></div>
 <div id="ty-late" hidden><p class="intro">Your key will arrive by email within a few minutes. If it hasn't come in 30 minutes, contact <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>.</p></div>
-<p style="margin-top:26px">{dl_hdd("Download Data Clinic Recovery for Hard Drives")}</p>
+<p style="margin-top:26px" id="ty-dlrow">{dl_hdd("Download Data Clinic Recovery for Hard Drives")}</p>
+<p class="muted small" id="ty-macnote">Bought a licence for Mac? Mac keys start DCHM- and work in the Mac programs only; your licence email has the Mac download link.</p>
 </div></section>
 <script>
 (function(){{
@@ -527,6 +528,7 @@ var done=false;function show(id){{if(done)return;done=true;$('ty-pending').hidde
 if(!sid){{show('ty-mail');return}}
 var t0=Date.now(),fails=0;
 function ready(j){{show('ty-ready');dcEv('dc_com_licence_key_shown',{{type:j.type||''}});$('ty-key').textContent=j.key;var t=j.type||'',y=!!j.renews||/1y|year/i.test(t);$('ty-type').textContent=TYPES[t]||'';
+ if(j.platform==='mac'||/^DCHM-/i.test(j.key||'')){{$('ty-type').textContent=TYPES[t]?TYPES[t].replace('licence','licence for Mac'):'Licence for Mac';$('ty-how').textContent='Open the Data Clinic program on your Mac and paste the key where it asks for your licence key. Mac keys work in the Mac programs only. We’ve also emailed it to you, with the Mac download link.';$('ty-dlrow').hidden=true;$('ty-macnote').hidden=true}}else{{$('ty-macnote').hidden=true}}
  if(y){{$('ty-valid').textContent=j.renews?('Renews automatically on '+fmt(j.renews)):'Renews automatically each year.'}}else if(j.expires){{$('ty-valid').textContent='Valid until '+fmt(j.expires)+' (does not renew)'}}}}
 function tick(){{if(done)return;if(Date.now()-t0>120000){{show('ty-late');return}}
  fetch(API+'?session='+encodeURIComponent(sid),{{cache:'no-store',credentials:'omit'}}).then(function(r){{if(r.status===429||r.status===400){{show('ty-late');return null}}return r.json()}}).then(function(j){{
@@ -798,3 +800,63 @@ REPAIR_PAGE = page("/photo-video-repair/", "Fix Corrupted Photos & Videos – JP
 {band("Repair your photos and videos", "Free check and preview on Windows 10 and 11. Your originals are never changed.", dl_repair("Download free for Windows"))}
 """, uk_twin=REPAIR["cot_uk"], schema=[REPAIR_APP, REPAIR_VIDEO, faq_schema(REPAIR_FAQ)],
                    crumbs=[("/", "Home"), ("/photo-video-repair/", "Photo & Video Repair")])
+
+# ---------------------------------------------------------------- MAC (draft until the signed Mac builds exist)
+MAC_FAQ = [
+    ("Does my Windows licence work on a Mac?", "No. Mac and Windows licences are separate. A Windows key (it starts DCHD-) only unlocks the Windows programs, and a Mac key (it starts DCHM-) only unlocks the Mac programs. If you recover files on both a Mac and a Windows PC, you need one licence for each."),
+    ("I bought the wrong licence. What can I do?", "Email customerservices@dataclinic.co.uk. Within 14 days of buying, a licence can be refunded with no questions asked, so you can buy the right one instead."),
+    ("Which Macs does it run on?", "Macs with Apple silicon or an Intel processor, running macOS 12 Monterey or later."),
+    ("How many Macs can I use it on?", "A Personal licence is for one person's own drives. A Business licence covers up to 3 Macs at one business and allows commercial use on customers' drives."),
+    ("How do I get my licence key?", "By email, straight after payment. Mac keys start DCHM-. If it hasn't arrived within 30 minutes, check your spam folder, then contact " + SUPPORT_EMAIL + "."),
+    ("Are the prices the same as for Windows?", "Yes: £39.99 for 28 days, £69.99 a year and £149 a year for businesses. At checkout you see the price in your own currency."),
+]
+
+
+def mac_pay(kind, src):
+    return f"{PAY_MAC[kind]}?client_reference_id=web_com_mac_{src}"
+
+
+MAC_APP = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": MAC["name"],
+           "operatingSystem": "macOS 12 or later (Apple silicon or Intel)", "applicationCategory": "UtilitiesApplication",
+           "url": SITE + "/hard-drive-recovery-software-mac/",
+           "publisher": {"@type": "Organization", "name": "Data Clinic Ltd"},
+           "offers": [{"@type": "Offer", "name": n, "price": p, "priceCurrency": "GBP", "url": SITE + "/hard-drive-recovery-software-mac/"}
+                      for n, p in [("Personal licence for Mac, 28 days", "39.99"), ("Personal licence for Mac, 1 year", "69.99"),
+                                   ("Business licence for Mac, 1 year", "149")]]}
+
+MAC_DL = (dl_link(MAC["installer"]) if MAC["installer"] else "")
+MAC_PAGE = page("/hard-drive-recovery-software-mac/", "Data Recovery Software for Mac | Data Clinic",
+                "Data Clinic Recovery for Hard Drives for Mac — macOS 12 or later, Apple silicon or Intel. Mac licences from £39.99, separate from Windows licences.",
+                f"""
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Mac software · macOS 12 or later · Apple silicon or Intel</p>
+<h1>Data Clinic Recovery for Hard Drives for Mac</h1>
+<p class="lead">The Mac edition of Data Clinic's recovery software, from a data recovery company that has been recovering data since 2002.</p>
+<div class="ctas">{('<a class="btn" href="' + MAC_DL + '">Download for Mac</a>') if MAC_DL else '<span class="btn line" aria-disabled="true">Mac download — available soon</span>'}<a class="btn ghost" href="#mac-prices">See prices</a></div>
+<p class="fine">macOS 12 Monterey or later · Apple silicon or Intel{(' · version ' + MAC['version']) if MAC['version'] else ''}</p>
+</div></section>
+
+<section class="tight"><div class="wrap narrow">
+<div class="answer-box"><b>Mac and Windows licences are separate.</b> A Mac licence works in Data Clinic's Mac programs only, and a Windows licence works in the Windows programs only — Mac keys start DCHM-, Windows keys start DCHD-. If you recover files on both a Mac and a Windows PC, you need one licence for each. On a Windows PC? You want <a href="/hard-drive-recovery-software/">Recovery for Hard Drives for Windows</a>.</div>
+</div></section>
+
+<section id="mac-prices"><div class="wrap">
+<div class="center"><p class="eyebrow blue">Pricing</p><h2>The same prices as for Windows</h2>
+<p class="intro">These licences are for Mac only. Your licence key (it starts DCHM-) arrives by email straight after payment.</p></div>
+<div class="prices">
+<div class="price"><h3>Personal — 28 days</h3><div class="amt">£39.99</div><div class="per">One-off. Never renews.</div>
+<ul><li>A single recovery job on your own drives</li><li>For your Mac</li><li>Changed your mind? Refund within 14 days</li></ul>
+<a class="btn line" href="{mac_pay('personal_28d', 'page')}">Buy for Mac — £39.99</a></div>
+<div class="price best"><h3>Personal — 1 year</h3><div class="amt">£69.99</div><div class="per">Renews yearly · we email you before it does · cancel any time</div>
+<ul><li>Your own drives, all year</li><li>For your Mac</li><li>Costs less than two 28-day licences</li></ul>
+<a class="btn" href="{mac_pay('personal_1y', 'page')}">Buy for Mac — £69.99</a></div>
+<div class="price"><h3>Business — 1 year</h3><div class="amt">£149</div><div class="per">Renews yearly · we email you before it does · cancel any time</div>
+<ul><li>Mac repair shops, IT support and other businesses</li><li>Commercial use on customers' drives</li><li>Up to 3 Macs at one business</li></ul>
+<a class="btn line" href="{mac_pay('business_1y', 'page')}">Buy for Mac — £149</a></div>
+</div>
+{CUR_NOTE}
+<p class="center muted small" style="margin-top:14px">Secure checkout by Stripe. Licences are sold through Onelink (or "Link"), Stripe's merchant-of-record service, which handles payment, tax and receipts. <a href="/legal/refund-policy/">Refund policy →</a></p>
+</div></section>
+{faq_block(MAC_FAQ)}
+""", uk_twin=MAC["cot_uk"], schema=[MAC_APP, faq_schema(MAC_FAQ)], noindex=not MAC_LAUNCHED,
+                crumbs=[("/", "Home"), ("/hard-drive-recovery-software-mac/", "Recovery for Hard Drives for Mac")])
