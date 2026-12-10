@@ -26,3 +26,4 @@
 - [Is my hard drive failing? The signs, and when to stop](https://www.dataclinic.com/guides/is-my-hard-drive-failing/)
 - [Recuva not finding your files? Why, and what to try next](https://www.dataclinic.com/guides/recuva-not-finding-files/)
 - [Repair a corrupted MP4 or MOV video that won't play](https://www.dataclinic.com/guides/repair-corrupted-mp4-video/)
+- [JPEG photo won't open, or opens half grey? How to repair it](https://www.dataclinic.com/guides/jpeg-photo-wont-open/)
