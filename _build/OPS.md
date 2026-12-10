@@ -49,6 +49,12 @@ For Claude sessions and scheduled tasks. Read before changing the site. Owner: C
 - Title and description only: the h1, body, links, prices and legal pages stay as they are. Use the page's real Search Console queries; honest claims only (e.g. "free scan and preview", never "free recovery" for paid products). At most 2 pages per run, and don't touch a page again within 28 days of its last refresh.
 - Log the baseline (impressions, clicks, CTR, position) in CONTENT-LOG.md as "REFRESH (title + meta only)". Two weeks later, compare: if CTR or clicks fell, put the old title/description back and log it.
 
+## Languages (added 10-12-2026)
+- Translations live under /es/, /de/, … with the same paths as English; design, rules and per-language status in `_build/I18N.md`. Content in `_build/lang/<code>.py`, interface strings in `_build/i18n.py`. Run by the scheduled "DC .com language wave" task.
+- A language is noindex and unlinked until it is switched live in `i18n.LIVE`; English pages are unaffected until then.
+- If you change an English page that has a translation, that's fine: the language task re-translates it (it compares dates). The build FAILS only if you change a string on `/licence/` that a translation swaps — then update the matching pair in `LICENCE_REPL` in `_build/lang/<code>.py`.
+- Never translate the licence agreement, refund or privacy policy; translated pages link to the English ones.
+
 ## UK twins (hreflang on both sites)
 - .com side: `uk_twin=` argument on `page()` in `pages.py`/`guides.py`.
 - .co.uk side: WPCode PHP snippet **18648** "dc-hreflang-com-twins" (frontend only) holds the path → .com URL map. **Add a line there whenever a new .com page gets a .co.uk twin**, then check both pages show matching hreflang.

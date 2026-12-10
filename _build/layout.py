@@ -1,5 +1,6 @@
 """Shared page shell for dataclinic.com."""
-import html, json, hashlib, os
+import html, json, hashlib, os, re
+import i18n
 from config import *
 
 E = html.escape
@@ -25,35 +26,110 @@ NAV = [("/hard-drive-recovery-software/", "Hard Drives"), ("/memory-card-recover
        ("/photo-video-repair/", "Photo & Video Repair"), ("/drive-health-check/", "Health Check"),
        ("/pricing/", "Pricing"), ("/guides/", "Guides"), ("/support/", "Support")]
 
+# ---------------------------------------------------------------- languages (see I18N.md)
+# AVAIL[lang] = set of English paths that have a version in that language; filled by build.py before any page
+# of that language is rendered. English is always complete.
+AVAIL = {}
+_HREF = re.compile(r'href="(/[^"#?]*)([#?][^"]*)?"')
 
-def page(path, title, desc, body, *, uk_twin=None, schema=(), crumbs=None, noindex=False, active=None):
-    """path like '/pricing/'. uk_twin: matching dataclinic.co.uk URL for hreflang en-GB."""
-    url = SITE + path
-    robots = "noindex,follow" if (noindex or not LAUNCHED) else "index,follow"
-    alts = ""
-    if uk_twin:
-        alts = (f'<link rel="alternate" hreflang="en" href="{url}">\n'
+
+def lang_url(lang, path):
+    """URL path of `path` (an English path) in `lang`, or the English path if that page isn't translated."""
+    if lang == "en" or path not in AVAIL.get(lang, ()):
+        return path
+    return i18n.prefix(lang) + path
+
+
+def localise(html_text, lang):
+    """Point every internal link at the `lang` version where one exists; untranslated pages stay English."""
+    if lang == "en":
+        return html_text
+    return _HREF.sub(lambda m: f'href="{lang_url(lang, m.group(1))}{m.group(2) or ""}"', html_text)
+
+
+def _alternates(path, lang, uk_twin):
+    """hreflang links. English pages: only when a live language has this page (otherwise exactly as before)."""
+    live = [c for c in i18n.LANG_INFO if c != "en" and c in i18n.LIVE and path in AVAIL.get(c, ())]
+    if lang != "en" and lang not in i18n.LIVE:
+        return ""  # a language still being built: noindex, no hreflang
+    if not live:
+        if not uk_twin:
+            return ""
+        url = SITE + path
+        return (f'<link rel="alternate" hreflang="en" href="{url}">\n'
                 f'<link rel="alternate" hreflang="en-GB" href="{uk_twin}">\n'
                 f'<link rel="alternate" hreflang="x-default" href="{url}">\n')
+    out = [f'<link rel="alternate" hreflang="en" href="{SITE + path}">\n']
+    for c in live:
+        out.append(f'<link rel="alternate" hreflang="{i18n.LANG_INFO[c][1]}" href="{SITE + i18n.prefix(c) + path}">\n')
+    if uk_twin:
+        out.append(f'<link rel="alternate" hreflang="en-GB" href="{uk_twin}">\n')
+    out.append(f'<link rel="alternate" hreflang="x-default" href="{SITE + path}">\n')
+    return "".join(out)
+
+
+def _lang_menu(path, lang, T):
+    if lang == "en" and not i18n.LIVE:  # no other language live yet: menu exactly as before
+        return "".join(
+            f'<li><a href="/"{" class=cur" if c == "en" else ""}>{n}{"" if c == "en" else " <small>coming soon</small>"}</a></li>'
+            for c, (_, _, _, _, n) in i18n.LANG_INFO.items())
+    items = []
+    for c, (_, _, hl, _, n) in i18n.LANG_INFO.items():
+        if c == lang or c == "en" or c in i18n.LIVE:
+            if c == "en":
+                href = path if path != "/404.html" else "/"
+            else:
+                href = i18n.prefix(c) + (path if path in AVAIL.get(c, ()) else "/")
+            items.append(f'<li><a href="{href}" hreflang="{hl}" lang="{hl}"{" class=cur" if c == lang else ""}>{n}</a></li>')
+        else:
+            items.append(f'<li><a href="{i18n.prefix(lang) + "/" if lang != "en" else "/"}">{n} <small>{T["coming_soon"]}</small></a></li>')
+    return "".join(items)
+
+
+def _lang_memory(path, lang):
+    """Remember the visitor's language, so Stripe's fixed after-payment redirect (/licence/) can send a buyer
+    from a translated page to the licence page in their language. Nothing on English pages until a language is live."""
+    if lang != "en":
+        return f"<script>try{{localStorage.setItem('dcLang','{lang}')}}catch(e){{}}</script>\n"
+    if not i18n.LIVE:
+        return ""
+    if path == "/licence/":
+        targets = {c: i18n.prefix(c) + "/licence/" for c in i18n.LIVE}
+        return ("<script>(function(){try{var t=" + json.dumps(targets) + "[localStorage.getItem('dcLang')];"
+                "if(t)location.replace(t+location.search)}catch(e){}})();</script>\n")
+    return "<script>try{localStorage.removeItem('dcLang')}catch(e){}</script>\n"
+
+
+def page(path, title, desc, body, *, uk_twin=None, schema=(), crumbs=None, noindex=False, active=None, lang="en"):
+    """path: the ENGLISH path, like '/pricing/' (a translation is served at /<lang>/pricing/).
+    uk_twin: matching dataclinic.co.uk URL for hreflang en-GB."""
+    T = i18n.ui(lang)
+    pre = i18n.prefix(lang)
+    url = SITE + pre + path
+    if lang != "en" and lang not in i18n.LIVE:
+        noindex = True
+    robots = "noindex,follow" if (noindex or not LAUNCHED) else "index,follow"
+    alts = _alternates(path, lang, uk_twin)
     blocks = [jsonld(s) for s in schema]
     if crumbs:
-        items = [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p}
+        items = [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + lang_url(lang, p)}
                  for i, (p, n) in enumerate(crumbs)]
         blocks.append(jsonld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}))
-    nav = "".join(f'<a href="{h}"{" class=on" if (active or path) == h else ""}>{t}</a>' for h, t in NAV)
-    langs = "".join(
-        f'<li><a href="/"{" class=cur" if c == "en" else ""}>{n}{"" if c == "en" else " <small>coming soon</small>"}</a></li>'
-        for c, n in LANGS)
-    uk = (f'<div class="ukbar" id="ukbar" hidden><div class="wrap">In the UK? Our UK site and data recovery lab are at '
+    nav = "".join(f'<a href="{h}"{" class=on" if (active or path) == h else ""}>{E(t) if lang != "en" else t}</a>'
+                  for (h, _), t in zip(NAV, T["nav"]))
+    langs = _lang_menu(path, lang, T)
+    uk = (f'<div class="ukbar" id="ukbar" hidden><div class="wrap">{T["ukbar"]} '
           f'<a href="{uk_twin or CO_UK + "/"}">dataclinic.co.uk&nbsp;→</a>'
-          f'<button aria-label="Close" onclick="dcCloseUk()">×</button></div></div>')
+          f'<button aria-label="{T["close"]}" onclick="dcCloseUk()">×</button></div></div>')
     bc = ""
     if crumbs and len(crumbs) > 1:
-        bc = ('<nav class="crumbs wrap" aria-label="Breadcrumb">' +
+        bc = (f'<nav class="crumbs wrap" aria-label="{T["breadcrumb"]}">' +
               " › ".join(f'<a href="{p}">{E(n)}</a>' for p, n in crumbs[:-1]) +
               f' › <span>{E(crumbs[-1][1])}</span></nav>')
-    return f"""<!DOCTYPE html>
-<html lang="en">
+    html_lang, og_locale, lang_name = i18n.LANG_INFO[lang][2], i18n.LANG_INFO[lang][3], i18n.LANG_INFO[lang][4]
+    og_loc = "" if lang == "en" else f'<meta property="og:locale" content="{og_locale}">\n'
+    out = f"""<!DOCTYPE html>
+<html lang="{html_lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -62,7 +138,7 @@ def page(path, title, desc, body, *, uk_twin=None, schema=(), crumbs=None, noind
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{url}">
 {alts}<meta property="og:type" content="website">
-<meta property="og:title" content="{E(title)}">
+{og_loc}<meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/img/hdd-02-results-screen.jpg">
@@ -74,18 +150,49 @@ def page(path, title, desc, body, *, uk_twin=None, schema=(), crumbs=None, noind
 {uk}
 <header class="hdr"><div class="wrap">
 <a class="logo" href="/"><img src="/img/logo.png" alt="Data Clinic" width="163" height="28"><span>Recovery Software</span></a>
-<button class="menu-t" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+<button class="menu-t" aria-label="{T["menu"]}" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
 <nav class="nav">{nav}
-<div class="lang" id="lang"><button onclick="document.getElementById('lang').classList.toggle('open')" aria-haspopup="true">🌐 English ▾</button><ul>{langs}</ul></div>
-<a class="btn sm" href="/download/">Download</a>
+<div class="lang" id="lang"><button onclick="document.getElementById('lang').classList.toggle('open')" aria-haspopup="true">🌐 {lang_name} ▾</button><ul>{langs}</ul></div>
+<a class="btn sm" href="/download/">{T["download"]}</a>
 </nav></div></header>
 {bc}
 <main>
 {body}
 </main>
-{FOOTER}
-</body></html>
+{FOOTER if lang == "en" else footer(lang)}
+{_lang_memory(path, lang)}</body></html>
 """
+    if lang == "en":
+        return out
+    # localise links, but leave the language menu's own links as they are
+    head, sep, rest = out.partition('<div class="lang" id="lang">')
+    menu, sep2, tail = rest.partition("</ul></div>")
+    return localise(head, lang) + sep + menu + sep2 + localise(tail, lang)
+
+
+def footer(lang):
+    T = i18n.ui(lang)
+    sw = ["/hard-drive-recovery-software/", "/memory-card-recovery-software/", "/drive-health-check/", "/photo-video-repair/",
+          "/which-software/", "/pricing/", "/download/"]
+    hl = ["/guides/", "/support/", "/about/", CO_UK + "/"]
+    lg = ["/legal/refund-policy/", "/legal/licence-agreement/", "/legal/privacy/"]
+    note = f'<p class="small" style="opacity:.8;margin-top:8px">{T["foot_legal_note"]}</p>' if T["foot_legal_note"] else ""
+    js = FOOTER[FOOTER.index("<script>"):]
+    js = (js.replace("May we use Google Analytics cookies to see which pages help people? Nothing is set unless you say yes.", T["ck_text"])
+          .replace('aria-label="Cookie choice"', f'aria-label="{T["ck_label"]}"')
+          .replace('<a href="/legal/privacy/">Privacy</a>', f'<a href="/legal/privacy/">{T["ck_privacy"]}</a>')
+          .replace(">No, thanks<", f'>{T["ck_no"]}<').replace(">Yes, that's fine<", f'>{T["ck_yes"]}<'))
+    return f"""<footer class="ftr"><div class="wrap">
+<div class="cols">
+<div><img src="/img/logo.png" alt="Data Clinic" width="140" height="24" style="margin-bottom:12px">
+<p>{T["foot_about"]}</p></div>
+<div><h4>{T["foot_software"]}</h4>{"".join(f'<a href="{h}">{t}</a>' for h, t in zip(sw, T["foot_links"]))}</div>
+<div><h4>{T["foot_help"]}</h4>{"".join(f'<a href="{h}">{t}</a>' for h, t in zip(hl, T["foot_help_links"]))}</div>
+<div><h4>{T["foot_legal"]}</h4>{"".join(f'<a href="{h}" hreflang="en">{t}</a>' for h, t in zip(lg, T["foot_legal_links"]))}<a href="#" onclick="return dcCookieSettings()">{T["foot_legal_links"][3]}</a>{note}</div>
+</div>
+<div class="legal">© 2026 {COMPANY}. {T["foot_tm"]}</div>
+</div></footer>
+{js}"""
 
 
 FOOTER = f"""<footer class="ftr"><div class="wrap">

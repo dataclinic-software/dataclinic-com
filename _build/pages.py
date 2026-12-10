@@ -502,9 +502,7 @@ ABOUT = page("/about/", "About Data Clinic — Data Recovery Software from a Dat
 """, schema=[ORG], crumbs=[("/", "Home"), ("/about/", "About")])
 
 # ---------------------------------------------------------------- LICENCE (after payment)
-LICENCE = page("/licence/", "Thank you for your order — Data Clinic Recovery for Hard Drives",
-               "Your licence key for Data Clinic Recovery for Hard Drives.",
-               f"""
+LICENCE_BODY = f"""
 <section class="pagehead"><div class="wrap center narrow">
 <h1>Thank you for your order</h1>
 <div id="ty-pending"><p class="intro">Your key is on its way…</p></div>
@@ -539,7 +537,9 @@ tick();
 $('ty-copy').addEventListener('click',function(){{var b=this;try{{navigator.clipboard.writeText($('ty-key').textContent).then(function(){{b.textContent='Copied ✓';dcEv('dc_com_key_copied')}})}}catch(e){{}}}});
 }})();
 </script>
-""", noindex=True)
+"""
+LICENCE = page("/licence/", "Thank you for your order — Data Clinic Recovery for Hard Drives",
+               "Your licence key for Data Clinic Recovery for Hard Drives.", LICENCE_BODY, noindex=True)
 
 # ---------------------------------------------------------------- LEGAL
 def legal(src, path, title, desc):
