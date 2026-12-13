@@ -10,7 +10,7 @@ Each page records the CONTENT-LOG / git date of the English original it was tran
 runs can see when an English page changed after its translation.
 """
 from config import *
-from layout import pay_link, dl_hdd, dl_card, dl_health, dl_repair, faq_block, faq_schema, band, dl_link, E
+from layout import tab_hero, pay_link, dl_hdd, dl_card, dl_health, dl_repair, faq_block, faq_schema, band, dl_link, E
 import i18n
 
 T = i18n.UI["es"]
@@ -83,18 +83,42 @@ PAGES["/"] = dict(src="2026-12-10",
     desc="Recupera archivos borrados, formateados y perdidos de discos duros, SSD, memorias USB y tarjetas de memoria. Escaneo y vista previa gratis, Ask Rex AI y solo lectura. De una empresa de recuperación de datos en activo desde 2002.",
     schema=[ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "Data Clinic Recovery Software", "url": SITE + "/es/", "inLanguage": "es"}],
     body=f"""
-<section class="hero"><div class="wrap grid">
-<div>
+{tab_hero([("hdd", "Discos duros", "Escaneo gratis · desde £39.99"), ("card", "Tarjetas de memoria", "Gratis"), ("health", "Estado de la unidad", "Gratis"), ("repair", "Reparar fotos y videos", "Diagnóstico y vista previa gratis")], [
+f"""<div>
 <div class="rexpill"><b>NUEVO</b> Ask Rex AI: describe con tus palabras lo que has perdido</div>
 <p class="eyebrow">Software de recuperación de datos para Windows</p>
 <h1>Recupera tus archivos perdidos. <em>Míralos antes de pagar.</em></h1>
 <p class="lead">Software de recuperación de datos hecho por una empresa de recuperación de datos. Encuentra archivos borrados y perdidos en discos duros, SSD, memorias USB y tarjetas de memoria, y sabe cuándo una unidad necesita algo más que software.</p>
-<div class="ctas">{dl_hdd("Descarga gratis para Windows")}<a class="btn ghost" href="/which-software/">¿Qué programa necesito?</a></div>
+<div class="ctas">{dl_hdd("Descarga gratis para Windows")}<a class="btn ghost" href="/hard-drive-recovery-software/">Sobre Recovery for Hard Drives</a></div>
 <p class="fine">Windows 10/11 (64 bits) · escaneo y vista previa gratis · licencias desde £39.99, que verás en tu moneda al pagar</p>
-{NOT_WINDOWS}
 </div>
-<div class="shot"><img src="/img/hdd-02-results-screen.jpg" alt="Resultados del escaneo con vistas previas, carpetas y un veredicto honesto para cada archivo" width="1400" height="724" fetchpriority="high"></div>
-</div></section>
+<div class="shot"><img src="/img/hdd-02-results-screen.jpg" alt="Resultados del escaneo con vistas previas, carpetas y un veredicto honesto para cada archivo" width="1400" height="724" fetchpriority="high"></div>""",
+f"""<div>
+<p class="eyebrow">Software gratis para Windows · tarjetas SD y microSD</p>
+<h2 class="h1">¿Has perdido fotos o videos de una tarjeta de memoria? <em>Recupéralos gratis.</em></h2>
+<p class="lead">Una herramienta gratuita de los ingenieros de Data Clinic para tarjetas SD y microSD de cámaras, drones y teléfonos. Sin registro y sin trampas.</p>
+<div class="ctas">{dl_card(f"Descarga gratis — {CARD['size']}")}<a class="btn ghost" href="/memory-card-recovery-software/">Sobre Recovery for Memory Cards</a></div>
+<p class="fine">Windows 10/11, 64 bits · versión {CARD['version']} · firmado por Data Clinic Ltd</p>
+</div>
+<div class="shot"><img src="/img/card-memory-cards.jpg" alt="Elige la tarjeta de memoria que quieres escanear: la herramienta solo muestra tarjetas extraíbles y nunca las modifica" width="980" height="380" loading="lazy"></div>""",
+f"""<div>
+<p class="eyebrow">Herramienta gratis para Windows · discos duros, SSD y unidades USB</p>
+<h2 class="h1">¿Está a punto de fallar tu unidad? <em>Descúbrelo con palabras claras, gratis.</em></h2>
+<p class="lead">Drive Health Check de Data Clinic lee el informe de estado de cada unidad y te dice si está sana, si debes hacer una copia ya o si no deberías seguir usándola. Nunca escribe en ninguna unidad, ni la repara ni la formatea.</p>
+<div class="ctas">{dl_health(f"Descarga gratis — {HEALTH['size']}")}<a class="btn ghost" href="/drive-health-check/">Sobre Drive Health Check</a></div>
+<p class="fine">Windows 10/11, 64 bits · versión {HEALTH['version']} · firmado por Data Clinic Ltd</p>
+</div>
+<div class="shot"><img src="/img/card-health-check.jpg" alt="Drive Health Check muestra cada unidad del PC con su veredicto" width="1280" height="520" loading="lazy"></div>""",
+f"""<div>
+<p class="eyebrow">Data Clinic Photo &amp; Video Repair · Windows</p>
+<h2 class="h1">¿Fotos o videos que no se abren? <em>Repáralos.</em></h2>
+<p class="lead">Repara fotos JPEG dañadas, archivos RAW de cámara y videos MP4/MOV, incluso los que se cortaron cuando la cámara o el teléfono se quedó sin batería. Ves el resultado antes de guardar. Tus originales nunca se modifican.</p>
+<div class="ctas">{dl_repair(f"Descarga gratis — {REPAIR['size']}")}<a class="btn ghost" href="/photo-video-repair/">Sobre Photo &amp; Video Repair</a></div>
+<p class="fine">Diagnóstico y vista previa gratis · Windows 10/11, 64 bits · versión {REPAIR['version']} · firmado por Data Clinic Ltd</p>
+</div>
+<div class="shot"><img src="/img/card-photo-video-repair.jpg" alt="Photo &amp; Video Repair revisa una lista de fotos y videos y dice qué se puede salvar" width="1264" height="825" loading="lazy"></div>"""],
+"Nuestros productos")}
+<div class="wrap">{NOT_WINDOWS}</div>
 <div class="trust"><div class="wrap"><span>Escaneo y vista previa gratis</span><span>Solo lectura</span><span>Comprueba primero el estado de la unidad</span><span>13 idiomas, también español</span><span>Desde 2002</span></div></div>
 
 <section><div class="wrap">

@@ -40,18 +40,42 @@ PRICE_CARDS = lambda src: f"""<div class="prices">
 HOME = page("/", "Data Recovery Software for Windows — See Your Files Before You Pay | Data Clinic",
             "Recover deleted, formatted and lost files from hard drives, SSDs, USB sticks and memory cards. Free scan and preview, Ask Rex AI, strictly read-only. From a data recovery company working since 2002.",
             f"""
-<section class="hero"><div class="wrap grid">
-<div>
+{tab_hero([("hdd", "Hard drives", "Free scan · from £39.99"), ("card", "Memory cards", "Free"), ("health", "Drive health", "Free"), ("repair", "Photo &amp; video repair", "Free check and preview")], [
+f"""<div>
 <div class="rexpill"><b>NEW</b> Ask Rex AI — describe what you've lost in your own words</div>
 <p class="eyebrow">Data recovery software for Windows</p>
 <h1>Get your lost files back. <em>See them before you pay.</em></h1>
 <p class="lead">Data recovery software written by a data recovery company. It finds deleted and lost files on hard drives, SSDs, USB sticks and memory cards — and it knows when a drive needs more than software.</p>
-<div class="ctas">{dl_hdd()}<a class="btn ghost" href="/which-software/">Which software do I need?</a></div>
+<div class="ctas">{dl_hdd()}<a class="btn ghost" href="/hard-drive-recovery-software/">About Recovery for Hard Drives</a></div>
 <p class="fine">Windows 10/11 (64-bit) · free scan and preview · licences from £39.99, shown in your currency at checkout</p>
-{NOT_WINDOWS}
 </div>
-<div class="shot"><img src="/img/hdd-02-results-screen.jpg" alt="Scan results with previews, folders and an honest verdict for every file" width="1400" height="724" fetchpriority="high"></div>
-</div></section>
+<div class="shot"><img src="/img/hdd-02-results-screen.jpg" alt="Scan results with previews, folders and an honest verdict for every file" width="1400" height="724" fetchpriority="high"></div>""",
+f"""<div>
+<p class="eyebrow">Free Windows software · SD and microSD cards</p>
+<h2 class="h1">Lost photos or videos from a memory card? <em>Get them back free.</em></h2>
+<p class="lead">A free tool from the engineers at Data Clinic for SD and microSD cards from cameras, drones and phones. No registration, no catches.</p>
+<div class="ctas">{dl_card(f"Free download — {CARD['size']}")}<a class="btn ghost" href="/memory-card-recovery-software/">About Recovery for Memory Cards</a></div>
+<p class="fine">Windows 10/11, 64-bit · version {CARD['version']} · signed by Data Clinic Ltd</p>
+</div>
+<div class="shot"><img src="/img/card-memory-cards.jpg" alt="Choose the memory card to scan: the tool lists only removable cards and never changes them" width="980" height="380" loading="lazy"></div>""",
+f"""<div>
+<p class="eyebrow">Free Windows tool · hard drives, SSDs and USB drives</p>
+<h2 class="h1">Is your drive about to fail? <em>Find out in plain words — free.</em></h2>
+<p class="lead">The Data Clinic Drive Health Check reads each drive's own health report and tells you whether it's healthy, needs backing up now, or should not be used at all. It never writes to, repairs or formats any drive.</p>
+<div class="ctas">{dl_health(f"Free download — {HEALTH['size']}")}<a class="btn ghost" href="/drive-health-check/">About Drive Health Check</a></div>
+<p class="fine">Windows 10/11, 64-bit · version {HEALTH['version']} · signed by Data Clinic Ltd</p>
+</div>
+<div class="shot"><img src="/img/card-health-check.jpg" alt="Drive Health Check listing every drive in a PC with its verdict" width="1280" height="520" loading="lazy"></div>""",
+f"""<div>
+<p class="eyebrow">Data Clinic Photo &amp; Video Repair · Windows</p>
+<h2 class="h1">Photos or videos that won't open? <em>Repair them.</em></h2>
+<p class="lead">Repairs corrupted JPEG photos, camera RAW files and MP4/MOV videos — even videos cut off when the camera or phone lost power. See the result before you save. Your originals are never changed.</p>
+<div class="ctas">{dl_repair(f"Download free — {REPAIR['size']}")}<a class="btn ghost" href="/photo-video-repair/">About Photo &amp; Video Repair</a></div>
+<p class="fine">Free to check and preview · Windows 10/11, 64-bit · version {REPAIR['version']} · signed by Data Clinic Ltd</p>
+</div>
+<div class="shot"><img src="/img/card-photo-video-repair.jpg" alt="Photo &amp; Video Repair checking a list of photos and videos and saying what can be saved" width="1264" height="825" loading="lazy"></div>"""],
+"Our products")}
+<div class="wrap">{NOT_WINDOWS}</div>
 <div class="trust"><div class="wrap"><span>Free scan and preview</span><span>Strictly read-only</span><span>Checks drive health first</span><span>13 languages</span><span>Since 2002</span></div></div>
 
 <section><div class="wrap">

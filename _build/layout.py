@@ -273,3 +273,27 @@ def faq_schema(qas):
 
 def band(title, text, button):
     return f'<section class="band"><div class="wrap"><h2>{title}</h2><p>{text}</p>{button}</div></section>'
+
+
+def tab_hero(tabs, panels, label):
+    """Home-page banner with one tab per product. tabs: [(id, name, sub)]; panels: inner HTML per tab (first is shown by default).
+    The visitor picks a tab; nothing rotates on its own. All panels share one grid cell, so the banner keeps the height of the tallest."""
+    btns = "".join(
+        f'<button type="button" role="tab" id="ht-{i}" aria-controls="hp-{i}" aria-selected="{"true" if n == 0 else "false"}"'
+        f'{"" if n == 0 else " tabindex=\"-1\""}><b>{name}</b><span>{sub}</span></button>'
+        for n, (i, name, sub) in enumerate(tabs))
+    pans = "".join(
+        f'<div class="hpanel grid{" on" if n == 0 else ""}" role="tabpanel" id="hp-{tabs[n][0]}" aria-labelledby="ht-{tabs[n][0]}"'
+        f'{"" if n == 0 else " aria-hidden=\"true\""}>{p}</div>'
+        for n, p in enumerate(panels))
+    js = ("<script>(function(){var bar=document.querySelector('.htabs');if(!bar)return;var b=[].slice.call(bar.querySelectorAll('[role=tab]'));"
+          "function go(t,f){b.forEach(function(x){var on=x===t,p=document.getElementById(x.getAttribute('aria-controls'));"
+          "x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;p.classList.toggle('on',on);p.setAttribute('aria-hidden',!on);"
+          "p.querySelectorAll('a,button').forEach(function(a){a.tabIndex=on?0:-1})});if(f)t.focus();"
+          "try{if(window.gtag)gtag('event','dc_com_hero_tab',{tab:t.id.slice(3)})}catch(e){}}"
+          "b.forEach(function(x,i){x.addEventListener('click',function(){go(x)});x.addEventListener('keydown',function(e){var k=e.key,j=-1;"
+          "if(k==='ArrowRight')j=(i+1)%b.length;else if(k==='ArrowLeft')j=(i-1+b.length)%b.length;else if(k==='Home')j=0;else if(k==='End')j=b.length-1;"
+          "if(j>=0){e.preventDefault();go(b[j],1)}})});"
+          "document.querySelectorAll('.hpanel:not(.on)').forEach(function(p){p.querySelectorAll('a,button').forEach(function(a){a.tabIndex=-1})})})();</script>")
+    return (f'<section class="hero htab"><div class="wrap"><div class="htabs" role="tablist" aria-label="{label}">{btns}</div>'
+            f'<div class="hpanels">{pans}</div></div></section>{js}')
