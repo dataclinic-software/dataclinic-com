@@ -55,18 +55,20 @@ HOME = page("/", "Data Recovery Software for Windows — See Your Files Before Y
 <div class="trust"><div class="wrap"><span>Free scan and preview</span><span>Strictly read-only</span><span>Checks drive health first</span><span>13 languages</span><span>Since 2002</span></div></div>
 
 <section><div class="wrap">
-<div class="center"><p class="eyebrow blue">Our software</p><h2>Our tools, each built for its job</h2></div>
+<div class="center"><p class="eyebrow blue">Our software</p><h2>Four products, each built for its job</h2></div>
 <div class="prods">
-<a class="prod" href="/hard-drive-recovery-software/"><img src="/img/hdd-01-drive-picker.jpg" alt="" width="925" height="511" loading="lazy">
-<div><h3>Recovery for Hard Drives</h3><p>Hard drives, SSDs and USB memory sticks — deleted files, formatted drives, RAW drives and Mac drives on Windows. Ask Rex AI built in.</p>
-<span class="pill">Free scan · licences from £39.99</span></div></a>
-<a class="prod" href="/memory-card-recovery-software/"><img src="/img/mc-device-picker.jpg" alt="" width="980" height="380" loading="lazy" style="object-fit:contain;background:#f5f7fa">
-<div><h3>Recovery for Memory Cards</h3><p>SD and microSD cards from cameras, drones and phones — deleted and formatted photos and videos.</p>
-<span class="pill free">Completely free</span></div></a>
-<a class="prod wide" href="/drive-health-check/"><div><h3>Drive Health Check <span class="pill">New: Drive Health Monitor</span></h3><p>Is a drive about to fail? Checks every hard drive, SSD and USB drive in your PC and gives a plain verdict. Never writes to a drive.</p>
-<span class="pill free">Completely free</span></div></a>
-<a class="prod wide" href="/photo-video-repair/"><div><h3>Photo &amp; Video Repair <span class="pill">New</span></h3><p>Photos or videos that won't open, or open broken? Repairs damaged JPEGs and MP4/MOV videos — including videos recorded when a camera or phone lost power. Never changes your originals.</p>
-<span class="pill">Free diagnosis and preview · included with every licence</span></div></a>
+<a class="prod" href="/hard-drive-recovery-software/"><div class="pshot"><img src="/img/hdd-01-drive-picker.jpg" alt="" width="925" height="511" loading="lazy"></div>
+<div class="body"><p class="kind">Recovery software</p><h3>Recovery for Hard Drives</h3><p>Hard drives, SSDs and USB memory sticks — deleted files, formatted drives, RAW drives and Mac drives on Windows. Ask Rex AI built in.</p>
+<div class="foot"><span class="pill">Free scan · licences from £39.99</span><span class="go">View product →</span></div></div></a>
+<a class="prod" href="/memory-card-recovery-software/"><div class="pshot"><img src="/img/mc-device-picker.jpg" alt="" width="980" height="380" loading="lazy"></div>
+<div class="body"><p class="kind">Recovery software</p><h3>Recovery for Memory Cards</h3><p>SD and microSD cards from cameras, drones and phones — deleted and formatted photos and videos.</p>
+<div class="foot"><span class="pill free">Completely free</span><span class="go">View product →</span></div></div></a>
+<a class="prod" href="/drive-health-check/"><div class="pshot"><span class="badge">New: Drive Health Monitor</span><img src="/img/hc-01-your-drives.jpg" alt="" width="1280" height="520" loading="lazy"></div>
+<div class="body"><p class="kind">Drive health</p><h3>Drive Health Check</h3><p>Is a drive about to fail? Checks every hard drive, SSD and USB drive in your PC and gives a plain verdict. Never writes to a drive.</p>
+<div class="foot"><span class="pill free">Completely free</span><span class="go">View product →</span></div></div></a>
+<a class="prod" href="/photo-video-repair/"><div class="pshot"><span class="badge">New</span><img src="/img/pvr-01-add-files-and-see-what-can-be-saved.jpg" alt="" width="1264" height="825" loading="lazy"></div>
+<div class="body"><p class="kind">File repair</p><h3>Photo &amp; Video Repair</h3><p>Photos or videos that won't open, or open broken? Repairs damaged JPEGs and MP4/MOV videos — including videos recorded when a camera or phone lost power. Never changes your originals.</p>
+<div class="foot"><span class="pill">Free diagnosis and preview · included with every licence</span><span class="go">View product →</span></div></div></a>
 </div>
 <p class="center muted small">Not sure? <a href="/which-software/">Answer two questions</a> and we'll point you to the right one.</p>
 </div></section>

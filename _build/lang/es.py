@@ -98,18 +98,20 @@ PAGES["/"] = dict(src="2026-12-10",
 <div class="trust"><div class="wrap"><span>Escaneo y vista previa gratis</span><span>Solo lectura</span><span>Comprueba primero el estado de la unidad</span><span>13 idiomas, también español</span><span>Desde 2002</span></div></div>
 
 <section><div class="wrap">
-<div class="center"><p class="eyebrow blue">Nuestro software</p><h2>Cada herramienta, hecha para su tarea</h2></div>
+<div class="center"><p class="eyebrow blue">Nuestro software</p><h2>Cuatro productos, cada uno hecho para su tarea</h2></div>
 <div class="prods">
-<a class="prod" href="/hard-drive-recovery-software/"><img src="/img/hdd-01-drive-picker.jpg" alt="" width="925" height="511" loading="lazy">
-<div><h3>Recovery for Hard Drives</h3><p>Discos duros, SSD y memorias USB: archivos borrados, unidades formateadas, unidades RAW y discos de Mac en Windows. Con Ask Rex AI integrado.</p>
-<span class="pill">Escaneo gratis · licencias desde £39.99</span></div></a>
-<a class="prod" href="/memory-card-recovery-software/"><img src="/img/mc-device-picker.jpg" alt="" width="980" height="380" loading="lazy" style="object-fit:contain;background:#f5f7fa">
-<div><h3>Recovery for Memory Cards</h3><p>Tarjetas SD y microSD de cámaras, drones y teléfonos: fotos y videos borrados o formateados.</p>
-<span class="pill free">Totalmente gratis</span></div></a>
-<a class="prod wide" href="/drive-health-check/"><div><h3>Drive Health Check <span class="pill">Nuevo: Drive Health Monitor</span></h3><p>¿Está a punto de fallar una unidad? Revisa todos los discos duros, SSD y unidades USB de tu PC y da un veredicto claro. Nunca escribe en ninguna unidad.</p>
-<span class="pill free">Totalmente gratis</span></div></a>
-<a class="prod wide" href="/photo-video-repair/"><div><h3>Photo &amp; Video Repair <span class="pill">Nuevo</span></h3><p>¿Fotos o videos que no se abren, o se abren rotos? Repara JPEG dañados y videos MP4/MOV, incluidos los grabados cuando la cámara o el teléfono se quedó sin batería. Nunca modifica tus originales.</p>
-<span class="pill">Diagnóstico y vista previa gratis · incluido con cada licencia</span></div></a>
+<a class="prod" href="/hard-drive-recovery-software/"><div class="pshot"><img src="/img/hdd-01-drive-picker.jpg" alt="" width="925" height="511" loading="lazy"></div>
+<div class="body"><p class="kind">Software de recuperación</p><h3>Recovery for Hard Drives</h3><p>Discos duros, SSD y memorias USB: archivos borrados, unidades formateadas, unidades RAW y discos de Mac en Windows. Con Ask Rex AI integrado.</p>
+<div class="foot"><span class="pill">Escaneo gratis · licencias desde £39.99</span><span class="go">Ver producto →</span></div></div></a>
+<a class="prod" href="/memory-card-recovery-software/"><div class="pshot"><img src="/img/mc-device-picker.jpg" alt="" width="980" height="380" loading="lazy"></div>
+<div class="body"><p class="kind">Software de recuperación</p><h3>Recovery for Memory Cards</h3><p>Tarjetas SD y microSD de cámaras, drones y teléfonos: fotos y videos borrados o formateados.</p>
+<div class="foot"><span class="pill free">Totalmente gratis</span><span class="go">Ver producto →</span></div></div></a>
+<a class="prod" href="/drive-health-check/"><div class="pshot"><span class="badge">Nuevo: Drive Health Monitor</span><img src="/img/hc-01-your-drives.jpg" alt="" width="1280" height="520" loading="lazy"></div>
+<div class="body"><p class="kind">Estado de la unidad</p><h3>Drive Health Check</h3><p>¿Está a punto de fallar una unidad? Revisa todos los discos duros, SSD y unidades USB de tu PC y da un veredicto claro. Nunca escribe en ninguna unidad.</p>
+<div class="foot"><span class="pill free">Totalmente gratis</span><span class="go">Ver producto →</span></div></div></a>
+<a class="prod" href="/photo-video-repair/"><div class="pshot"><span class="badge">Nuevo</span><img src="/img/pvr-01-add-files-and-see-what-can-be-saved.jpg" alt="" width="1264" height="825" loading="lazy"></div>
+<div class="body"><p class="kind">Reparación de archivos</p><h3>Photo &amp; Video Repair</h3><p>¿Fotos o videos que no se abren, o se abren rotos? Repara JPEG dañados y videos MP4/MOV, incluidos los grabados cuando la cámara o el teléfono se quedó sin batería. Nunca modifica tus originales.</p>
+<div class="foot"><span class="pill">Diagnóstico y vista previa gratis · incluido con cada licencia</span><span class="go">Ver producto →</span></div></div></a>
 </div>
 <p class="center muted small">¿No lo tienes claro? <a href="/which-software/">Responde a dos preguntas</a> y te indicamos el adecuado.</p>
 </div></section>
