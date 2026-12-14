@@ -35,11 +35,38 @@ written = []
 written_lang = {}  # lang -> [url paths] (only live languages go in sitemaps)
 
 
+# Real <lastmod> per page (14-12-2026): a page's date changes only when its built HTML differs from
+# the copy currently published at the repo root. Stamping every page with the build date taught Google
+# to ignore our lastmod. Dates are kept in _build/lastmod.json (commit it with the build).
+import json as _json
+_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+_LM_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lastmod.json")
+try:
+    LASTMOD = _json.load(open(_LM_FILE))
+except Exception:
+    LASTMOD = {}
+
+
+def _note_lastmod(path, rel_file, content):
+    try:
+        old = open(os.path.join(_ROOT, rel_file), encoding="utf-8").read()
+    except Exception:
+        old = None
+    if old != content:
+        LASTMOD[path] = TODAY
+    elif path not in LASTMOD:  # first time: date of the last commit that changed the published file
+        import subprocess
+        d = subprocess.run(["git", "-C", _ROOT, "log", "-1", "--format=%cs", "--", rel_file],
+                           capture_output=True, text=True).stdout.strip()
+        LASTMOD[path] = d or TODAY
+
+
 def w(path, content, index=True, lang="en"):
     rel = path.strip("/")
     fn = os.path.join(OUT, rel, "index.html") if (path.endswith("/") or path == "") else os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(fn), exist_ok=True)
     open(fn, "w", encoding="utf-8").write(content)
+    _note_lastmod(path, os.path.relpath(fn, OUT), content)
     if index:
         (written if lang == "en" else written_lang.setdefault(lang, [])).append(path)
 
@@ -170,10 +197,11 @@ open(os.path.join(OUT, "robots.txt"), "w").write(robots)
 
 
 def urlset(paths):
-    urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in paths)
+    urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{LASTMOD.get(p, TODAY)}</lastmod></url>\n" for p in paths)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
 
+_json.dump(dict(sorted(LASTMOD.items())), open(_LM_FILE, "w"), indent=0)
 open(os.path.join(OUT, "sitemap.xml"), "w").write(urlset(written))  # English (submitted to Search Console 21-11-2026)
 maps = ["sitemap.xml"]
 for c in live:  # one sitemap per live language; languages still being built stay out
