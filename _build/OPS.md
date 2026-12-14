@@ -18,7 +18,7 @@ For Claude sessions and scheduled tasks. Read before changing the site. Owner: C
 
 ## Build and publish
 - Repo `dataclinic-software/dataclinic-com`, branch `main`. Root = built site served by GitHub Pages (CNAME www.dataclinic.com). Source in `_build/`.
-- Build: copy `/img` to `_build/img`, run `python3 build.py` in `_build/`, copy `../dist/.` to the repo root, delete `_build/img` and `dist`. Restore `_build/__pycache__` if git shows it deleted (it is tracked).
+- Build: copy `/img` to `_build/img`, run `python3 build.py` in `_build/`, copy `../dist/.` to the repo root, delete `_build/img` and `dist`. Restore `_build/__pycache__` if git shows it deleted (it is tracked). Commit `_build/lastmod.json` with every build (it holds each page's real last-changed date for the sitemap; never hand-edit it to today).
 - `config.py`: versions, installers, SHA-256s, payment links, `LAUNCHED` (True since 21-11-2026), `GA4_ID`, `SUPPORT_EMAIL`.
 - `site.css` lives in `_build/` (the build copies it); the CSS link is cache-busted by content hash.
 - GitHub Pages caches ~10 min; verify with `?v=<random>`.
