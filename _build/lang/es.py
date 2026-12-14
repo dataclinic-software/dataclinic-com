@@ -558,7 +558,233 @@ PAGES["/memory-card-recovery-software/"] = dict(src="2026-12-10", uk_twin=CARD["
 {band("Recupera tus fotos, gratis", "Windows 10 y 11, 64 bits. Sin registro.", dl_card("Descarga gratis"))}
 """)
 
-# Core set complete 14-12-2026 (5 guides below). Next: /drive-health-check/, /photo-video-repair/, then more guides, /about/.
+# Core set complete 14-12-2026 (5 guides below); /drive-health-check/ and /photo-video-repair/ added the same day. Next: more guides, /about/.
+
+# ================================================================ DRIVE HEALTH CHECK  (English original: 2026-12-14)
+# Verdict and setting names are described, not quoted: the app's Spanish labels were not visible. Screenshots are English.
+HEALTH_APP = app_schema(HEALTH, "/drive-health-check/", {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
+                        {"isAccessibleForFree": True, "image": SITE + "/img/hc-01-your-drives.jpg",
+                         "featureList": ["Comprueba discos duros, SSD SATA y NVMe, unidades USB y la unidad del sistema",
+                                         "Cuatro veredictos claros, con sus motivos", "Prueba de superficie opcional de solo lectura",
+                                         "Informe en PDF", "Drive Health Monitor: te avisa cuando una unidad empeora",
+                                         "Nunca escribe en una unidad, ni la repara ni la formatea", "13 idiomas"]})
+HEALTH_VIDEO = {"@context": "https://schema.org", "@type": "VideoObject", "inLanguage": "en",
+                "name": "Data Clinic Drive Health Check: cómo funciona",
+                "description": "Cómo el programa gratuito Data Clinic Drive Health Check da un veredicto claro para cada unidad, explica las primeras señales de alerta, hace una prueba de superficie de solo lectura y cómo Drive Health Monitor te avisa en cuanto una unidad empieza a fallar.",
+                "thumbnailUrl": SITE + "/img/drive-health-check-video-poster.jpg", "contentUrl": SITE + "/img/drive-health-check-how-it-works.mp4",
+                "uploadDate": "2026-12-03T23:30:00+00:00", "duration": "PT1M", "publisher": {"@type": "Organization", "name": "Data Clinic Ltd"}}
+HEALTH_FAQ = [
+    ("¿Drive Health Check es gratis de verdad?", "Sí. Se descarga y se usa gratis, sin clave de licencia y sin límite de tiempo."),
+    ("¿Puede dañar mi unidad o cambiar algo en ella?", "No. Nunca escribe en ninguna unidad, ni la repara ni la formatea. Lee el informe de salud de cada unidad, y la prueba de superficie opcional solo lee. La prueba de superficie se detiene sola si la unidad empieza a tener problemas, y nunca se ofrece en una unidad que ya está fallando."),
+    ("¿Qué unidades puede comprobar?", "Todas las unidades que hay en el PC o conectadas a él: discos duros, SSD (SATA y NVMe), unidades USB y la propia unidad del sistema."),
+    ("¿Qué significan los cuatro veredictos?", "<b>Sana</b>: el informe de la unidad no muestra nada raro. <b>Haz una copia ya</b>: el informe muestra señales de alerta, así que copia lo importante mientras puedas. <b>Deja de usarla</b>: el informe muestra que la unidad está fallando, y cada uso adicional puede empeorarla. <b>No se puede leer el informe de salud</b>: la unidad no transmite su informe a Windows. Cada veredicto explica sus motivos con palabras sencillas, y el informe completo está disponible para expertos."),
+    ("¿Por qué dice que no puede leer el informe de salud?", "Es habitual en unidades dentro de cajas USB y en memorias USB, que a menudo no transmiten el informe de salud de la unidad a Windows. No significa que la unidad esté fallando, sino que la herramienta no puede ver su informe."),
+    ("¿Por qué pide permiso de administrador?", "Windows solo deja que un programa lea el informe de salud de una unidad si tiene permiso de administrador, así que la herramienta lo pide al arrancar."),
+    ("Mi unidad dice que deje de usarla. ¿Qué hago?", "Deja de usar la unidad y no ejecutes ningún programa de recuperación en ella: cada lectura adicional de una unidad que falla puede empeorar las cosas. Si los archivos que contiene son importantes, llévala a un laboratorio profesional de recuperación de datos."),
+    ("¿Puede recuperar mis archivos?", "No. Solo comprueba el estado de las unidades. Si la unidad está sana y has perdido archivos, <a href=\"/hard-drive-recovery-software/\">Recovery for Hard Drives</a> puede buscarlos, con escaneo y vista previa gratis."),
+    ("¿Qué envía por internet?", "Nada sobre tus unidades ni tus archivos. Comprueba si hay una versión nueva. También puede enviar recuentos de uso anónimos, pero eso está desactivado salvo que marques la casilla para enviar recuentos de uso anónimos a Data Clinic. Los recuentos indican qué veredictos se mostraron, el tipo de unidad y cuántas unidades había, si se inició una prueba de superficie y cómo terminó, qué botón de siguiente paso se pulsó, cuándo se mostró un aviso de Drive Health Monitor (el tipo de cambio y el veredicto de la unidad) y tu respuesta a la pregunta del Monitor. Si activas el Monitor, guarda la última lectura de salud de cada unidad y un breve historial de cambios solo en tu PC: nada sobre tus unidades sale del PC. Los recuentos nunca incluyen modelos de unidad, números de serie, tamaños, nombres de archivo ni nada que escribas. Consulta la <a href=\"/legal/privacy/\" hreflang=\"en\">política de privacidad</a>" + EN_NOTE + "."),
+    ("¿Cómo detengo el Monitor?", "Abre Health Check y desmarca, arriba del todo, la opción de vigilar tus unidades. Al desinstalar Health Check también se elimina el Monitor."),
+    ("¿Qué significan los colores del icono del Monitor?", "<b>Verde</b>: ninguna señal de alerta. <b>Ámbar</b>: haz ya una copia de la unidad. <b>Rojo</b>: deja de usar la unidad. <b>Gris</b>: Windows no puede leer el informe de salud de la unidad, algo habitual con las cajas USB."),
+    ("¿Hay versión para Mac?", "Todavía no. Esta versión es para Windows 10 y 11 (64 bits). Está prevista una versión para Mac después de la beta de Windows."),
+    ("Windows dice «Windows protegió su PC». ¿Es seguro?", "El instalador está firmado por Data Clinic Ltd. Como es un archivo nuevo, Windows puede mostrar este aviso hasta que lo hayan descargado suficientes personas. Haz clic en <b>Más información</b>, comprueba que el editor es Data Clinic Ltd y luego pulsa <b>Ejecutar de todas formas</b>."),
+]
+PAGES["/drive-health-check/"] = dict(src="2026-12-14", uk_twin=HEALTH["cot_uk"],
+    title="Drive Health Check gratis para Windows: ¿está fallando tu disco? | Data Clinic",
+    desc="Herramienta gratuita para Windows que comprueba cada disco duro, SSD y unidad USB de tu PC y te dice con palabras sencillas si está sano o fallando. Nunca escribe en una unidad.",
+    schema=[HEALTH_APP, HEALTH_VIDEO, faq_schema(HEALTH_FAQ)], crumbs=[("/", T["home"]), ("/drive-health-check/", "Drive Health Check")],
+    body=f"""
+<section class="hero"><div class="wrap grid">
+<div>
+<p class="eyebrow">Herramienta gratuita para Windows · discos duros, SSD y unidades USB</p>
+<h1>¿Tu disco está a punto de fallar? <em>Descúbrelo con palabras claras, gratis.</em></h1>
+<p class="lead">Data Clinic Drive Health Check lee el informe de salud que cada unidad guarda sobre sí misma y te dice si está sana, si debes hacer una copia ya o si no deberías usarla más. Nunca escribe en ninguna unidad, ni la repara ni la formatea.</p>
+<div class="ctas">{dl_health(f"Descarga gratis — {HEALTH['size'].replace('.', ',')}")}<a class="btn ghost" href="#verdicts">Qué te dice</a></div>
+<p class="fine">Windows 10/11, 64 bits · pide permiso de administrador · versión {HEALTH['version']} · firmado por Data Clinic Ltd · 13 idiomas, también español</p>
+{NOT_WINDOWS}
+</div>
+<div class="shot"><img src="/img/hc-01-your-drives.jpg" alt="Drive Health Check muestra cada unidad de un PC con su veredicto: tres sanas y una memoria USB cuyo informe de salud no se puede leer" width="1280" height="520" fetchpriority="high"></div>
+</div></section>
+<div class="trust"><div class="wrap"><span>Gratis, sin clave de licencia</span><span>Nunca escribe en una unidad</span><span>HDD, SSD, NVMe y USB</span><span>Informe en PDF</span><span>13 idiomas</span></div></div>
+
+<section id="verdicts"><div class="wrap">
+<div class="center"><h2>Un veredicto claro para cada unidad</h2>
+<p class="intro">Comprueba todas las unidades del PC o conectadas a él (discos duros, SSD SATA y NVMe, unidades USB y la propia unidad del sistema) leyendo el informe de salud que cada unidad guarda sobre sí misma (SMART, o el registro de salud NVMe). Cada veredicto viene con sus motivos en palabras sencillas, y con el informe completo para expertos.</p></div>
+<div class="cards">
+<div class="card"><h3>🟢 Sana</h3><p>El informe de la unidad no muestra nada raro.</p></div>
+<div class="card"><h3>🟠 Haz una copia ya</h3><p>Hay señales de alerta en el informe. Copia lo importante mientras puedas.</p></div>
+<div class="card"><h3>🔴 Deja de usarla</h3><p>El informe muestra que la unidad está fallando. Cada uso adicional puede empeorarla: llévala a un laboratorio profesional de recuperación de datos si los archivos son importantes.</p></div>
+<div class="card"><h3>⚪ No se puede leer el informe de salud</h3><p>Es habitual en cajas USB y memorias USB, que a menudo no transmiten el informe a Windows.</p></div>
+</div>
+{how_video("drive-health-check", "health-how-it-works", 3.5, "Míralo en un minuto")}
+</div></section>
+
+<section id="monitor"><div class="wrap">
+<div class="center"><h2>Nuevo: Drive Health Monitor te avisa antes de que una unidad falle</h2>
+<p class="intro">Tras la primera comprobación, Health Check se ofrece a vigilar tus unidades. Un pequeño icono redondo junto al reloj vuelve a leer el informe de salud de cada unidad cada pocas horas y cada vez que conectas una unidad, y te avisa en cuanto alguna empeora: por ejemplo, sectores dañados nuevos o una unidad que ha empezado a fallar.</p></div>
+<div class="cards">
+<div class="card"><h3>🟢 Verde</h3><p>Ninguna señal de alerta.</p></div>
+<div class="card"><h3>🟠 Ámbar</h3><p>Haz ya una copia de la unidad.</p></div>
+<div class="card"><h3>🔴 Rojo</h3><p>Deja de usar la unidad.</p></div>
+<div class="card"><h3>⚪ Gris</h3><p>Windows no puede leer el informe de salud de la unidad, algo habitual con las cajas USB.</p></div>
+</div>
+<p class="center">Igual que Health Check, el Monitor solo lee informes de salud: nunca escribe en una unidad. Actívalo o desactívalo cuando quieras con la opción de vigilar tus unidades, arriba del todo en Health Check. La página de cada unidad y su informe en PDF muestran los cambios que ha detectado el Monitor.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<div class="center"><h2>Así se ve cuando una unidad tiene problemas</h2>
+<p class="intro">La mayoría de las unidades salen sanas. Cuando una no lo está, el veredicto lo dice claramente y te indica qué hacer después. Las capturas están en inglés.</p></div>
+<div class="hcshots">
+<figure><img src="/img/hc-02-back-it-up-now.jpg" alt="Veredicto de hacer una copia ya: un SSD que ha consumido el 104 % de su vida útil prevista" width="1280" height="248" loading="lazy"><figcaption><b>Haz una copia ya.</b> Un SSD que ha superado su vida útil prevista sigue funcionando, pero es hora de copiar tus archivos.</figcaption></figure>
+<figure><img src="/img/hc-03-stop-using-it.jpg" alt="Veredicto de dejar de usar la unidad ya: sectores pendientes de reintento y sectores que no se pudieron leer ni corregir" width="1279" height="303" loading="lazy"><figcaption><b>Deja de usarla.</b> Un disco duro que informa de sectores que no puede leer, con los motivos en palabras sencillas.</figcaption></figure>
+<figure><img src="/img/hc-04-surface-test-struggling.jpg" alt="La prueba de superficie de solo lectura se detuvo sola tras encontrar 16 zonas ilegibles" width="1280" height="444" loading="lazy"><figcaption><b>La prueba de superficie se detiene sola.</b> Cuando a una unidad le empieza a costar leer, la prueba se detiene en lugar de desgastarla más.</figcaption></figure>
+<figure><img src="/img/hc-05-surface-test-passed.jpg" alt="Prueba de superficie de solo lectura completada: se leyó toda la unidad sin ningún error" width="1280" height="482" loading="lazy"><figcaption><b>Un resultado limpio.</b> Una unidad sana leída de principio a fin sin un solo error.</figcaption></figure>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="center"><h2>Qué más hace</h2></div>
+<div class="cards">
+<div class="card"><h3>Prueba de superficie opcional de solo lectura</h3><p>Lee una vez cada parte de la unidad. Se detiene sola si la unidad empieza a tener problemas, y nunca se ofrece en una unidad que ya está fallando.</p></div>
+<div class="card"><h3>Guarda el informe en PDF</h3><p>Para tenerlo de referencia o enviárselo a un técnico.</p></div>
+<div class="card"><h3>¿Archivos perdidos en una unidad sana?</h3><p>Te lleva a <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>, que puede buscarlos con vista previa gratis.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap narrow">
+<h2>Qué necesitas</h2>
+<ul>
+<li>Windows 10 u 11, 64 bits. No hay que instalar nada más: la descarga lo incluye todo.</li>
+<li>Permiso de administrador: Windows lo pide cuando arranca el programa, porque solo los programas con ese permiso pueden leer el informe de salud de una unidad.</li>
+<li>Si activas Drive Health Monitor, se inicia solo al entrar en Windows. Se configura una sola vez, cuando dices que sí, así que no aparece una petición de administrador cada vez.</li>
+<li>Todavía no hay versión para Mac. Está prevista después de la beta de Windows.</li>
+</ul>
+<p class="muted small">Novedades de la {HEALTH['version']} ({_rel(HEALTH['released'])}): Drive Health Monitor, que vigila tus unidades después de la comprobación y te avisa en cuanto una empeora. La página de cada unidad y su informe en PDF muestran ahora los cambios que ha detectado el Monitor. Instálala encima de la 1.0.0. La versión 1.0.0 (beta, noviembre de 2026) fue la primera.</p>
+</div></section>
+{faq_block(HEALTH_FAQ, "Preguntas")}
+{band("Comprueba tus unidades, gratis", "Windows 10 y 11, 64 bits. Nunca escribe en ninguna unidad.", dl_health("Descarga gratis"))}
+""")
+
+# ================================================================ PHOTO & VIDEO REPAIR  (English original: 2026-12-14)
+_PVS = {  # screenshot: (width, height, Spanish alt). Screenshots are English.
+    "pvr-01-add-files-and-see-what-can-be-saved": (1264, 825, "Lista de archivos de Photo & Video Repair: cinco fotos y videos comprobados, cada uno marcado como que se abre bien, que se puede reparar o que necesita un archivo de referencia"),
+    "pvr-02-photo-cut-short-before-and-after": (1264, 825, "Una foto JPEG cortada, antes y después de la reparación: la imagen es la misma porque se conserva un 73 % y la parte que falta sigue gris, pero la copia reparada se abre en cualquier sitio"),
+    "pvr-03-photo-wont-open-needs-a-good-photo": (1264, 494, "Una foto con el principio dañado y un botón para añadir una foto de referencia de la misma cámara"),
+    "pvr-04-photo-repaired-with-a-good-photo": (1264, 825, "Antes y después: una foto con el principio dañado que Windows no puede mostrar, y la misma foto reparada con una foto de referencia de la misma cámara, que ya muestra la imagen"),
+    "pvr-05-raw-camera-copy-rescued": (1264, 825, "Un archivo RAW CR2 dañado: se rescata como foto nueva la copia más pequeña que la cámara guardó dentro"),
+    "pvr-06-video-power-cut-needs-a-good-video": (1264, 514, "Un MP4 grabado cuando la cámara se quedó sin energía: falta el índice y hace falta un video de referencia"),
+    "pvr-07-video-rebuilt-picture-and-sound": (1264, 825, "Video MP4 reconstruido fotograma a fotograma a partir de un video de referencia, con imagen y sonido"),
+    "pvr-08-repaired-copies-saved": (1264, 825, "Copias reparadas guardadas como archivos nuevos; los originales nunca se modifican"),
+}
+
+
+def pv_fig_es(k, cap):
+    w, h, a = _PVS[k]
+    return f'<figure><img src="/img/{k}.jpg" alt="{E(a)}" width="{w}" height="{h}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
+
+
+REPAIR_APP = app_schema(REPAIR, "/photo-video-repair/",
+                        {"@type": "Offer", "price": "0", "priceCurrency": "GBP", "description": "Comprobación y vista previa gratis; guardar los archivos reparados necesita una clave de licencia de Data Clinic"},
+                        {"applicationCategory": "MultimediaApplication", "image": SITE + "/img/pvr-01-add-files-and-see-what-can-be-saved.jpg",
+                         "screenshot": [SITE + f"/img/{k}.jpg" for k in _PVS],
+                         "featureList": ["Repara fotos JPEG cortadas o dañadas a mitad del archivo, e indica cuánto se conserva",
+                                         "Repara fotos con el principio dañado usando una foto de referencia de la misma cámara",
+                                         "Rescata la copia incrustada por la cámara en archivos RAW dañados (CR2, NEF, ARW, DNG y otros)",
+                                         "Reconstruye videos MP4 y MOV (H.264, HEVC) grabados cuando se cortó la energía, con imagen y sonido",
+                                         "Comprueba carpetas enteras y guarda todas las copias reparadas de una vez",
+                                         "Nunca modifica tus archivos originales", "13 idiomas"]})
+REPAIR_VIDEO = {"@context": "https://schema.org", "@type": "VideoObject", "inLanguage": "en",
+                "name": "Data Clinic Photo & Video Repair: cómo funciona",
+                "description": "Cómo Data Clinic Photo & Video Repair comprueba fotos y videos que no se abren, muestra gratis la reparación, reconstruye fotos dañadas y videos cortados por un corte de energía usando un archivo bueno de la misma cámara, y guarda copias reparadas sin modificar los originales.",
+                "thumbnailUrl": SITE + "/img/photo-video-repair-video-poster.jpg", "contentUrl": SITE + "/img/photo-video-repair-how-it-works.mp4",
+                "uploadDate": "2026-12-03T11:00:00+00:00", "duration": "PT1M4S", "publisher": {"@type": "Organization", "name": "Data Clinic Ltd"}}
+REPAIR_FAQ = [
+    ("¿Cómo reparo una foto JPEG dañada?", "Añádela a Photo & Video Repair. Comprueba el archivo y te dice con palabras sencillas qué le pasa: está cortada, dañada a mitad del archivo o dañada al principio. Ves la foto reparada antes de guardarla. Una foto con el principio dañado necesita una foto de referencia: una foto buena hecha con la misma cámara, con el mismo tamaño y la misma calidad, a ser posible el mismo día."),
+    ("¿Cómo arreglo un video MP4 o MOV que no se reproduce?", "La causa más común es que la cámara o el teléfono se quedó sin energía, o que se sacó la tarjeta, mientras grababa. El índice del video (la lista de dónde está cada fotograma) nunca llega a escribirse, pero los fotogramas suelen seguir ahí. Añade el video dañado y un video de referencia: un video bueno de la misma cámara o el mismo teléfono, con la misma resolución y la misma frecuencia de fotogramas. Bastan unos segundos. El programa reconstruye el índice fotograma a fotograma, con imagen y sonido. Es compatible con H.264 y HEVC."),
+    ("¿Por qué la mitad de mi foto se ve gris?", "La foto está cortada, a menudo después de una recuperación o porque se sacó una tarjeta mientras se copiaba. Falta el final del archivo, así que esa parte se ve gris. La reparación conserva todas las partes intactas y cierra el archivo correctamente para que se abra en cualquier sitio, y te dice aproximadamente cuánto se conserva. La parte que falta no se llegó a guardar, o se sobrescribió, y no se puede recuperar."),
+    ("¿Puede reparar archivos RAW (CR2, NEF, ARW, DNG)?", "Cuando se pueden leer muy pocos datos de imagen del propio archivo RAW, rescata la copia completa más pequeña que la cámara guardó dentro del archivo y la guarda como foto nueva. Antes de guardarla te dice el tamaño de esa copia."),
+    ("¿Photo & Video Repair es gratis?", "Comprobar tus archivos y ver la reparación es gratis. Guardar los archivos reparados necesita una clave de licencia de Data Clinic: la misma clave que Recovery for Hard Drives, así que una sola clave sirve para los dos. Las tres licencias de Recovery for Hard Drives lo incluyen. <a href=\"/pricing/\">Ver las licencias</a>."),
+    ("Ya tengo una licencia de Recovery for Hard Drives. ¿Necesito otra?", "No. Pega la misma clave en Photo & Video Repair."),
+    ("¿Modificará mis archivos originales?", "No. Tus archivos originales nunca se modifican. Las copias reparadas se guardan como archivos nuevos con «(repaired)» en el nombre, en la misma carpeta que cada original o en la carpeta que elijas."),
+    ("¿Y si el video reparado se ve desordenado?", "El video de referencia se grabó con otros ajustes. Prueba con otro video de referencia de la misma cámara, con la misma resolución y frecuencia de fotogramas. Es normal oír un breve chasquido en el sonido donde se cortó la grabación."),
+    ("¿Puedo reparar muchos archivos a la vez?", "Sí. Añade archivos o una carpeta entera, o arrástralos a la ventana. Cada archivo recibe un veredicto claro (se abre bien, se puede reparar, necesita un archivo de referencia o no se puede reparar) y puedes guardar todas las copias reparadas de una vez."),
+    ("¿Puede recuperar datos que se sobrescribieron?", "No. Los datos sobrescritos no se pueden recuperar, ni con este programa ni con ningún otro. Nunca dice «reparado» si no lo está: te dice cuánto se ha conservado y, si no se pudo reconstruir el sonido de un video, te lo dice antes de guardar."),
+    ("¿Recupera fotos y videos borrados?", "No. Repara archivos que ya tienes. Para encontrar fotos borradas en una tarjeta de memoria, prueba el programa gratuito <a href=\"/memory-card-recovery-software/\">Recovery for Memory Cards</a>; para discos duros, SSD y memorias USB, usa <a href=\"/hard-drive-recovery-software/\">Recovery for Hard Drives</a>. Si después los archivos recuperados se abren dañados, Photo & Video Repair puede intentar arreglarlos."),
+    ("¿Y si mi archivo no se puede reparar?", "El programa te lo dice y te sugiere un laboratorio profesional de recuperación de datos."),
+    ("¿Qué envía por internet?", "Nada sobre ti ni sobre tus archivos. Solo trabaja con los archivos que añades, y tus fotos y videos nunca salen de tu PC. Al arrancar comprueba una vez si hay una versión nueva. Esta versión no recoge recuentos de uso, y las claves de licencia se comprueban en tu PC. Consulta la <a href=\"/legal/privacy/\" hreflang=\"en\">política de privacidad</a>" + EN_NOTE + "."),
+    ("¿Necesita permisos de administrador?", "No. Solo trabaja con archivos, así que no necesita derechos de administrador."),
+    ("Windows dice «Windows protegió su PC». ¿Es seguro?", "El instalador está firmado por Data Clinic Ltd. Como es un archivo nuevo, Windows puede mostrar este aviso hasta que lo hayan descargado suficientes personas. Haz clic en <b>Más información</b>, comprueba que el editor es Data Clinic Ltd y luego pulsa <b>Ejecutar de todas formas</b>."),
+]
+PAGES["/photo-video-repair/"] = dict(src="2026-12-14", uk_twin=REPAIR["cot_uk"],
+    title="Repara fotos y videos dañados: JPEG, MP4, MOV | Data Clinic",
+    desc="Repara fotos JPEG y videos MP4/MOV dañados que no se abren, incluidos los videos cortados por un corte de energía. Comprobación y vista previa gratis en Windows.",
+    schema=[REPAIR_APP, REPAIR_VIDEO, faq_schema(REPAIR_FAQ)], crumbs=[("/", T["home"]), ("/photo-video-repair/", "Photo & Video Repair")],
+    body=f"""
+<section class="hero"><div class="wrap grid">
+<div>
+<p class="eyebrow">Data Clinic Photo &amp; Video Repair · Windows</p>
+<h1>¿Fotos o videos que no se abren? <em>Repáralos.</em></h1>
+<p class="lead">Repara fotos JPEG, archivos RAW de cámara y videos MP4/MOV dañados, incluso videos cortados cuando la cámara o el teléfono se quedó sin energía. Añade tus archivos y los comprueba uno por uno, diciéndote claramente qué se puede salvar. Ves el resultado antes de guardar. Tus originales nunca se modifican.</p>
+<div class="ctas">{dl_repair(f"Descarga gratis — {REPAIR['size'].replace('.', ',')}")}<a class="btn ghost" href="#repairs">Qué repara</a></div>
+<p class="fine">Comprobación y vista previa gratis · Windows 10/11, 64 bits · no necesita permisos de administrador · versión {REPAIR['version']} · firmado por Data Clinic Ltd · 13 idiomas, también español</p>
+{NOT_WINDOWS}
+</div>
+<div class="shot"><img src="/img/pvr-01-add-files-and-see-what-can-be-saved.jpg" alt="{E(_PVS['pvr-01-add-files-and-see-what-can-be-saved'][2])}" width="1264" height="825" fetchpriority="high"></div>
+</div></section>
+<div class="trust"><div class="wrap"><span>Comprobación y vista previa gratis</span><span>Los originales nunca se modifican</span><span>JPEG, RAW, MP4, MOV</span><span>Carpetas enteras de una vez</span><span>13 idiomas</span></div></div>
+
+<section><div class="wrap">
+<div class="center"><h2>Cómo funciona</h2></div>
+<div class="steps">
+<div class="step"><h3>Añade archivos</h3><p>Añade fotos y videos, una carpeta entera, o arrástralos a la ventana.</p><span class="tag">Gratis</span></div>
+<div class="step"><h3>Mira qué se puede salvar</h3><p>Cada archivo recibe un veredicto claro: se abre bien, se puede reparar, necesita un archivo de referencia o no se puede reparar.</p><span class="tag">Gratis</span></div>
+<div class="step"><h3>Previsualiza la reparación</h3><p>Ve qué le pasa en palabras sencillas, y cómo quedará la foto o el video después de repararlo.</p><span class="tag">Gratis</span></div>
+<div class="step"><h3>Guarda las copias reparadas</h3><p>Una o todas, como archivos nuevos. Necesita una clave de licencia de Data Clinic.</p><span class="tag pay">Licencia</span></div>
+</div>
+{how_video("photo-video-repair", "pvr-how-it-works", 6.4, "Míralo en un minuto")}
+</div></section>
+
+<section class="alt" id="repairs"><div class="wrap">
+<div class="center"><h2>Qué repara</h2><p class="intro">Las capturas están en inglés.</p></div>
+<div class="pvrow"><div><h3>Fotos cortadas: medio grises, o rechazadas por teléfonos e imprentas</h3>
+<p>Falta el final de la foto, a menudo después de una recuperación o porque se sacó una tarjeta mientras se copiaba. Windows puede mostrar una parte, pero muchos programas, teléfonos y servicios de impresión la rechazan. La reparación conserva todas las partes intactas y cierra el archivo correctamente, para que la copia reparada se abra en cualquier sitio. Te dice cuánto se conserva; la parte que falta se ve gris.</p></div>
+<div class="hcshots">{pv_fig_es("pvr-02-photo-cut-short-before-and-after", "<b>La misma imagen, ahora en un archivo que se abre.</b> De esta foto se conserva un 73 %, así que se ve igual después de la reparación. Lo que cambia es el archivo: ahora se abre en cualquier programa, teléfono o servicio de impresión. La parte gris se ha perdido para siempre.")}</div></div>
+<div class="pvrow rev"><div><h3>Fotos que no se abren de ninguna forma</h3>
+<p>Cuando el principio de una foto (la parte que le dice a un visor cómo leerla) está dañado, nada puede abrirla, pero los datos de imagen que vienen después pueden estar bien. Añade una foto de referencia: una foto buena hecha con la misma cámara, con el mismo tamaño y la misma calidad, a ser posible el mismo día. La reparación le da a la foto un principio nuevo y conserva todos sus datos de imagen.</p></div>
+<div class="hcshots">{pv_fig_es("pvr-03-photo-wont-open-needs-a-good-photo", "<b>Necesita un archivo de referencia.</b> Te dice exactamente qué añadir.")}{pv_fig_es("pvr-04-photo-repaired-with-a-good-photo", "<b>Antes y después.</b> Antes de la reparación, Windows no puede mostrar esta foto. Después, la imagen vuelve y el archivo se abre en cualquier sitio.")}</div></div>
+<div class="pvrow"><div><h3>Archivos RAW de cámara (CR2, NEF, ARW, DNG)</h3>
+<p>Cuando se pueden leer muy pocos datos de imagen del propio archivo RAW, rescata la copia completa más pequeña que la cámara guardó dentro del archivo y la guarda como foto nueva, y antes te dice su tamaño. Lo mismo funciona con los JPEG que no se pueden reparar.</p></div>
+<div class="hcshots">{pv_fig_es("pvr-05-raw-camera-copy-rescued", "<b>Rescate de RAW.</b> La copia de 800 × 600 que la cámara guardó dentro de un archivo CR2.")}</div></div>
+<div class="pvrow rev"><div><h3>Videos que no se reproducen después de un corte de energía</h3>
+<p>Si una cámara o un teléfono se queda sin energía, o se saca la tarjeta, mientras graba, el índice del video (la lista de dónde está cada fotograma) nunca llega a escribirse. Los fotogramas suelen seguir ahí. Añade un video de referencia de la misma cámara o el mismo teléfono, con la misma resolución y frecuencia de fotogramas; bastan unos segundos. La reparación reconstruye el índice fotograma a fotograma, con imagen y sonido, y te dice la duración, los fotogramas y la resolución. MP4 y MOV, H.264 y HEVC. Un video que simplemente está cortado se reproduce hasta donde termina.</p></div>
+<div class="hcshots">{pv_fig_es("pvr-06-video-power-cut-needs-a-good-video", "<b>Corte de energía durante la grabación.</b> Añade un video bueno de la misma cámara.")}{pv_fig_es("pvr-07-video-rebuilt-picture-and-sound", "<b>Reconstruido.</b> 134 fotogramas, con imagen y sonido.")}</div></div>
+<div class="pvrow"><div><h3>Guárdalas todas de una vez, sin tocar los originales</h3>
+<p>Las copias reparadas son archivos nuevos con «(repaired)» en el nombre, en la misma carpeta que cada original o en la carpeta que elijas. Tus archivos originales nunca se modifican.</p><p>{dl_repair("Descarga gratis para Windows")}</p></div>
+<div class="hcshots">{pv_fig_es("pvr-08-repaired-copies-saved", "<b>Listo.</b> Cuatro copias reparadas guardadas; la foto que se abría bien se dejó como estaba.")}</div></div>
+</div></section>
+
+<section><div class="wrap narrow">
+<h2>Sincero con lo que puede salvar</h2>
+<ul>
+<li><b>Te lo enseña antes de guardar.</b> Previsualiza la foto o el video reparado.</li>
+<li><b>Nunca dice «reparado» si no lo está.</b> Te dice cuánto se ha conservado de una foto y, si no se pudo reconstruir el sonido de un video, te lo dice antes de guardar.</li>
+<li><b>Los datos sobrescritos no se pueden recuperar</b>, ni con este programa ni con ningún otro.</li>
+<li><b>Si un archivo no se puede reparar</b>, te lo dice y te sugiere un laboratorio profesional de recuperación de datos.</li>
+</ul>
+<h2>Comprobar es gratis. Una licencia para los dos programas.</h2>
+<p>Comprobar archivos y previsualizar cada reparación es gratis. Guardar los archivos reparados necesita una clave de licencia de Data Clinic: la misma clave que <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>, y sus tres licencias incluyen Photo &amp; Video Repair. ¿Ya tienes una? Pega tu clave y listo. <a href="/pricing/">Ver las licencias →</a></p>
+<p>¿Has perdido los archivos por completo? Photo &amp; Video Repair repara archivos que ya tienes. Encuentra fotos borradas en una tarjeta de memoria con el programa gratuito <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a>, o en un disco duro, un SSD o una memoria USB con <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>, y después repara las que se abran dañadas.</p>
+<p>Paso a paso para videos: <a href="/guides/repair-corrupted-mp4-video/">reparar un video MP4 o MOV dañado que no se reproduce →</a> Paso a paso para fotos: <a href="/guides/jpeg-photo-wont-open/">una foto JPEG que no se abre o se ve medio gris →</a></p>
+<h2>Qué necesitas</h2>
+<ul>
+<li>Windows 10 u 11, 64 bits.</li>
+<li>No necesita derechos de administrador: solo trabaja con archivos.</li>
+<li>Para un video grabado cuando se cortó la energía, o una foto con el principio dañado: un archivo bueno de la misma cámara o el mismo teléfono.</li>
+</ul>
+<p class="muted small">Versión {REPAIR['version']} ({_rel(REPAIR['released'])}): primera versión. Repara fotos JPEG y videos MP4/MOV dañados, incluidos videos grabados cuando se cortó la energía (imagen y sonido).</p>
+</div></section>
+{faq_block(REPAIR_FAQ, "Preguntas")}
+{band("Repara tus fotos y videos", "Comprobación y vista previa gratis en Windows 10 y 11. Tus originales nunca se modifican.", dl_repair("Descarga gratis para Windows"))}
+""")
 
 # ================================================================ LICENCE page (after payment)
 # Swapped into the English /licence/ body (pages.LICENCE_BODY); build.py fails if an English string disappears.
