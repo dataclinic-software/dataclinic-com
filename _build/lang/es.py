@@ -558,7 +558,7 @@ PAGES["/memory-card-recovery-software/"] = dict(src="2026-12-10", uk_twin=CARD["
 {band("Recupera tus fotos, gratis", "Windows 10 y 11, 64 bits. Sin registro.", dl_card("Descarga gratis"))}
 """)
 
-# Still to translate for the core set (next run): at least 5 guides. Then optional: /drive-health-check/, /photo-video-repair/, /about/.
+# Core set complete 14-12-2026 (5 guides below). Next: /drive-health-check/, /photo-video-repair/, then more guides, /about/.
 
 # ================================================================ LICENCE page (after payment)
 # Swapped into the English /licence/ body (pages.LICENCE_BODY); build.py fails if an English string disappears.
@@ -590,12 +590,185 @@ LICENCE_REPL = [
 ]
 
 # ================================================================ GUIDES
-GUIDES = []  # translated guides: same keys as guides.py (slug must match an English guide), plus "src" date
+# Translated from the English guides as they stood on 2026-12-14 ("src"). Same slugs as guides.py.
+G_LAB = (f'El laboratorio propio de Data Clinic está en el Reino Unido (<a href="{CO_UK}/">dataclinic.co.uk</a>); '
+         'en otros países, elige un laboratorio profesional de recuperación de datos cercano.')
+
+G_STOP = ('<div class="callout warn"><b>Para si la unidad tiene una avería física.</b> Si hace clics, chirría o pita, si Windows '
+          'no la detecta o la muestra con 0 MB, o si se desconecta una y otra vez, tiene un fallo de hardware. Usar cualquier '
+          'software con ella puede empeorar las cosas: <a href="/guides/is-my-hard-drive-failing/">lee esto primero</a>.</div>')
+
+G_STEPS = """<ol class="numbered">
+<li><b>Descarga e instala</b> <a href="/hard-drive-recovery-software/">Data Clinic Recovery for Hard Drives</a> en una unidad <i>distinta</i> de la que quieres recuperar.</li>
+<li><b>Elige la unidad.</b> Conéctala y selecciónala en la lista. El programa lee al momento el informe de salud de la unidad; si la unidad informa de un fallo, se detiene ahí.</li>
+<li><b>Busca los archivos.</b> {scan}</li>
+<li><b>Elige los archivos.</b> Revisa los resultados con vistas previas, carpetas y filtros, y marca lo que quieras. Cada archivo indica si de verdad se puede recuperar. Escanear y previsualizar es gratis.</li>
+<li><b>Guarda los archivos</b> en otra unidad. Es el único paso que necesita licencia.</li>
+</ol>"""
+
+GUIDES = [
+# ------------------------------------------------------------------ papelera de reciclaje
+dict(slug="recover-deleted-files-recycle-bin", product="hdd", src="2026-12-14", published="2026-12-14",
+ title="Cómo recuperar archivos borrados de la papelera de reciclaje (o con Mayús+Supr)",
+ h1="Recupera archivos borrados de la papelera de reciclaje o con Mayús+Supr",
+ desc="¿Vaciaste la papelera de reciclaje o usaste Mayús+Supr? Qué revisar primero, por qué dejar de usar la unidad y cómo recuperar archivos borrados en Windows, con los límites reales.",
+ answer="Vaciar la papelera de reciclaje o pulsar Mayús+Supr no borra el archivo de inmediato en un disco duro: Windows marca ese espacio como libre, y el archivo sigue ahí hasta que algo nuevo se escribe encima. Deja de usar la unidad, revisa las copias que se indican abajo y luego escanea la unidad con un programa de recuperación desde otro ordenador u otra unidad. En un SSD la respuesta sincera es distinta: mira los límites.",
+ body=f"""
+<h2>Primero: revisa los sitios donde Windows guarda copias</h2>
+<ul>
+<li><b>La propia papelera de reciclaje</b>, si no la has vaciado: haz clic derecho en el archivo y elige <i>Restaurar</i>.</li>
+<li><b>OneDrive, Google Drive o Dropbox</b>: cada uno tiene su propia papelera o vista de archivos eliminados en su web, y normalmente los guarda 30 días o más.</li>
+<li><b>Historial de archivos o un disco de copia de seguridad</b>: haz clic derecho en la carpeta donde estaba el archivo y elige <i>Propiedades → Versiones anteriores</i>.</li>
+</ul>
+
+<h2>Después, deja de escribir en la unidad</h2>
+<p>Cada archivo que guardas, descargas o instalas puede ir a parar al espacio que todavía ocupa el archivo borrado. No instales el programa de recuperación en esa unidad, y no guardes ahí los archivos recuperados.</p>
+<div class="callout"><b>¿El archivo estaba en la unidad C:?</b> Recovery for Hard Drives nunca escanea la unidad desde la que funciona Windows: leer y escribir en ella constantemente pondría tus archivos en riesgo. Apaga el ordenador, saca la unidad y conéctala a otro PC con Windows mediante un adaptador USB, donde se puede escanear con seguridad. Si eso no es práctico, pide ayuda a alguien que sepa hacerlo o a un profesional.</div>
+
+<h2>Recupera los archivos con Recovery for Hard Drives</h2>
+{G_STEPS.format(scan="Haz un <b>escaneo rápido</b>. Lee las tablas de archivos de la unidad y muestra los archivos borrados con sus nombres y carpetas originales, incluidos los vaciados de la papelera de reciclaje en unidades NTFS, exFAT y FAT32. Si lo que necesitas no aparece, prueba un <b>escaneo profundo</b> (en las otras opciones), que también encuentra archivos por su contenido.")}
+<p>¿No sabes dónde buscar? Activa <b>Ask Rex AI</b> y escribe lo que has perdido: <i>«la carpeta Cuentas 2025 que borré ayer»</i>. Rex propone un plan, y nada empieza hasta que dices Sí.</p>
+<p>¿Ya probaste otro programa, como Recuva, y no encontró nada? <a href="/guides/recuva-not-finding-files/">Por qué un escaneo sale vacío y cuándo puede ayudar una segunda herramienta →</a></p>
+
+<h2>Límites, con sinceridad</h2>
+<ul>
+<li><b>Los archivos sobrescritos ya no existen.</b> Si se han escrito datos nuevos encima de un archivo borrado, ningún software puede recuperarlo. El programa marca esos archivos en lugar de fingir.</li>
+<li><b>Los SSD suelen borrar los archivos eliminados en cuestión de minutos.</b> La mayoría de los portátiles actuales usan SSD, que borran por sí mismos los datos eliminados (TRIM). El programa lo comprueba y marca esos archivos como «borrados por la unidad». <a href="/guides/ssd-deleted-files-trim/">Por qué los SSD son distintos →</a></li>
+<li><b>Los archivos recuperados llevan la fecha de hoy</b>, no su fecha original.</li>
+</ul>
+""",
+ faq=[("¿Mayús+Supr borra un archivo para siempre?", "Se salta la papelera de reciclaje, pero en un disco duro los datos siguen donde estaban hasta que se sobrescriben, así que a menudo se pueden recuperar. En un SSD, normalmente la propia unidad los borra en cuestión de minutos."),
+      ("¿Cuánto tiempo tengo para recuperar un archivo borrado?", "En un disco duro, hasta que algo lo sobrescriba: pueden ser minutos en una unidad de sistema con mucha actividad, o meses en un disco externo que no usas. Deja de usar la unidad en cuanto te des cuenta."),
+      ("¿Puedo recuperar archivos borrados sin software?", "Solo desde una copia: la papelera de reciclaje, la carpeta de eliminados de un servicio en la nube, el Historial de archivos u otra copia de seguridad. Si todo eso está vacío, necesitas un programa de recuperación."),
+      ("¿El escaneo es gratis?", "Sí. Escanear y previsualizar es gratis; solo necesitas una licencia para guardar los archivos recuperados.")]),
+# ------------------------------------------------------------------ RAW
+dict(slug="drive-shows-raw", product="hdd", src="2026-12-14", published="2026-12-14",
+ title="¿Tu unidad aparece como RAW? Cómo recuperar tus archivos sin formatear",
+ h1="¿Unidad en RAW? Recupera tus archivos sin formatearla",
+ desc="La Administración de discos dice que tu unidad es RAW y Windows quiere formatearla. Por qué pasa, qué no hacer y cómo copiar tus archivos a otro sitio con seguridad.",
+ answer="Una unidad aparece como RAW cuando Windows no reconoce su sistema de archivos, normalmente porque el sistema de archivos está dañado, porque se desconectó mientras se escribía en ella o porque tiene un formato que Windows no lee (como un disco de Mac). Lo normal es que los archivos sigan ahí. No la formatees ni ejecutes CHKDSK: escanéala con un programa de recuperación y copia los archivos a otra unidad.",
+ body=f"""
+<h2>Por qué una unidad pasa a RAW</h2>
+<ul>
+<li><b>Sistema de archivos dañado</b>: a menudo después de desconectar la unidad sin «Quitar hardware de forma segura», o tras un corte de luz.</li>
+<li><b>Un disco formateado en un Mac</b> (APFS o HFS+) conectado a Windows. Windows lo muestra como RAW o ilegible, pero la unidad está bien. <a href="/guides/read-mac-drive-on-windows/">Leer un disco de Mac en Windows →</a></li>
+<li><b>Una unidad que está fallando</b> y no consigue leer su propia tabla de archivos. Si va lenta, hace clics o se desconecta, esa es la causa.</li>
+</ul>
+{G_STOP}
+
+<h2>Qué no hacer</h2>
+<ul>
+<li><b>No pulses «Formatear disco»</b> cuando Windows te lo ofrezca.</li>
+<li><b>No ejecutes CHKDSK.</b> Windows puede sugerirlo, y a veces «arregla» un sistema de archivos dañado descartando las partes que no entiende, incluidos tus archivos.</li>
+<li><b>No inicialices ni vuelvas a particionar</b> la unidad en la Administración de discos.</li>
+</ul>
+
+<h2>Recupera los archivos</h2>
+{G_STEPS.format(scan="Empieza por el escaneo recomendado. Un <b>escaneo rápido</b> puede leer tablas de archivos que Windows da por perdidas, también APFS, HFS+ y HFS de Mac, y muestra los archivos con sus nombres y carpetas. Si la tabla de archivos está demasiado dañada, un <b>escaneo profundo</b> lee la unidad entera y encuentra los archivos por su contenido.")}
+<p>Cuando tus archivos estén copiados a salvo, puedes formatear la unidad y volver a usarla, si su informe de salud es bueno.</p>
+
+<h2>Límites, con sinceridad</h2>
+<ul><li>Si la unidad está en RAW porque está fallando, el software no es la herramienta adecuada: la unidad necesita un laboratorio. {G_LAB}</li>
+<li>Las unidades cifradas con BitLocker también pueden aparecer como RAW; Recovery for Hard Drives no puede leer BitLocker.</li></ul>
+""",
+ faq=[("¿Puedo arreglar una unidad RAW sin perder datos?", "Primero copia los archivos con un programa de recuperación y después formatea la unidad. Intentar «arreglarla» tal como está pone en riesgo los archivos."),
+      ("¿CHKDSK arregla una unidad RAW?", "Normalmente responde que no puede ejecutarse en unidades RAW. Cuando sí se ejecuta en una unidad dañada, puede eliminar lo que no logra entender, así que no lo uses hasta que tus archivos estén a salvo."),
+      ("Mi disco externo aparece como RAW en Windows pero funciona en un Mac.", "Entonces está formateado para Mac. Windows no puede leer APFS ni HFS+, pero Recovery for Hard Drives sí, y puede copiar los archivos a una unidad de Windows.")]),
+# ------------------------------------------------------------------ disco externo
+dict(slug="recover-deleted-files-external-hard-drive", product="hdd", src="2026-12-14", published="2026-12-14",
+ title="¿Borraste archivos de un disco duro externo? Cómo recuperarlos",
+ h1="Recupera archivos borrados de un disco duro externo",
+ desc="¿Borraste archivos de un disco duro externo o una unidad USB? Dónde pueden seguir, por qué dejar de usar la unidad y cómo recuperarlos en Windows.",
+ answer="Los archivos borrados de un disco duro externo suelen seguir en él hasta que se sobrescriben, y los discos externos a menudo se pueden recuperar porque se usan menos que la unidad principal. Deja de copiar nada en él, revisa su papelera de reciclaje y luego escanéalo con un programa de recuperación.",
+ body=f"""
+<h2>Revisa primero la papelera de reciclaje (depende de la unidad)</h2>
+<p>Windows trata los <b>discos duros</b> externos como los internos: los archivos que se borran normalmente van a la papelera de reciclaje, así que mira ahí primero. Los archivos borrados de una <b>memoria USB</b> se saltan la papelera y se eliminan al instante. En ambos casos, Mayús+Supr se salta la papelera.</p>
+
+<h2>Deja de usar la unidad</h2>
+<p>No guardes, copies ni descargues nada en ella. Déjala desconectada hasta que vayas a escanearla, y guarda los archivos recuperados en otra unidad.</p>
+{G_STOP}
+
+<h2>Recupera los archivos</h2>
+{G_STEPS.format(scan="Haz un <b>escaneo rápido</b>: muestra los archivos borrados que la tabla de archivos de la unidad todavía registra, con sus nombres y carpetas. Si falta algo, un <b>escaneo profundo</b> busca además por contenido en toda la unidad. Si la unidad muestra alguna señal de alerta, el programa te propone <b>crear primero una imagen</b>, es decir, copiarla una sola vez a un archivo, para no leer una y otra vez una unidad débil.")}
+
+<h2>Los SSD externos son distintos</h2>
+<p>Los SSD portátiles suelen borrar por sí mismos los archivos eliminados en cuestión de minutos (TRIM). El programa comprueba cada archivo borrado y marca los que la unidad ya ha borrado. <a href="/guides/ssd-deleted-files-trim/">Más sobre los SSD →</a></p>
+
+<h2>Límites, con sinceridad</h2>
+<ul><li>Nadie puede recuperar archivos sobrescritos.</li>
+<li>Una unidad que hace clics, no se detecta o se desconecta necesita un laboratorio. {G_LAB}</li></ul>
+""",
+ faq=[("¿Los archivos borrados de un disco externo van a la papelera de reciclaje?", "Desde un disco duro externo, normalmente sí. Desde una memoria USB, no: se eliminan al instante."),
+      ("¿Puedo recuperar archivos de un disco externo que se ha caído?", "Si ahora hace clics, no se detecta o hace ruidos extraños, no uses ningún software: un disco que se ha caído suele tener los cabezales dañados. Eso es trabajo para un laboratorio."),
+      ("¿Funciona con Seagate, WD, Toshiba y otras marcas?", "Sí: para archivos borrados la marca no importa. Lo que importa es que la unidad siga funcionando.")]),
+# ------------------------------------------------------------------ disco de Mac en Windows
+dict(slug="read-mac-drive-on-windows", product="hdd", src="2026-12-14", published="2026-12-14",
+ title="Cómo leer un disco de Mac en Windows 10/11 (APFS y HFS+)",
+ h1="Lee un disco de Mac en Windows y copia tus archivos",
+ desc="¿Windows dice que hay que formatear tu disco de Mac? No lo hagas. Lee discos APFS y HFS+ (Mac OS Plus) en Windows 10/11 y copia tus archivos. Escaneo y vista previa gratis.",
+ answer="Windows no puede leer unidades formateadas en un Mac (APFS, HFS+ o HFS), así que las muestra como ilegibles o te pide formatearlas: no lo hagas. La unidad está bien. Recovery for Hard Drives lee discos de Mac en Windows y copia los archivos a una unidad de Windows, incluidos archivos que el Mac había borrado cuando se conserva una copia antigua de la tabla de archivos.",
+ body=f"""
+<h2>Por qué Windows no puede abrirlo</h2>
+<p>Los Mac usan sus propios sistemas de archivos: <b>APFS</b> en los Mac recientes y <b>HFS+</b> («Mac OS Plus», o «Mac OS Extended») en los más antiguos y en muchos discos de Time Machine. Windows no es compatible con ninguno de los dos, así que muestra la unidad como RAW o dice que hay que formatearla. <b>Pulsa Cancelar.</b></p>
+
+<h2>Copia los archivos en Windows</h2>
+{G_STEPS.format(scan="Haz un <b>escaneo rápido</b>. Lee directamente APFS, HFS+ y HFS y muestra todos los archivos que siguen en la unidad, con sus nombres y carpetas. Los archivos de Mac borrados vuelven con su nombre cuando se conserva una copia antigua de la tabla de archivos (APFS y HFS+).")}
+<p>Los archivos recuperados se guardan en una unidad de Windows (NTFS o exFAT), listos para usar al momento.</p>
+
+<h2>Límites</h2>
+<ul>
+<li>Los volúmenes <b>cifrados con FileVault</b> se identifican pero no se pueden leer.</li>
+<li>Puede que algunos archivos que Apple guarda comprimidos no se recuperen; los <b>Fusion Drive</b> con APFS necesitan un laboratorio.</li>
+<li>El programa solo funciona en Windows: todavía no hay una edición para Mac.</li>
+</ul>
+<p>Si en el futuro solo necesitas pasar archivos entre un Mac y un PC, formatea una unidad en <b>exFAT</b>: los dos sistemas pueden leerla y escribir en ella.</p>
+""",
+ faq=[("¿Windows puede leer un disco duro de Mac?", "No sin software adicional. Windows no es compatible con APFS ni con HFS+."),
+      ("¿Puedo recuperar archivos borrados de un disco de Mac en Windows?", "A menudo, sí: los archivos de Mac borrados vuelven con su nombre cuando se conserva una copia antigua de la tabla de archivos (APFS y HFS+). Si el disco de Mac es un SSD interno, normalmente la propia unidad borra los archivos eliminados."),
+      ("¿Cambiará algo en el disco de Mac?", "No. Lo lee en modo de solo lectura estricto y guarda los archivos en otra unidad.")]),
+# ------------------------------------------------------------------ fotos de tarjeta SD
+dict(slug="recover-deleted-photos-sd-card", product="card", src="2026-12-14", published="2026-12-14",
+ title="Cómo recuperar fotos borradas de una tarjeta SD (herramienta gratis)",
+ h1="Recupera fotos borradas o formateadas de una tarjeta SD",
+ desc="¿Borraste fotos o formateaste una tarjeta SD o microSD? Deja de usar la tarjeta y recupera fotos y videos gratis en Windows. Qué funciona y qué no.",
+ answer="Saca la tarjeta de la cámara o del teléfono enseguida: cada foto nueva puede sobrescribir una de las que intentas recuperar. Después conéctala a un PC con Windows con un lector de tarjetas y escanéala con el programa gratuito Data Clinic Recovery for Memory Cards: un escaneo rápido para fotos borradas y un escaneo profundo para una tarjeta formateada.",
+ body=f"""
+<h2>Haz esto primero</h2>
+<ul>
+<li><b>Deja de usar la tarjeta.</b> No hagas más fotos y no la formatees en la cámara.</li>
+<li><b>Usa un lector de tarjetas</b> en un PC con Windows 10 u 11. Un teléfono o una cámara conectados por cable a menudo no se pueden escanear directamente.</li>
+</ul>
+
+<h2>Recupera las fotos, gratis</h2>
+<ol class="numbered">
+<li><b>Descarga</b> el programa gratuito <a href="/memory-card-recovery-software/">Data Clinic Recovery for Memory Cards</a> e instálalo en tu PC (no en la tarjeta).</li>
+<li><b>Conecta la tarjeta.</b> Solo aparecen tarjetas extraíbles: las unidades de tu PC nunca se tocan.</li>
+<li><b>Escaneo rápido</b> para archivos borrados hace poco. Encuentra cualquier tipo de archivo que la tabla de archivos de la tarjeta todavía registre, con sus nombres y carpetas originales.</li>
+<li><b>Escaneo profundo</b> si la tarjeta se formateó o el escaneo rápido se queda corto. Reconoce 17 formatos: JPEG, PNG, GIF, TIFF, HEIC, Canon CR2/CR3, Nikon NEF, Sony ARW, DNG, MP4, MOV, AVI, MP3, WAV, PDF y Word.</li>
+<li><b>Guarda</b> las fotos en tu PC, nunca de vuelta en la tarjeta.</li>
+</ol>
+<p>Cada foto que encuentra el escaneo profundo se comprueba de principio a fin. Las fotos dañadas se marcan como dañadas y se muestran tal como se van a guardar, para que sepas lo que vas a obtener.</p>
+
+<h2>Límites, con sinceridad</h2>
+<ul>
+<li>Las fotos que se han sobrescrito no se pueden recuperar.</li>
+<li>Los resultados del escaneo profundo vuelven sin sus nombres de archivo originales.</li>
+<li>Los videos guardados en fragmentos pueden volver incompletos. Un video recuperado que no se reproduce quizá se pueda reparar: <a href="/guides/repair-corrupted-mp4-video/">reparar un MP4 o MOV dañado →</a></li>
+<li>Una foto recuperada que se abre medio gris, o que no se abre, quizá también se pueda reparar: <a href="/guides/jpeg-photo-wont-open/">reparar un JPEG que no se abre →</a></li>
+<li>Una tarjeta que muestra <b>0 MB</b>, no se reconoce o da errores constantes tiene una avería física: ningún software puede arreglar eso. Si muchas fotos recuperadas salen dañadas, puede que la propia tarjeta esté fallando; deja de usarla.</li>
+</ul>
+<p>¿Formatos RAW de cámara que no están en la lista, o una tarjeta en un lector USB con otros tipos de archivo? <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> también puede escanear una tarjeta en un lector y reconoce muchos más formatos.</p>
+""",
+ faq=[("¿Puedo recuperar fotos después de formatear una tarjeta SD?", "A menudo, sí, si no has hecho fotos nuevas desde entonces. Haz un escaneo profundo."),
+      ("¿El programa para tarjetas de memoria es gratis de verdad?", "Sí: sin periodo de prueba, sin registro y sin ofertas de pago dentro del programa."),
+      ("¿Puedo recuperar fotos de la memoria interna de mi teléfono?", "No con este programa: funciona con tarjetas SD y microSD extraíbles. La memoria interna de los teléfonos está cifrada y necesita otros métodos."),
+      ("¿Funciona en un Mac?", "Todavía no: funciona en Windows 10 y 11.")]),
+]
 GUIDES_INDEX = dict(title="Guías de recuperación de datos: archivos borrados, unidades formateadas y RAW | Data Clinic",
                     desc="Guías paso a paso de una empresa de recuperación de datos: archivos borrados, unidades formateadas y RAW, discos de Mac en Windows, SSD, tarjetas de memoria y unidades que fallan.",
                     h1="Guías de recuperación de datos",
                     intro="Escritas por personas que recuperan datos a diario, también cuando el software no es la solución.",
-                    more='Más guías, por ahora en inglés: <a href="/guides/" hreflang="en">todas las guías</a>.')
+                    more=f'Más guías, por ahora en inglés: <a href="{SITE}/guides/" hreflang="en">todas las guías</a>.')
 GUIDE_UI = {
     "repair": ("Repara tus fotos y videos", "Comprobación y vista previa gratis en Windows 10 y 11. Tus originales nunca se modifican.", "Descargar Photo &amp; Video Repair",
                '<aside class="side"><div class="sidebox"><h3>Photo &amp; Video Repair</h3><p>Repara archivos JPEG, RAW de cámara y MP4/MOV. Comprobación y vista previa gratis. Los originales nunca se modifican.</p>',

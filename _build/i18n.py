@@ -26,7 +26,7 @@ LANG_INFO = {
 
 # Languages switched live (indexed, in sitemaps, hreflang, linked from the language menu).
 # Add a code here only when its core set is complete (I18N.md "Going live").
-LIVE = set()
+LIVE = {"es"}  # Spanish live 14-12-2026
 
 # Core set a language needs before it can go live (English paths). Plus at least 5 guides and the licence page strings.
 CORE = ["/", "/hard-drive-recovery-software/", "/memory-card-recovery-software/", "/pricing/",
