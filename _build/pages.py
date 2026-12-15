@@ -132,7 +132,7 @@ f"""<div>
 <h2>Software that knows when to stop</h2>
 <p>Most recovery software will happily scan a dying drive until it's beyond saving. Ours was written by the engineers at Data Clinic, who have recovered data from failed drives since 2002 — so it behaves the way they would.</p>
 <ul class="ticks">
-<li><b>Health check first.</b> It reads the drive's own health report before anything is scanned, and refuses to scan a drive that reports failure.</li>
+<li><b>Health check first.</b> It reads the drive's own health report before anything is scanned, and refuses to scan a drive that reports failure (there's <a href="/hard-drive-recovery-software/#failing-drive">one NVMe SSD exception</a>).</li>
 <li><b>Strictly read-only.</b> It never writes to, repairs or formats the drive it scans, and won't let you save files back onto it.</li>
 <li><b>Honest verdicts.</b> Every file shows whether it can really be recovered before you pay — files that are gone are marked as gone.</li>
 </ul>
@@ -244,7 +244,7 @@ HDD_PAGE = page("/hard-drive-recovery-software/", "Hard Drive & SSD Recovery Sof
 <section class="alt"><div class="wrap">
 <div class="center"><p class="eyebrow blue">How it works</p><h2>Four steps. Only the last one costs anything.</h2></div>
 <div class="steps">
-<div class="step"><h3>Choose drive</h3><p>Install, plug in the drive and choose it. Its health report is checked straight away; a drive that reports failure stops here.</p><span class="tag">Free</span></div>
+<div class="step"><h3>Choose drive</h3><p>Install, plug in the drive and choose it. Its health report is checked straight away; a drive that reports failure stops here (there's <a href="#failing-drive">one NVMe SSD exception</a>).</p><span class="tag">Free</span></div>
 <div class="step"><h3>Look for files</h3><p>The software recommends one way to look — usually a quick scan, or imaging first if the drive shows warning signs. Deep scan and imaging are under "Other ways".</p><span class="tag">Free</span></div>
 <div class="step"><h3>Pick files</h3><p>Browse with thumbnail previews, folders and filters. Files that can't be recovered are hidden by default.</p><span class="tag">Free</span></div>
 <div class="step"><h3>Save files</h3><p>Choose another drive to save to. Enter your licence key here — and only here.</p><span class="tag pay">Licence needed</span></div>
@@ -271,7 +271,7 @@ HDD_PAGE = page("/hard-drive-recovery-software/", "Hard Drive & SSD Recovery Sof
 <div class="limit"><h3>Overwritten data is gone</h3><p>When a drive has re-used the space a deleted file occupied, no software can bring it back. This software tells you, file by file, rather than selling false hope.</p></div>
 <div class="limit"><h3>SSDs erase deleted files</h3><p>On an SSD, deleted files are usually erased by the drive itself within minutes (TRIM), and a quick format erases the whole drive. The software marks such files "erased by the drive".</p></div>
 <div class="limit"><h3>Encryption needs its keys</h3><p>Windows EFS files come back unreadable without the original account's key. BitLocker drives can't be read. FileVault-encrypted Mac volumes are named but cannot be read.</p></div>
-<div class="limit"><h3>A failing drive needs a lab</h3><p>Clicking, not detected, or a health report that says failing — that's a job for a professional lab, not software. The software says so and stops. <a href="/guides/is-my-hard-drive-failing/">Signs of a failing drive →</a></p></div>
+<div class="limit" id="failing-drive"><h3>A failing drive needs a lab</h3><p>Clicking, not detected, or a health report that says failing — that's a job for a professional lab, not software. The software says so and stops. There is one exception: if an NVMe SSD's only reported fault is recorded data errors, you're warned and can choose to scan it anyway at your own risk. This never applies to hard disks. <a href="/guides/is-my-hard-drive-failing/">Signs of a failing drive →</a></p></div>
 </div>
 </div></section>
 

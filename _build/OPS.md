@@ -11,7 +11,7 @@ For Claude sessions and scheduled tasks. Read before changing the site. Owner: C
 ## Rules the site always follows
 1. Software only. No lab service pages or lab sales copy. Never compete with dataclinic.co.uk for UK lab work.
 2. UK searchers go to the .co.uk: every .com page with a .co.uk twin has hreflang (en, en-GB → .co.uk, x-default → .com), and the .co.uk side must match (see "UK twins").
-3. Honest claims only: capabilities from the Software project's spec and release notes. No recovery percentages, no planned features, honest limits on every product page.
+3. Honest claims only: capabilities from the Software project's spec and release notes. No recovery percentages, no planned features, honest limits on every product page. Wherever a page says a failing drive is not scanned, also mention or link to the one NVMe SSD exception (full wording: /hard-drive-recovery-software/#failing-drive) (15-12-2026).
 4. UK spelling, written for a worldwide reader.
 5. Physical faults always route to "stop and use a lab" (link to the .co.uk), with no hard sell.
 6. Refunds/legal contact stays customerservices@dataclinic.co.uk; general contact is support@dataclinic.com.

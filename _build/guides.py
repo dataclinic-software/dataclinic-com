@@ -12,7 +12,7 @@ STOP = ('<div class="callout warn"><b>Stop if the drive is physically failing.</
 
 SW_STEPS = """<ol class="numbered">
 <li><b>Download and install</b> <a href="/hard-drive-recovery-software/">Data Clinic Recovery for Hard Drives</a> on a <i>different</i> drive from the one you're recovering.</li>
-<li><b>Choose drive.</b> Connect the drive and choose it in the list. The software reads the drive's health report straight away; if the drive reports failure, it stops there.</li>
+<li><b>Choose drive.</b> Connect the drive and choose it in the list. The software reads the drive's health report straight away; if the drive reports failure, it stops there (there's <a href="/hard-drive-recovery-software/#failing-drive">one NVMe SSD exception</a>).</li>
 <li><b>Look for files.</b> {scan}</li>
 <li><b>Pick files.</b> Browse the results with previews, folders and filters, and tick what you want. Every file shows whether it can really be recovered. Scanning and previewing are free.</li>
 <li><b>Save files</b> to a different drive. This is the only step that needs a licence.</li>
@@ -317,7 +317,7 @@ dict(slug="is-my-hard-drive-failing", product="hdd",
 
 <h2>How Recovery for Hard Drives handles this</h2>
 <ul>
-<li>It reads the drive's own health report when you choose it, before anything is scanned, and <b>refuses to scan a drive that reports failure</b>.</li>
+<li>It reads the drive's own health report when you choose it, before anything is scanned, and <b>refuses to scan a drive that reports failure</b> (there's <a href="/hard-drive-recovery-software/#failing-drive">one NVMe SSD exception</a>).</li>
 <li>If a drive shows warning signs, it recommends <b>imaging it first</b>: one careful read into an image file on another drive, so every scan works from the copy. Unreadable areas are mapped, interrupted images resume, and imaging is free.</li>
 <li>If the drive reports 0 MB, returns read errors or disconnects on its own, the software says so and tells you to stop using the drive.</li>
 </ul>

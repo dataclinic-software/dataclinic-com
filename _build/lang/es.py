@@ -175,7 +175,7 @@ f"""<div>
 <h2>Un software que sabe cuándo parar</h2>
 <p>La mayoría de los programas de recuperación escanean sin problema una unidad que se está muriendo hasta dejarla sin salvación. El nuestro lo han escrito los ingenieros de Data Clinic, que recuperan datos de unidades averiadas desde 2002, así que se comporta como lo harían ellos.</p>
 <ul class="ticks">
-<li><b>Primero, el estado de la unidad.</b> Lee el informe de salud de la propia unidad antes de escanear nada, y se niega a escanear una unidad que informa de un fallo.</li>
+<li><b>Primero, el estado de la unidad.</b> Lee el informe de salud de la propia unidad antes de escanear nada, y se niega a escanear una unidad que informa de un fallo (hay <a href="/hard-drive-recovery-software/#failing-drive">una excepción con SSD NVMe</a>).</li>
 <li><b>Solo lectura.</b> Nunca escribe en la unidad que escanea, ni la repara ni la formatea, y no te deja guardar los archivos en ella.</li>
 <li><b>Veredictos honestos.</b> Cada archivo muestra si de verdad se puede recuperar antes de que pagues; los que ya no existen aparecen como perdidos.</li>
 </ul>
@@ -443,7 +443,7 @@ PAGES["/hard-drive-recovery-software/"] = dict(src="2026-12-10", uk_twin=H["cot_
 <section class="alt"><div class="wrap">
 <div class="center"><p class="eyebrow blue">Cómo funciona</p><h2>Cuatro pasos. Solo el último cuesta algo.</h2></div>
 <div class="steps">
-<div class="step"><h3>Elegir la unidad</h3><p>Instala el programa, conecta la unidad y elígela. Su informe de salud se comprueba de inmediato; si la unidad informa de un fallo, el proceso se detiene aquí.</p><span class="tag">Gratis</span></div>
+<div class="step"><h3>Elegir la unidad</h3><p>Instala el programa, conecta la unidad y elígela. Su informe de salud se comprueba de inmediato; si la unidad informa de un fallo, el proceso se detiene aquí (hay <a href="#failing-drive">una excepción con SSD NVMe</a>).</p><span class="tag">Gratis</span></div>
 <div class="step"><h3>Buscar archivos</h3><p>El software te recomienda una forma de buscar: normalmente un escaneo rápido, o crear primero una imagen si la unidad muestra señales de alerta. El escaneo profundo y la imagen están en las otras opciones.</p><span class="tag">Gratis</span></div>
 <div class="step"><h3>Elegir archivos</h3><p>Explora con miniaturas, carpetas y filtros. Los archivos que no se pueden recuperar se ocultan por defecto.</p><span class="tag">Gratis</span></div>
 <div class="step"><h3>Guardar archivos</h3><p>Elige otra unidad donde guardarlos. Aquí, y solo aquí, introduces tu clave de licencia.</p><span class="tag pay">Necesita licencia</span></div>
@@ -470,7 +470,7 @@ PAGES["/hard-drive-recovery-software/"] = dict(src="2026-12-10", uk_twin=H["cot_
 <div class="limit"><h3>Lo sobrescrito ya no existe</h3><p>Cuando una unidad ha reutilizado el espacio que ocupaba un archivo borrado, ningún software puede recuperarlo. Este software te lo dice, archivo por archivo, en lugar de venderte falsas esperanzas.</p></div>
 <div class="limit"><h3>Los SSD borran los archivos eliminados</h3><p>En un SSD, la propia unidad suele borrar los archivos eliminados en cuestión de minutos (TRIM), y un formateo rápido borra la unidad entera. El software marca esos archivos como borrados por la unidad.</p></div>
 <div class="limit"><h3>El cifrado necesita sus claves</h3><p>Los archivos con cifrado EFS de Windows se recuperan ilegibles sin la clave de la cuenta original. Las unidades con BitLocker no se pueden leer. Los volúmenes de Mac cifrados con FileVault se identifican pero no se pueden leer.</p></div>
-<div class="limit"><h3>Una unidad que falla necesita un laboratorio</h3><p>Clics, que no se detecte, o un informe de salud que dice que está fallando: eso es trabajo para un laboratorio profesional, no para un software. El software lo dice y se detiene. <a href="/guides/is-my-hard-drive-failing/">Señales de que una unidad está fallando →</a></p></div>
+<div class="limit" id="failing-drive"><h3>Una unidad que falla necesita un laboratorio</h3><p>Clics, que no se detecte, o un informe de salud que dice que está fallando: eso es trabajo para un laboratorio profesional, no para un software. El software lo dice y se detiene. Hay una excepción: si el único fallo que indica un SSD NVMe son errores de datos registrados, el programa te avisa y puedes escanearlo de todos modos, bajo tu responsabilidad. Nunca se aplica a los discos duros. <a href="/guides/is-my-hard-drive-failing/">Señales de que una unidad está fallando →</a></p></div>
 </div>
 </div></section>
 
@@ -826,7 +826,7 @@ G_STOP = ('<div class="callout warn"><b>Para si la unidad tiene una avería fís
 
 G_STEPS = """<ol class="numbered">
 <li><b>Descarga e instala</b> <a href="/hard-drive-recovery-software/">Data Clinic Recovery for Hard Drives</a> en una unidad <i>distinta</i> de la que quieres recuperar.</li>
-<li><b>Elige la unidad.</b> Conéctala y selecciónala en la lista. El programa lee al momento el informe de salud de la unidad; si la unidad informa de un fallo, se detiene ahí.</li>
+<li><b>Elige la unidad.</b> Conéctala y selecciónala en la lista. El programa lee al momento el informe de salud de la unidad; si la unidad informa de un fallo, se detiene ahí (hay <a href="/hard-drive-recovery-software/#failing-drive">una excepción con SSD NVMe</a>).</li>
 <li><b>Busca los archivos.</b> {scan}</li>
 <li><b>Elige los archivos.</b> Revisa los resultados con vistas previas, carpetas y filtros, y marca lo que quieras. Cada archivo indica si de verdad se puede recuperar. Escanear y previsualizar es gratis.</li>
 <li><b>Guarda los archivos</b> en otra unidad. Es el único paso que necesita licencia.</li>
