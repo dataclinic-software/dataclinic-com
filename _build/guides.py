@@ -282,6 +282,7 @@ dict(slug="recover-deleted-photos-sd-card", product="card",
 <li>Deep-scan results come back without their original file names.</li>
 <li>Videos stored in fragments can come back incomplete. A recovered video that won't play may still be repairable — <a href="/guides/repair-corrupted-mp4-video/">repair a corrupted MP4 or MOV →</a></li>
 <li>A recovered photo that opens half grey, or won't open, may also be repairable — <a href="/guides/jpeg-photo-wont-open/">repair a JPEG that won't open →</a></li>
+<li>A recovered camera RAW file (CR2, NEF, ARW, DNG) that won't open? <a href="/guides/raw-photo-wont-open/">Rescue the picture inside it →</a></li>
 <li>A card that shows <b>0 MB</b>, isn't recognised or gives constant errors has failed physically — no software can fix that. If many recovered photos are damaged, the card itself may be failing; stop using it.</li>
 </ul>
 <p>Camera raw formats not in the list above, or a card in a USB card reader with other file types? <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> can also scan a card in a reader and recognises many more formats.</p>
@@ -464,7 +465,7 @@ dict(slug="repair-corrupted-mp4-video", product="repair", published="2026-12-03"
 <li>If a file can't be repaired, the program says so and suggests a professional data recovery lab.</li>
 <li>It runs on Windows 10 and 11, 64-bit. Copy videos off a phone or Mac to a Windows PC first.</li>
 </ul>
-<p>Photos that won't open either? The same program repairs JPEG photos and rescues pictures from damaged camera RAW files. <a href="/guides/jpeg-photo-wont-open/">Repair a JPEG that won't open →</a></p>
+<p>Photos that won't open either? The same program repairs JPEG photos and rescues pictures from damaged camera RAW files. <a href="/guides/jpeg-photo-wont-open/">Repair a JPEG that won't open →</a> · <a href="/guides/raw-photo-wont-open/">Rescue a RAW photo that won't open →</a></p>
 """,
  faq=[("Why won't my MP4 play after the battery died?", "An MP4 or MOV file keeps its index — the list of where every frame is — and the camera or phone writes it when recording stops normally. If the power goes first, the index is never written, so players can't open the file even though the picture and sound are usually still there."),
       ("Can a corrupted MP4 be repaired without a reference video?", "Not when the index is missing after a power loss: the reference video, from the same device at the same resolution and frame rate, tells the program how the footage was recorded. A video that was only cut short plays up to where it stops."),
@@ -522,7 +523,7 @@ dict(slug="jpeg-photo-wont-open", product="repair", published="2026-12-10",
 </div>
 
 <h2>Camera RAW files</h2>
-<p>Cameras store a smaller, complete JPEG copy inside each RAW file (CR2, NEF, ARW, DNG). When too little of a RAW file's own picture data can be read, Photo &amp; Video Repair rescues that copy and saves it as a new photo, and tells you its size before you save. It's smaller than the full RAW image, but it's the whole picture. The same works for a JPEG that can't be repaired but still holds its own preview.</p>
+<p>Cameras store a smaller, complete JPEG copy inside each RAW file (CR2, NEF, ARW, DNG). When too little of a RAW file's own picture data can be read, Photo &amp; Video Repair rescues that copy and saves it as a new photo, and tells you its size before you save. It's smaller than the full RAW image, but it's the whole picture. The same works for a JPEG that can't be repaired but still holds its own preview. <a href="/guides/raw-photo-wont-open/">More on RAW files that won't open →</a></p>
 
 <h2 id="deleted">If the photos were deleted, or the card was formatted</h2>
 <p>Photo &amp; Video Repair repairs files you already have — it doesn't find deleted ones. Recover the photos first, then repair any that open broken:</p>
@@ -548,4 +549,83 @@ dict(slug="jpeg-photo-wont-open", product="repair", published="2026-12-10",
       ("Can it repair RAW files (CR2, NEF, ARW, DNG)?", "When too little of a RAW file's own picture data is readable, it rescues the smaller complete copy the camera stored inside the file and saves it as a new photo. It tells you the size of that copy before you save."),
       ("Will repairing change my original photos?", "No. Repaired copies are saved as new files with “(repaired)” in the name, and the originals are never changed."),
       ("Is it free?", "Checking your photos and previewing the repairs are free. Saving repaired copies needs a Data Clinic licence key — the same key as Recovery for Hard Drives, so one key works for both.")]),
+dict(slug="raw-photo-wont-open", product="repair", published="2026-12-17",
+ title="RAW Photo Won't Open? Rescue a Corrupted CR2, NEF or ARW File",
+ h1="RAW photo won't open? What you can still rescue from a corrupted CR2, NEF or ARW file",
+ desc="A camera RAW file (CR2, NEF, ARW, DNG) won't open or shows as corrupted? Check it isn't just unsupported, what not to do, and how to rescue the picture on Windows.",
+ answer="First check the file is really damaged. A RAW photo that your camera shows but your editor refuses is often just <b>a camera model the editor doesn't support yet</b> — update the editor or try the camera maker's own software. A RAW file that is <b>truly damaged</b> — after a card was removed while writing, a failing card or an incomplete recovery — usually can't be opened as a RAW again. But cameras store a smaller, complete JPEG copy inside each RAW file, and that copy can often be rescued as a new photo. Work on copies, never the originals.",
+ body=f"""
+<h2>Which problem do you have?</h2>
+<div style="overflow-x:auto"><table class="tbl">
+<thead><tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>The camera shows the photo, but your editor says the file is unsupported or can't be read</td><td>The editor doesn't know your camera model yet — common with new cameras</td><td>Update the editor, or open it with the camera maker's own software. The file is probably fine.</td></tr>
+<tr><td>A small thumbnail shows, but the photo won't open, or opens striped, garbled or half grey</td><td>The RAW picture data is damaged or cut short</td><td><a href="#rescue">Rescue the camera's copy</a> stored inside the file</td></tr>
+<tr><td>Lots of photos from the same card are broken</td><td>The card may be failing, or was removed while the camera was writing</td><td>Copy everything off now and stop using the card</td></tr>
+<tr><td>The file is 0 KB</td><td>Nothing was saved</td><td>Nothing to repair or rescue</td></tr>
+<tr><td>The photos are gone, or the card was formatted</td><td>Deleted or formatted</td><td><a href="#deleted">Recover them first</a></td></tr>
+</tbody></table></div>
+
+<h2>Do this first</h2>
+<ul>
+<li><b>Copy the RAW files to your PC</b> and keep the originals as they are. Work on copies only.</li>
+<li><b>Stop shooting on that card.</b> New photos can overwrite anything else you still need from it.</li>
+<li><b>Try a second program.</b> If the photo opens in the camera maker's software or another up-to-date RAW editor, the file isn't damaged and nothing needs repairing.</li>
+<li><b>Look for a JPEG twin.</b> If the camera was set to RAW + JPEG, the matching JPEG may be on the card too.</li>
+</ul>
+<div class="callout warn"><b>Stop if the card or drive is physically failing.</b> A memory card, USB stick or drive that isn't recognised, shows 0 MB, gives constant errors or keeps disconnecting has a hardware fault, and no software can fix it. If lots of photos from the same card come out broken, stop using the card and use a data recovery lab. {LAB}</div>
+
+<h2>What not to do</h2>
+<ul>
+<li><b>Don't rename the file</b> to .jpg or another extension hoping it will open. That changes the name, not the damage.</li>
+<li><b>Don't format the card</b> or let the camera “repair” it before every file you need is copied off.</li>
+<li><b>Don't run CHKDSK</b> or other disk repair on the card. It writes to the card and can discard damaged entries — including your photos.</li>
+<li><b>Don't delete the damaged RAW files</b> once you've rescued a copy. Keep them in case you want to try again later.</li>
+</ul>
+
+<h2 id="rescue">Rescue the picture with Photo &amp; Video Repair</h2>
+<p>When too little of a RAW file's own picture data can be read, <a href="/photo-video-repair/">Data Clinic Photo &amp; Video Repair</a> rescues the smaller complete copy the camera stored inside the file and saves it as a new photo. It works with RAW files such as CR2, NEF, ARW and DNG. Checking files and previewing are free.</p>
+<ol class="numbered">
+<li><b>Download and install</b> Photo &amp; Video Repair on a Windows 10 or 11 PC. It doesn't need administrator rights.</li>
+<li><b>Add the RAW files</b> — one, a whole folder, or drag them onto the window. Each file gets a plain verdict: <i>Opens fine</i>, <i>Can be repaired</i>, <i>Needs a reference file</i> or <i>Can't be repaired</i>.</li>
+<li><b>Preview the rescued copy.</b> It tells you the size of the camera's copy before you save, so you know what you'll get.</li>
+<li><b>Save the copies</b> — one or all of them. They're saved as new files with “(repaired)” in the name; your originals are never changed. Saving needs a Data Clinic licence key — the same key as Recovery for Hard Drives. <a href="/pricing/">See the licences</a>.</li>
+</ol>
+<div class="hcshots">
+{pv_fig("pvr-01-add-files-and-see-what-can-be-saved", "<b>Add files.</b> Every photo and video gets a plain verdict.")}
+{pv_fig("pvr-05-raw-camera-copy-rescued", "<b>RAW rescue.</b> The 800 &times; 600 copy the camera stored inside a damaged CR2 file, saved as a new photo.")}
+{pv_fig("pvr-08-repaired-copies-saved", "<b>Saved as new files.</b> The originals are never changed.")}
+</div>
+
+<h2>What you get — and what you don't</h2>
+<p>The rescued photo is the camera's own JPEG copy of the picture, so it's the whole picture, with the camera's settings already applied. It is <b>not</b> the full RAW image:</p>
+<ul>
+<li>Its size depends on the camera. Some cameras store a large copy, others a small one — the program tells you the size before you save.</li>
+<li>It's a JPEG, so you can't adjust it as freely as a RAW file (exposure and white balance have far less room).</li>
+<li>For prints, sharing and keeping the memory, it's often enough. For a large print of a shot that matters, the size is the thing to check.</li>
+</ul>
+
+<h2 id="deleted">If the RAW files were deleted, or the card was formatted</h2>
+<p>Photo &amp; Video Repair works on files you already have — it doesn't find deleted ones. Recover them first, then rescue any that open broken:</p>
+<ul>
+<li><b>SD or microSD card:</b> the free <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a>. Its deep scan, for formatted cards, recognises Canon CR2 and CR3, Nikon NEF, Sony ARW and Adobe DNG. <a href="/guides/recover-deleted-photos-sd-card/">Card recovery guide →</a></li>
+<li><b>Hard drive, SSD or USB stick:</b> <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>. Its deep scan recognises Canon, Nikon, Sony and Adobe DNG raw files, but not Fujifilm, Olympus or Panasonic raw files.</li>
+</ul>
+<p>RAW files are large, so they're more likely than JPEGs to be stored in pieces on a card. A RAW file recovered by a deep scan can come back incomplete — that's exactly when rescuing the camera's copy helps.</p>
+
+<h2>Honest limits</h2>
+<ul>
+<li><b>It doesn't rebuild a damaged RAW image.</b> It rescues the camera's smaller copy stored inside the file.</li>
+<li>If that copy is damaged too, the program says it can't be repaired and suggests a professional data recovery lab.</li>
+<li>Overwritten data can't come back, with this or any other program.</li>
+<li>It runs on Windows 10 and 11, 64-bit. Copy the files off a Mac or a camera to a Windows PC first.</li>
+</ul>
+<p>JPEGs broken too? The same program repairs JPEG photos that won't open or open half grey — <a href="/guides/jpeg-photo-wont-open/">repair a JPEG that won't open →</a> And for videos cut off when the camera lost power: <a href="/guides/repair-corrupted-mp4-video/">repair a corrupted MP4 or MOV →</a></p>
+""",
+ faq=[("Why won't my RAW file open?", "Most often because the program doesn't support that camera model yet — update it or try the camera maker's own software. If no program can open it, the RAW picture data is probably damaged, often after a card was removed while the camera was writing, a failing card or an incomplete recovery."),
+      ("Can a corrupted CR2, NEF or ARW file be repaired?", "The damaged RAW picture data itself usually can't be rebuilt. But when too little of it is readable, Photo &amp; Video Repair rescues the smaller complete copy the camera stored inside the file and saves it as a new photo. It tells you the size of that copy before you save."),
+      ("How big is the rescued photo?", "It depends on the camera: some store a large copy inside the RAW file, others a small one. The program shows the size before you save."),
+      ("Will it change my original RAW files?", "No. Rescued copies are saved as new files with “(repaired)” in the name, and the originals are never changed."),
+      ("Can I recover deleted RAW photos from an SD card?", "Often, if you haven't taken new photos since. The free Recovery for Memory Cards recognises Canon CR2 and CR3, Nikon NEF, Sony ARW and Adobe DNG in a deep scan."),
+      ("Is it free?", "Checking your files and previewing are free. Saving the rescued copies needs a Data Clinic licence key — the same key as Recovery for Hard Drives, so one key works for both.")]),
 ]
