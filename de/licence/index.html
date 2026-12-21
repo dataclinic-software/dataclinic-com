@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vielen Dank für Ihre Bestellung — Data Clinic Recovery for Hard Drives</title>
+<meta name="description" content="Ihr Lizenzschlüssel für Data Clinic Recovery for Hard Drives.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://www.dataclinic.com/de/licence/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vielen Dank für Ihre Bestellung — Data Clinic Recovery for Hard Drives">
+<meta property="og:description" content="Ihr Lizenzschlüssel für Data Clinic Recovery for Hard Drives.">
+<meta property="og:url" content="https://www.dataclinic.com/de/licence/">
+<meta property="og:image" content="https://www.dataclinic.com/img/hdd-02-results-screen.jpg">
+<link rel="icon" type="image/png" href="/img/favicon-icon.png">
+<link rel="stylesheet" href="/site.css?v=89a4d311">
+
+</head>
+<body>
+<div class="ukbar" id="ukbar" hidden><div class="wrap">Sie sind in Großbritannien? Unsere britische Website und unser Datenrettungslabor finden Sie unter <a href="https://www.dataclinic.co.uk/">dataclinic.co.uk&nbsp;→</a><button aria-label="Schließen" onclick="dcCloseUk()">×</button></div></div>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="/de/"><img src="/img/logo.png" alt="Data Clinic" width="163" height="28"><span>Recovery Software</span></a>
+<button class="menu-t" aria-label="Menü" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+<nav class="nav"><a href="/de/hard-drive-recovery-software/">Festplatten</a><a href="/de/memory-card-recovery-software/">Speicherkarten</a><a href="/photo-video-repair/">Foto- &amp; Videoreparatur</a><a href="/drive-health-check/">Laufwerkszustand</a><a href="/de/pricing/">Preise</a><a href="/de/guides/">Ratgeber</a><a href="/de/support/">Support</a>
+<div class="lang" id="lang"><button onclick="document.getElementById('lang').classList.toggle('open')" aria-haspopup="true">🌐 Deutsch ▾</button><ul><li><a href="/licence/" hreflang="en" lang="en">English</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/de/" hreflang="de" lang="de" class=cur>Deutsch</a></li><li><a href="/de/">Français <small>demnächst</small></a></li><li><a href="/de/">Italiano <small>demnächst</small></a></li><li><a href="/de/">Português (Brasil) <small>demnächst</small></a></li><li><a href="/de/">Nederlands <small>demnächst</small></a></li><li><a href="/de/">Polski <small>demnächst</small></a></li><li><a href="/de/">Türkçe <small>demnächst</small></a></li><li><a href="/de/">Русский <small>demnächst</small></a></li><li><a href="/de/">हिन्दी <small>demnächst</small></a></li><li><a href="/de/">日本語 <small>demnächst</small></a></li><li><a href="/de/">简体中文 <small>demnächst</small></a></li></ul></div>
+<a class="btn sm" href="/de/download/">Herunterladen</a>
+</nav></div></header>
+
+<main>
+
+<section class="pagehead"><div class="wrap center narrow">
+<h1>Vielen Dank für Ihre Bestellung</h1>
+<div id="ty-pending"><p class="intro">Ihr Schlüssel ist unterwegs…</p></div>
+<div id="ty-ready" hidden>
+<p class="intro">Ihr Lizenzschlüssel:</p>
+<div class="keybox"><button class="btn" id="ty-copy">Lizenzschlüssel kopieren</button><code id="ty-key"></code></div>
+<p id="ty-type" class="muted"></p><p id="ty-valid" class="muted"></p>
+<p id="ty-how">Öffnen Sie Data Clinic Recovery for Hard Drives, gehen Sie zum Lizenzfenster (im <b>Hilfe</b>-Menü oder beim Schritt zum <b>Speichern der Dateien</b>), fügen Sie den Schlüssel ein und übernehmen Sie ihn. Wir haben ihn Ihnen außerdem per E-Mail geschickt.</p>
+</div>
+<div id="ty-mail" hidden><p class="intro">Ihr Schlüssel ist in Ihrem E-Mail-Postfach.</p></div>
+<div id="ty-late" hidden><p class="intro">Ihr Schlüssel kommt in wenigen Minuten per E-Mail. Ist er nach 30 Minuten noch nicht da, schreiben Sie an <a href="mailto:support@dataclinic.com">support@dataclinic.com</a>.</p></div>
+<p style="margin-top:26px" id="ty-dlrow"><a class="btn" href="https://www.dataclinic.co.uk/wp-json/dc/v1/dl?f=DataClinic-HardDriveRecovery-Setup-1.1.2.exe&amp;src=com">Data Clinic Recovery for Hard Drives herunterladen</a></p>
+<p class="muted small" id="ty-macnote">Eine Lizenz für Mac gekauft? Mac-Schlüssel beginnen mit DCHM- und funktionieren nur in den Mac-Programmen; der Download-Link für Mac steht in Ihrer Lizenz-E-Mail.</p>
+</div></section>
+<script>
+(function(){
+var API="https://www.dataclinic.co.uk/software-licence/key/",TYPES={personal_28d:'Privatlizenz (28 Tage)',personal_1y:'Privatlizenz (1 Jahr)',business_1y:'Business-Lizenz (1 Jahr)'};
+function $(i){return document.getElementById(i)}
+function fmt(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');if(!m)return s||'';var mo=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];return (+m[3])+'. '+mo[+m[2]-1]+' '+m[1]}
+var sid=null;try{sid=new URLSearchParams(location.search).get('session')}catch(e){}
+var done=false;function show(id){if(done)return;done=true;$('ty-pending').hidden=true;$(id).hidden=false}
+if(!sid){show('ty-mail');return}
+var t0=Date.now(),fails=0;
+function ready(j){show('ty-ready');dcEv('dc_com_licence_key_shown',{type:j.type||''});$('ty-key').textContent=j.key;var t=j.type||'',y=!!j.renews||/1y|year/i.test(t);$('ty-type').textContent=TYPES[t]||'';
+ if(j.platform==='mac'||/^DCHM-/i.test(j.key||'')){$('ty-type').textContent=TYPES[t]?TYPES[t].replace(' (',' für Mac ('):'Lizenz für Mac';$('ty-how').textContent='Öffnen Sie das Data-Clinic-Programm auf Ihrem Mac und fügen Sie den Schlüssel dort ein, wo nach Ihrem Lizenzschlüssel gefragt wird. Mac-Schlüssel funktionieren nur in den Mac-Programmen. Wir haben ihn Ihnen außerdem per E-Mail geschickt, zusammen mit dem Download-Link für Mac.';$('ty-dlrow').hidden=true;$('ty-macnote').hidden=true}else{$('ty-macnote').hidden=true}
+ if(y){$('ty-valid').textContent=j.renews?('Verlängert sich automatisch am '+fmt(j.renews)):'Verlängert sich automatisch jedes Jahr.'}else if(j.expires){$('ty-valid').textContent='Gültig bis '+fmt(j.expires)+' (verlängert sich nicht)'}}
+function tick(){if(done)return;if(Date.now()-t0>120000){show('ty-late');return}
+ fetch(API+'?session='+encodeURIComponent(sid),{cache:'no-store',credentials:'omit'}).then(function(r){if(r.status===429||r.status===400){show('ty-late');return null}return r.json()}).then(function(j){
+  if(done)return;if(j&&j.status==='ready'&&j.key){ready(j);return}if(j&&j.status==='expired'){show('ty-mail');return}setTimeout(tick,3500)})
+ ['catch'](function(){if(++fails>=3){show('ty-late');return}setTimeout(tick,3500)})}
+tick();
+$('ty-copy').addEventListener('click',function(){var b=this;try{navigator.clipboard.writeText($('ty-key').textContent).then(function(){b.textContent='Kopiert ✓';dcEv('dc_com_key_copied')})}catch(e){}});
+})();
+</script>
+
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="cols">
+<div><img src="/img/logo.png" alt="Data Clinic" width="140" height="24" style="margin-bottom:12px">
+<p>Datenrettungssoftware von Data Clinic Ltd, einem Datenrettungsunternehmen, das seit 2002 tätig ist.</p></div>
+<div><h4>Software</h4><a href="/de/hard-drive-recovery-software/">Recovery for Hard Drives</a><a href="/de/memory-card-recovery-software/">Recovery for Memory Cards (kostenlos)</a><a href="/drive-health-check/">Drive Health Check (kostenlos)</a><a href="/photo-video-repair/">Photo &amp; Video Repair</a><a href="/de/which-software/">Welches Programm brauche ich?</a><a href="/de/pricing/">Preise</a><a href="/de/download/">Downloads</a></div>
+<div><h4>Hilfe</h4><a href="/de/guides/">Ratgeber</a><a href="/de/support/">Support</a><a href="/about/">Über Data Clinic</a><a href="https://www.dataclinic.co.uk/">Datenrettungslabor in Großbritannien</a></div>
+<div><h4>Rechtliches</h4><a href="/legal/refund-policy/" hreflang="en">Rückerstattung</a><a href="/legal/licence-agreement/" hreflang="en">Lizenzvereinbarung</a><a href="/legal/privacy/" hreflang="en">Datenschutz</a><a href="#" onclick="return dcCookieSettings()">Cookie-Einstellungen</a><p class="small" style="opacity:.8;margin-top:8px">Die rechtlichen Dokumente sind auf Englisch; maßgeblich ist der englische Text.</p></div>
+</div>
+<div class="legal">© 2026 Data Clinic Ltd · Company no. 04417174 · VAT GB 793061422 · Registered office: The Pavilions, Bridge Hall Lane, Bury BL9 7NX, United Kingdom. Windows ist eine Marke der Microsoft Corporation; Mac, APFS und FileVault sind Marken von Apple Inc. Andere Namen sind Eigentum ihrer jeweiligen Inhaber.</div>
+</div></footer>
+<script>
+document.addEventListener('click',e=>{const l=document.getElementById('lang');if(l&&!l.contains(e.target))l.classList.remove('open')});
+function dcCloseUk(){try{localStorage.setItem('dcUkBar','x')}catch(e){}document.getElementById('ukbar').hidden=true}
+(function(){try{if(localStorage.getItem('dcUkBar'))return}catch(e){}
+var l=(navigator.languages||[navigator.language||'']).join(',');var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+if(/en-GB/i.test(l)||tz==='Europe/London'){document.getElementById('ukbar').hidden=false}})();
+</script>
+<div class="ckbar" id="ckbar" hidden role="dialog" aria-label="Cookie-Auswahl"><div class="wrap"><p>Dürfen wir Cookies von Google Analytics verwenden, um zu sehen, welche Seiten Menschen weiterhelfen? Ohne Ihr Ja wird nichts gespeichert. <a href="/legal/privacy/">Datenschutz (auf Englisch)</a></p>
+<div class="ckbtns"><button class="btn sm ghost" onclick="dcConsent('n')">Nein, danke</button><button class="btn sm" onclick="dcConsent('y')">Ja, einverstanden</button></div></div></div>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+function dcGa(){if(window.dcGaOn)return;window.dcGaOn=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-6QEBHWDTVL';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-6QEBHWDTVL',{anonymize_ip:true})}
+function dcConsent(v){try{localStorage.setItem('dcCk',v)}catch(e){}document.getElementById('ckbar').hidden=true;if(v==='y')dcGa()}
+function dcCookieSettings(){document.getElementById('ckbar').hidden=false;return false}
+function dcEv(n,p){if(window.dcGaOn)gtag('event',n,p||{})}
+(function(){var v=null;try{v=localStorage.getItem('dcCk')}catch(e){}if(v==='y')dcGa();else if(v!=='n')document.getElementById('ckbar').hidden=false})();
+(function(){try{if(!window.fetch||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;var r='';try{if(document.referrer){var u=new URL(document.referrer);r=u.hostname}}catch(e){}fetch('https://www.dataclinic.co.uk/wp-json/dc/v1/pv?p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(r),{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){})}catch(e){}})();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';
+if(/\.exe($|[?&])/i.test(h))dcEv('dc_com_download_click',{product:/HardDrive/i.test(h)?'hdd':/HealthCheck/i.test(h)?'health':/PhotoVideo/i.test(h)?'repair':'card',page:location.pathname});
+else if(/buy\.stripe\.com/.test(h))dcEv('dc_com_buy_click',{plan:(/bJe5k/.test(h)?'personal_28d':/dRm6o/.test(h)?'personal_1y':'business_1y'),page:location.pathname})});
+</script>
+<script>try{localStorage.setItem('dcLang','de')}catch(e){}</script>
+</body></html>

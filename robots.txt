@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /licence/
 Disallow: /es/licence/
+Disallow: /de/licence/
 
 Sitemap: https://www.dataclinic.com/sitemap.xml
 Sitemap: https://www.dataclinic.com/sitemap-index.xml

@@ -31,3 +31,4 @@
 
 ## Other languages
 - [Español](https://www.dataclinic.com/es/)
+- [Deutsch](https://www.dataclinic.com/de/)

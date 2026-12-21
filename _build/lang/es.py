@@ -499,7 +499,7 @@ CARD_FAQ = [
     ("¿Por qué Windows muestra un aviso al ejecutarlo?", "Es Microsoft SmartScreen, que es prudente con el software recién publicado, sea de quien sea. El instalador está firmado digitalmente por Data Clinic Ltd: haz clic en «Más información», comprueba que el editor es Data Clinic Ltd y luego en «Ejecutar de todas formas»."),
     ("Mi tarjeta muestra 0 MB o no se reconoce.", "Eso suele ser una avería física, que ningún software puede arreglar, y probar más herramientas puede empeorarla. Deja de usar la tarjeta. " + LAB_NOTE),
 ]
-PAGES["/memory-card-recovery-software/"] = dict(src="2026-12-10", uk_twin=CARD["cot_uk"],
+PAGES["/memory-card-recovery-software/"] = dict(src="2026-12-17", uk_twin=CARD["cot_uk"],
     title="Programa gratis para recuperar tarjetas de memoria y SD en Windows | Data Clinic",
     desc="Software gratuito para recuperar fotos y videos borrados y formateados de tarjetas SD y microSD. Solo lectura, sin registro, revisa cada foto en busca de daños. Windows 10/11.",
     schema=[CARD_APP, CARD_VIDEO, faq_schema(CARD_FAQ)], crumbs=[("/", T["home"]), ("/memory-card-recovery-software/", "Recovery for Memory Cards")],
@@ -551,7 +551,7 @@ PAGES["/memory-card-recovery-software/"] = dict(src="2026-12-10", uk_twin=CARD["
 <h2>¿Archivos en un disco duro, un SSD o una memoria USB?</h2>
 <p class="intro">Las memorias USB guardan muchos tipos de archivo que la herramienta para tarjetas no busca: hojas de cálculo, presentaciones, archivos comprimidos. Usa <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>: escanear y previsualizar es gratis.</p>
 <p class="intro">¿El video de la tarjeta no se reproduce después de que la cámara, la cámara de coche o el dron se quedara sin batería? <a href="/guides/repair-corrupted-mp4-video/">Cómo reparar un video MP4 o MOV dañado →</a></p>
-<p class="intro">¿Las fotos recuperadas se ven medio grises o no se abren? <a href="/guides/jpeg-photo-wont-open/">Cómo reparar una foto JPEG →</a></p>
+<p class="intro">¿Las fotos recuperadas se ven medio grises o no se abren? <a href="/guides/jpeg-photo-wont-open/">Cómo reparar una foto JPEG →</a> · <a href="/guides/raw-photo-wont-open/">¿Un archivo RAW no se abre? →</a></p>
 <p class="muted small">Novedades de la {CARD['version']} ({_rel(CARD['released'])}): solo tarjetas de memoria (las memorias USB las cubre Recovery for Hard Drives); el escaneo profundo revisa cada foto de principio a fin y marca con sinceridad las dañadas; nueva pantalla de resultados con filtros y consejos.</p>
 </div></section>
 {faq_block(CARD_FAQ, "Preguntas")}
@@ -714,7 +714,7 @@ REPAIR_FAQ = [
     ("¿Necesita permisos de administrador?", "No. Solo trabaja con archivos, así que no necesita derechos de administrador."),
     ("Windows dice «Windows protegió su PC». ¿Es seguro?", "El instalador está firmado por Data Clinic Ltd. Como es un archivo nuevo, Windows puede mostrar este aviso hasta que lo hayan descargado suficientes personas. Haz clic en <b>Más información</b>, comprueba que el editor es Data Clinic Ltd y luego pulsa <b>Ejecutar de todas formas</b>."),
 ]
-PAGES["/photo-video-repair/"] = dict(src="2026-12-14", uk_twin=REPAIR["cot_uk"],
+PAGES["/photo-video-repair/"] = dict(src="2026-12-17", uk_twin=REPAIR["cot_uk"],
     title="Repara fotos y videos dañados: JPEG, MP4, MOV | Data Clinic",
     desc="Repara fotos JPEG y videos MP4/MOV dañados que no se abren, incluidos los videos cortados por un corte de energía. Comprobación y vista previa gratis en Windows.",
     schema=[REPAIR_APP, REPAIR_VIDEO, faq_schema(REPAIR_FAQ)], crumbs=[("/", T["home"]), ("/photo-video-repair/", "Photo & Video Repair")],
@@ -773,7 +773,7 @@ PAGES["/photo-video-repair/"] = dict(src="2026-12-14", uk_twin=REPAIR["cot_uk"],
 <h2>Comprobar es gratis. Una licencia para los dos programas.</h2>
 <p>Comprobar archivos y previsualizar cada reparación es gratis. Guardar los archivos reparados necesita una clave de licencia de Data Clinic: la misma clave que <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>, y sus tres licencias incluyen Photo &amp; Video Repair. ¿Ya tienes una? Pega tu clave y listo. <a href="/pricing/">Ver las licencias →</a></p>
 <p>¿Has perdido los archivos por completo? Photo &amp; Video Repair repara archivos que ya tienes. Encuentra fotos borradas en una tarjeta de memoria con el programa gratuito <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a>, o en un disco duro, un SSD o una memoria USB con <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>, y después repara las que se abran dañadas.</p>
-<p>Paso a paso para videos: <a href="/guides/repair-corrupted-mp4-video/">reparar un video MP4 o MOV dañado que no se reproduce →</a> Paso a paso para fotos: <a href="/guides/jpeg-photo-wont-open/">una foto JPEG que no se abre o se ve medio gris →</a></p>
+<p>Paso a paso para videos: <a href="/guides/repair-corrupted-mp4-video/">reparar un video MP4 o MOV dañado que no se reproduce →</a> Paso a paso para fotos: <a href="/guides/jpeg-photo-wont-open/">una foto JPEG que no se abre o se ve medio gris →</a> RAW de cámara: <a href="/guides/raw-photo-wont-open/">una foto RAW que no se abre →</a></p>
 <h2>Qué necesitas</h2>
 <ul>
 <li>Windows 10 u 11, 64 bits.</li>
@@ -953,7 +953,7 @@ dict(slug="read-mac-drive-on-windows", product="hdd", src="2026-12-14", publishe
       ("¿Puedo recuperar archivos borrados de un disco de Mac en Windows?", "A menudo, sí: los archivos de Mac borrados vuelven con su nombre cuando se conserva una copia antigua de la tabla de archivos (APFS y HFS+). Si el disco de Mac es un SSD interno, normalmente la propia unidad borra los archivos eliminados."),
       ("¿Cambiará algo en el disco de Mac?", "No. Lo lee en modo de solo lectura estricto y guarda los archivos en otra unidad.")]),
 # ------------------------------------------------------------------ fotos de tarjeta SD
-dict(slug="recover-deleted-photos-sd-card", product="card", src="2026-12-14", published="2026-12-14",
+dict(slug="recover-deleted-photos-sd-card", product="card", src="2026-12-17", published="2026-12-14",
  title="Cómo recuperar fotos borradas de una tarjeta SD (herramienta gratis)",
  h1="Recupera fotos borradas o formateadas de una tarjeta SD",
  desc="¿Borraste fotos o formateaste una tarjeta SD o microSD? Deja de usar la tarjeta y recupera fotos y videos gratis en Windows. Qué funciona y qué no.",
@@ -981,6 +981,7 @@ dict(slug="recover-deleted-photos-sd-card", product="card", src="2026-12-14", pu
 <li>Los resultados del escaneo profundo vuelven sin sus nombres de archivo originales.</li>
 <li>Los videos guardados en fragmentos pueden volver incompletos. Un video recuperado que no se reproduce quizá se pueda reparar: <a href="/guides/repair-corrupted-mp4-video/">reparar un MP4 o MOV dañado →</a></li>
 <li>Una foto recuperada que se abre medio gris, o que no se abre, quizá también se pueda reparar: <a href="/guides/jpeg-photo-wont-open/">reparar un JPEG que no se abre →</a></li>
+<li>¿Un archivo RAW de cámara recuperado (CR2, NEF, ARW, DNG) que no se abre? <a href="/guides/raw-photo-wont-open/">Rescata la imagen que lleva dentro →</a></li>
 <li>Una tarjeta que muestra <b>0 MB</b>, no se reconoce o da errores constantes tiene una avería física: ningún software puede arreglar eso. Si muchas fotos recuperadas salen dañadas, puede que la propia tarjeta esté fallando; deja de usarla.</li>
 </ul>
 <p>¿Formatos RAW de cámara que no están en la lista, o una tarjeta en un lector USB con otros tipos de archivo? <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> también puede escanear una tarjeta en un lector y reconoce muchos más formatos.</p>

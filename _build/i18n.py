@@ -26,7 +26,7 @@ LANG_INFO = {
 
 # Languages switched live (indexed, in sitemaps, hreflang, linked from the language menu).
 # Add a code here only when its core set is complete (I18N.md "Going live").
-LIVE = {"es"}  # Spanish live 14-12-2026
+LIVE = {"es", "de"}  # Spanish live 14-12-2026, German live 21-12-2026
 
 # Core set a language needs before it can go live (English paths). Plus at least 5 guides and the licence page strings.
 CORE = ["/", "/hard-drive-recovery-software/", "/memory-card-recovery-software/", "/pricing/",
@@ -100,6 +100,38 @@ UI = {
         "copied": "enlace copiado",
         "cur_note": ('Los precios están fijados en libras esterlinas (GBP). <b>En el pago verás el precio en tu propia moneda</b>, '
                      'con los impuestos que correspondan a tu país calculados automáticamente. El pago lo gestiona Stripe.'),
+    },
+    "de": {
+        "nav": ["Festplatten", "Speicherkarten", "Foto- & Videoreparatur", "Laufwerkszustand", "Preise", "Ratgeber", "Support"],
+        "download": "Herunterladen",
+        "menu": "Menü",
+        "close": "Schließen",
+        "coming_soon": "demnächst",
+        "ukbar": "Sie sind in Großbritannien? Unsere britische Website und unser Datenrettungslabor finden Sie unter",
+        "home": "Startseite",
+        "guides": "Ratgeber",
+        "breadcrumb": "Navigationspfad",
+        "foot_about": "Datenrettungssoftware von Data Clinic Ltd, einem Datenrettungsunternehmen, das seit 2002 tätig ist.",
+        "foot_software": "Software",
+        "foot_links": ["Recovery for Hard Drives", "Recovery for Memory Cards (kostenlos)", "Drive Health Check (kostenlos)",
+                       "Photo &amp; Video Repair", "Welches Programm brauche ich?", "Preise", "Downloads"],
+        "foot_help": "Hilfe",
+        "foot_help_links": ["Ratgeber", "Support", "Über Data Clinic", "Datenrettungslabor in Großbritannien"],
+        "foot_legal": "Rechtliches",
+        "foot_legal_links": ["Rückerstattung", "Lizenzvereinbarung", "Datenschutz", "Cookie-Einstellungen"],
+        "foot_legal_note": "Die rechtlichen Dokumente sind auf Englisch; maßgeblich ist der englische Text.",
+        "foot_tm": "Windows ist eine Marke der Microsoft Corporation; Mac, APFS und FileVault sind Marken von Apple Inc. Andere Namen sind Eigentum ihrer jeweiligen Inhaber.",
+        "ck_label": "Cookie-Auswahl",
+        "ck_text": "Dürfen wir Cookies von Google Analytics verwenden, um zu sehen, welche Seiten Menschen weiterhelfen? Ohne Ihr Ja wird nichts gespeichert.",
+        "ck_privacy": "Datenschutz (auf Englisch)",
+        "ck_no": "Nein, danke",
+        "ck_yes": "Ja, einverstanden",
+        # used by translated page bodies
+        "not_windows": ('Diese Software läuft auf einem PC mit Windows 10 oder 11, nicht auf Smartphones, Tablets oder Macs. '
+                        'Öffnen Sie diese Seite zum Herunterladen auf Ihrem Windows-PC, oder <button class="linkbtn" onclick="dcCopy(this)">kopieren Sie den Link</button>.'),
+        "copied": "Link kopiert",
+        "cur_note": ('Die Preise sind in britischen Pfund (GBP) festgelegt. <b>Beim Bezahlen sehen Sie den Preis in Ihrer eigenen Währung</b>, '
+                     'die in Ihrem Land fälligen Steuern werden automatisch berechnet. Die Zahlung wird von Stripe abgewickelt.'),
     },
 }
 
