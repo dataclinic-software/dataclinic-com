@@ -8,15 +8,16 @@ LAUNCHED = True
 
 HDD = {
     "name": "Data Clinic Recovery for Hard Drives",
-    "version": "1.1.2",
-    "released": "November 2026",
-    "installer": CO_UK + "/drive-rescue/DataClinic-HardDriveRecovery-Setup-1.1.2.exe",
-    "sha256": "b3e83a2691797e29deb8083429875543e5e0eb0378df692c63b698d6e1d32a04",
-    "size": "59.7 MB",
-    "whatsnew": "Fixes a false “signs of physical failure” warning that some healthy drives in USB cases could get "
-                "after a quick scan. The scan screen now shows steady progress from start to finish, and the program can "
-                "send anonymous usage counts, which you can turn off in Settings. Install it over 1.1.1; your licence key "
-                "carries over.",
+    "version": "1.1.3",
+    "released": "December 2026",
+    "installer": CO_UK + "/drive-rescue/DataClinic-HardDriveRecovery-Setup-1.1.3.exe",
+    "sha256": "cff341b2a6456cd3000e868b77b2a029ab8bb72f28295af97812bf88b9ac46ec",
+    "size": "60.2 MB",
+    "whatsnew": "Fixed: some USB cases (Realtek chips) holding a SATA hard drive made the drive look like it was failing, "
+                "so it couldn’t be scanned. These drives are now scanned normally; their health is shown as “couldn’t be "
+                "checked”. The licence agreement in the program now describes the one exception to “a failing drive is not "
+                "scanned” (an NVMe SSD whose only fault is recorded data errors) and the anonymous usage counts, word for "
+                "word as on the website. Install it over 1.1.2; your licence key carries over.",
     "cot_uk": CO_UK + "/data-recovery-software-for-hard-drives/",
 }
 

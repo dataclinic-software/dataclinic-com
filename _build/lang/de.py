@@ -26,12 +26,14 @@ EN_NOTE = ' <span class="muted small">(auf Englisch)</span>'
 
 # When config.py's English "what's new" changes (a new release), the German text below is out of date:
 # the build then shows the current English text instead, and the next language run translates it.
-WHATSNEW_SRC = HDD["whatsnew"] if HDD["version"] == "1.1.2" else None
-WHATSNEW = ("Behebt eine falsche Warnung vor „Anzeichen eines physischen Defekts“, die manche gesunde Laufwerke in USB-Gehäusen "
-            "nach einem Schnellscan erhalten konnten. Der Scan-Bildschirm zeigt jetzt von Anfang bis Ende einen gleichmäßigen Fortschritt, und das Programm "
-            "kann anonyme Nutzungszahlen senden, die Sie in den Einstellungen abschalten können. Einfach über Version 1.1.1 installieren: "
+WHATSNEW_SRC = HDD["whatsnew"] if HDD["version"] == "1.1.3" else None
+WHATSNEW = ("Behoben: Manche USB-Gehäuse (mit Realtek-Chip), in denen eine SATA-Festplatte steckt, ließen das Laufwerk so aussehen, "
+            "als würde es ausfallen, sodass es nicht gescannt werden konnte. Diese Laufwerke werden jetzt normal gescannt; ihr Zustand wird als "
+            "„konnte nicht geprüft werden“ angezeigt. Die Lizenzvereinbarung im Programm beschreibt jetzt die einzige Ausnahme von der Regel "
+            "„Ein ausfallendes Laufwerk wird nicht gescannt“ (eine NVMe-SSD, deren einziger Fehler aufgezeichnete Datenfehler sind) sowie die anonymen "
+            "Nutzungszahlen, Wort für Wort wie auf der Website. Einfach über Version 1.1.2 installieren: "
             "Ihr Lizenzschlüssel bleibt erhalten.") if WHATSNEW_SRC == HDD["whatsnew"] else HDD["whatsnew"]
-RELEASED = {"November 2026": "November 2026", "28-10-2026": "28.10.2026"}
+RELEASED = {"December 2026": "Dezember 2026", "November 2026": "November 2026", "28-10-2026": "28.10.2026"}
 
 
 def price_cards(src):
