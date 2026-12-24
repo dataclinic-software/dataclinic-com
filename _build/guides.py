@@ -283,6 +283,7 @@ dict(slug="recover-deleted-photos-sd-card", product="card",
 <li>Videos stored in fragments can come back incomplete. A recovered video that won't play may still be repairable — <a href="/guides/repair-corrupted-mp4-video/">repair a corrupted MP4 or MOV →</a></li>
 <li>A recovered photo that opens half grey, or won't open, may also be repairable — <a href="/guides/jpeg-photo-wont-open/">repair a JPEG that won't open →</a></li>
 <li>A recovered camera RAW file (CR2, NEF, ARW, DNG) that won't open? <a href="/guides/raw-photo-wont-open/">Rescue the picture inside it →</a></li>
+<li>Lots of recovered photos or videos that won't open? <a href="/guides/recovered-photos-wont-open/">Why recovered files come back broken, and what can be fixed →</a></li>
 <li>A card that shows <b>0 MB</b>, isn't recognised or gives constant errors has failed physically — no software can fix that. If many recovered photos are damaged, the card itself may be failing; stop using it.</li>
 </ul>
 <p>Camera raw formats not in the list above, or a card in a USB card reader with other file types? <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> can also scan a card in a reader and recognises many more formats.</p>
@@ -455,7 +456,7 @@ dict(slug="repair-corrupted-mp4-video", product="repair", published="2026-12-03"
 <li><b>SD or microSD card</b> (cameras, dashcams, drones, action cameras): the free <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a>. <a href="/guides/recover-deleted-photos-sd-card/">Card recovery guide →</a></li>
 <li><b>Hard drive, SSD or USB stick:</b> <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>. <a href="/guides/recover-formatted-usb-stick/">Formatted USB stick guide →</a></li>
 </ul>
-<p>Large videos are often stored in pieces, so a deep scan can bring them back incomplete. That missing footage can't be repaired back in.</p>
+<p>Large videos are often stored in pieces, so a deep scan can bring them back incomplete. That missing footage can't be repaired back in. <a href="/guides/recovered-photos-wont-open/">Why recovered photos and videos come back broken →</a></p>
 
 <h2>Honest limits</h2>
 <ul>
@@ -473,7 +474,7 @@ dict(slug="repair-corrupted-mp4-video", product="repair", published="2026-12-03"
       ("Will repairing change my original video?", "No. The repaired video is saved as a new file with “(repaired)” in the name, and the original is never changed."),
       ("Is it free?", "Checking the video and previewing the repair are free. Saving the repaired copy needs a Data Clinic licence key — the same key as Recovery for Hard Drives, so one key works for both."),
       ("The repaired video looks scrambled. What now?", "The reference video was recorded with different settings. Use another reference from the same device, recorded at the same resolution and frame rate.")]),
-dict(slug="jpeg-photo-wont-open", product="repair", published="2026-12-10",
+dict(slug="jpeg-photo-wont-open", product="repair", twin=CO_UK + "/repair-corrupted-jpeg-photos/", published="2026-12-10",
  title="JPEG Photo Won't Open or Shows Half Grey? How to Repair It",
  h1="JPEG photo won't open, or opens half grey? How to repair it",
  desc="A photo that's half grey, won't open, or is refused by your phone or printer? Why JPEGs break after recovery or a removed card, what not to do, and how to repair them on Windows.",
@@ -531,7 +532,7 @@ dict(slug="jpeg-photo-wont-open", product="repair", published="2026-12-10",
 <li><b>SD or microSD card:</b> the free <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a>. <a href="/guides/recover-deleted-photos-sd-card/">Card recovery guide →</a></li>
 <li><b>Hard drive, SSD or USB stick:</b> <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>. <a href="/guides/recover-formatted-usb-stick/">Formatted USB stick guide →</a></li>
 </ul>
-<p>Recovery programs that find photos by their content can bring back photos that are incomplete, because part of the photo was overwritten or stored elsewhere on the card. Those are the half-grey photos this guide is about.</p>
+<p>Recovery programs that find photos by their content can bring back photos that are incomplete, because part of the photo was overwritten or stored elsewhere on the card. Those are the half-grey photos this guide is about. <a href="/guides/recovered-photos-wont-open/">More on recovered photos and videos that won't open →</a></p>
 
 <h2>Honest limits</h2>
 <ul>
@@ -611,7 +612,7 @@ dict(slug="raw-photo-wont-open", product="repair", published="2026-12-17",
 <li><b>SD or microSD card:</b> the free <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a>. Its deep scan, for formatted cards, recognises Canon CR2 and CR3, Nikon NEF, Sony ARW and Adobe DNG. <a href="/guides/recover-deleted-photos-sd-card/">Card recovery guide →</a></li>
 <li><b>Hard drive, SSD or USB stick:</b> <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>. Its deep scan recognises Canon, Nikon, Sony and Adobe DNG raw files, but not Fujifilm, Olympus or Panasonic raw files.</li>
 </ul>
-<p>RAW files are large, so they're more likely than JPEGs to be stored in pieces on a card. A RAW file recovered by a deep scan can come back incomplete — that's exactly when rescuing the camera's copy helps.</p>
+<p>RAW files are large, so they're more likely than JPEGs to be stored in pieces on a card. A RAW file recovered by a deep scan can come back incomplete — that's exactly when rescuing the camera's copy helps. <a href="/guides/recovered-photos-wont-open/">Why recovered files come back broken →</a></p>
 
 <h2>Honest limits</h2>
 <ul>
@@ -628,4 +629,92 @@ dict(slug="raw-photo-wont-open", product="repair", published="2026-12-17",
       ("Will it change my original RAW files?", "No. Rescued copies are saved as new files with “(repaired)” in the name, and the originals are never changed."),
       ("Can I recover deleted RAW photos from an SD card?", "Often, if you haven't taken new photos since. The free Recovery for Memory Cards recognises Canon CR2 and CR3, Nikon NEF, Sony ARW and Adobe DNG in a deep scan."),
       ("Is it free?", "Checking your files and previewing are free. Saving the rescued copies needs a Data Clinic licence key — the same key as Recovery for Hard Drives, so one key works for both.")]),
+dict(slug="recovered-photos-wont-open", product="repair", published="2026-12-24",
+ title="Recovered Photos Won't Open? Why, and What Can Be Fixed",
+ h1="Recovered photos or videos won't open? Why it happens, and what can still be fixed",
+ desc="Got your photos or videos back, but they won't open, show half grey or won't play? Why recovered files come back broken, what not to do, and how to repair them on Windows.",
+ answer="Recovered photos and videos that won't open are usually <b>incomplete</b>: part of the file had already been overwritten, or the file was stored in pieces that the recovery couldn't put back together. That's why a recovered photo can open <b>half grey</b> and a recovered video can <b>refuse to play</b>. Many of these files can still be repaired: a cut-short photo can be closed properly so it opens everywhere, a photo with a damaged start can be given a new one, a damaged RAW file often holds a smaller complete copy, and a video can have its index rebuilt. What was overwritten can't come back. Keep the recovered files and the original card or drive as they are, and work on copies.",
+ body=f"""
+<h2>What you see, and what it means</h2>
+<div style="overflow-x:auto"><table class="tbl">
+<thead><tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>The photo opens, but the bottom part is grey</td><td>The end of the photo was missing when it was recovered</td><td><a href="#repair">Repair it</a>: the intact part is kept and the file opens everywhere. The grey part is gone.</td></tr>
+<tr><td>No program can open the photo at all</td><td>The start of the file is damaged</td><td><a href="#repair">Repair it</a> with a good photo from the same camera</td></tr>
+<tr><td>A recovered RAW file (CR2, NEF, ARW, DNG) won't open</td><td>Too little of its RAW picture data is readable</td><td>Rescue the smaller copy the camera stored inside it — <a href="/guides/raw-photo-wont-open/">RAW guide</a></td></tr>
+<tr><td>A recovered video won't play, or stops part-way</td><td>Videos are big and often stored in pieces; some may be missing or out of order</td><td>Check it in Photo &amp; Video Repair — <a href="/guides/repair-corrupted-mp4-video/">video guide</a></td></tr>
+<tr><td>Files are called Rescued_<wbr>0001.jpg, or the dates are all the same</td><td>Normal: files found by their content (a deep scan) come back without their original names. Recovery for Hard Drives dates recovered files the day you recover them.</td><td>Nothing is broken. Open them and rename the ones you keep.</td></tr>
+<tr><td>Most of the photos from one card are broken</td><td>The card may be failing, or the photos were overwritten</td><td>Stop using the card — see the warning below</td></tr>
+</tbody></table></div>
+
+<h2>Why recovered files come back broken</h2>
+<ul>
+<li><b>Part of the file was overwritten.</b> When a photo is deleted or a card is formatted, its space is marked as free. Every new photo, video or download can reuse some of it. The recovery finds what's left, so the file comes back with part of it missing.</li>
+<li><b>The file was stored in pieces.</b> Large files — videos and RAW photos most of all — are often stored in several places. A deep scan recognises where a file starts, but can't always put scattered pieces back together, so the result can be incomplete.</li>
+<li><b>The files were recovered onto the same card or drive.</b> Saving recovered files back onto the card or drive you're recovering from overwrites the very files you're trying to get back.</li>
+<li><b>The card or drive is failing.</b> A device that can't read parts of itself returns damaged data, and it can get worse every time it's used.</li>
+</ul>
+
+<h2>Do this first</h2>
+<ul>
+<li><b>Keep the original card or drive as it is.</b> Don't take new photos on it, don't format it and don't save anything to it. If you need to recover again, it's your only source.</li>
+<li><b>Keep the recovered files</b> as they came back, and work on copies on your PC.</li>
+<li><b>Try a second program.</b> Some recovered files are fine, and the first program simply can't open that format — a RAW file from a new camera, for example.</li>
+<li><b>Check where you saved them.</b> If the recovered files went back onto the same card or drive, stop, and recover again from the original — saving to a different drive this time.</li>
+</ul>
+<div class="callout warn"><b>Stop if the card or drive is physically failing.</b> A memory card, USB stick or drive that isn't recognised, shows 0 MB, clicks, gives constant errors or keeps disconnecting has a hardware fault, and no software can fix it. If most recovered photos from the same card come out broken, stop using it and use a data recovery lab. {LAB}</div>
+
+<h2>What not to do</h2>
+<ul>
+<li><b>Don't recover onto the card or drive you're recovering from.</b> Always save to a different drive.</li>
+<li><b>Don't rename the files</b> to another extension hoping they'll open. The problem is inside the file, not in its name.</li>
+<li><b>Don't open and re-save a half-grey photo</b> over the recovered file. Keep it untouched in case you want to try again.</li>
+<li><b>Don't run CHKDSK</b> or other disk repair on the card or drive. It writes to it and can throw away damaged entries — including files you still need.</li>
+<li><b>Don't delete the broken files</b> even if they won't open yet. Some can be repaired.</li>
+</ul>
+
+<h2 id="repair">Repair the recovered files with Photo &amp; Video Repair</h2>
+<p><a href="/photo-video-repair/">Data Clinic Photo &amp; Video Repair</a> checks photos and videos that won't open and repairs what can be repaired: JPEG photos, camera RAW files and MP4/MOV videos. Checking the files and previewing the repairs are free.</p>
+<ol class="numbered">
+<li><b>Download and install</b> Photo &amp; Video Repair on a Windows 10 or 11 PC. It doesn't need administrator rights.</li>
+<li><b>Add the recovered folder</b> — or drag the files onto the window. Every file gets a plain verdict: <i>Opens fine</i>, <i>Can be repaired</i>, <i>Needs a reference file</i> or <i>Can't be repaired</i>, and it tells you in plain words what's wrong.</li>
+<li><b>Add a reference file</b> if it asks for one: a good photo or video taken with the <i>same camera or phone</i>, at the same settings. Photos with a damaged start and videos recorded when the power was lost need one; cut-short photos don't.</li>
+<li><b>Preview the repair.</b> You see the result before you save. For a cut-short photo it tells you roughly how much survives; if a video's sound couldn't be rebuilt, it says so.</li>
+<li><b>Save the repaired copies</b> — one or all of them. They're new files with “(repaired)” in the name; your originals are never changed. Saving needs a Data Clinic licence key — the same key as Recovery for Hard Drives. <a href="/pricing/">See the licences</a>.</li>
+</ol>
+<div class="hcshots">
+{pv_fig("pvr-01-add-files-and-see-what-can-be-saved", "<b>Add the recovered files.</b> Every photo and video gets a plain verdict.")}
+{pv_fig("pvr-02-photo-cut-short-before-and-after", "<b>Half grey: cut short.</b> About 73% of this photo survives. After the repair it opens everywhere; the grey part is gone for good.")}
+{pv_fig("pvr-05-raw-camera-copy-rescued", "<b>RAW rescue.</b> The smaller copy the camera stored inside a damaged CR2 file, saved as a new photo.")}
+{pv_fig("pvr-08-repaired-copies-saved", "<b>Saved as new files.</b> The photo that opened fine was left alone; the originals are never changed.")}
+</div>
+
+<h2>About recovered videos</h2>
+<p>Photo &amp; Video Repair rebuilds MP4 and MOV videos (H.264, HEVC) whose index is missing — most often because the camera or phone lost power, or the card was removed, while recording — using a reference video from the same camera. A recovered video that is simply cut short plays up to where it stops. But if a deep scan brought back a video with pieces missing from the middle, those pieces aren't in the file, and no repair can put them back. Add the video anyway: the program tells you what it can do before you save anything. <a href="/guides/repair-corrupted-mp4-video/">Step-by-step video repair guide →</a></p>
+
+<h2>Check before you save, next time</h2>
+<p>Recovery programs differ in how honestly they show what you'll get. Data Clinic's recovery programs show you before you save:</p>
+<ul>
+<li><b>Memory cards:</b> the free <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a> checks every photo its deep scan finds all the way through, marks damaged photos as damaged and shows them as they'll actually be saved. <a href="/guides/recover-deleted-photos-sd-card/">SD card recovery guide →</a></li>
+<li><b>Hard drives, SSDs and USB sticks:</b> <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> shows for every file whether it can really be recovered, with free previews, and hides files that can't be recovered by default.</li>
+</ul>
+<p>If the files you recovered with another program won't open, scanning the original card or drive again — saving to a different drive — shows you what's really there before you pay anything.</p>
+
+<h2>Honest limits</h2>
+<ul>
+<li><b>Overwritten data can't come back</b>, with this or any other program. The grey part of a cut-short photo is gone.</li>
+<li>A photo with a damaged start, or a video recorded when the power was lost, needs a good reference file from the same camera or phone.</li>
+<li>A rescued RAW copy is the whole picture, but smaller than the full RAW image.</li>
+<li>Photo &amp; Video Repair repairs JPEG, camera RAW, MP4 and MOV files. It doesn't repair documents or other file types.</li>
+<li>If a file can't be repaired, the program says so and suggests a professional data recovery lab.</li>
+<li>It runs on Windows 10 and 11, 64-bit.</li>
+</ul>
+<p>More detail by file type: <a href="/guides/jpeg-photo-wont-open/">JPEG won't open or opens half grey →</a> · <a href="/guides/raw-photo-wont-open/">RAW photo won't open →</a> · <a href="/guides/repair-corrupted-mp4-video/">MP4 or MOV won't play →</a></p>
+""",
+ faq=[("Why won't my recovered photos open?", "Usually because they came back incomplete: part of each photo had already been overwritten, or it was stored in pieces the recovery couldn't put back together. Saving recovered files back onto the same card, or a failing card, can cause it too. Many such photos can still be repaired — the part that was overwritten can't."),
+      ("Why are my recovered photos half grey?", "The end of each photo was missing when it was recovered, and viewers draw the missing part as grey. Photo &amp; Video Repair keeps every intact part and closes the file properly so it opens everywhere, and tells you roughly how much survives. The grey part can't be brought back."),
+      ("Why won't my recovered videos play?", "Videos are big, so cards and drives often store them in pieces, and a deep scan can't always reassemble them. A video whose index is missing — common when the camera lost power while recording — can often be rebuilt with a reference video from the same camera. Pieces missing from the middle of a video can't be put back."),
+      ("Why are my recovered files called Rescued_0001.jpg?", "Files found by their content, in a deep scan, come back without their original names and folders. That's normal and doesn't mean they're damaged."),
+      ("Will repairing change my recovered files?", "No. Repaired copies are saved as new files with “(repaired)” in the name, and the originals are never changed."),
+      ("Is it free?", "Checking your files and previewing the repairs are free. Saving repaired copies needs a Data Clinic licence key — the same key as Recovery for Hard Drives, so one key works for both.")]),
 ]

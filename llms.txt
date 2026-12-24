@@ -28,6 +28,7 @@
 - [Repair a corrupted MP4 or MOV video that won't play](https://www.dataclinic.com/guides/repair-corrupted-mp4-video/)
 - [JPEG photo won't open, or opens half grey? How to repair it](https://www.dataclinic.com/guides/jpeg-photo-wont-open/)
 - [RAW photo won't open? What you can still rescue from a corrupted CR2, NEF or ARW file](https://www.dataclinic.com/guides/raw-photo-wont-open/)
+- [Recovered photos or videos won't open? Why it happens, and what can still be fixed](https://www.dataclinic.com/guides/recovered-photos-wont-open/)
 
 ## Other languages
 - [Español](https://www.dataclinic.com/es/)
