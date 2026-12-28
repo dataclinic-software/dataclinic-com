@@ -684,7 +684,7 @@ dict(slug="recovered-photos-wont-open", product="repair", published="2026-12-24"
 </ol>
 <div class="hcshots">
 {pv_fig("pvr-01-add-files-and-see-what-can-be-saved", "<b>Add the recovered files.</b> Every photo and video gets a plain verdict.")}
-{pv_fig("pvr-02-photo-cut-short-before-and-after", "<b>Half grey: cut short.</b> About 73% of this photo survives. After the repair it opens everywhere; the grey part is gone for good.")}
+{pv_fig("pvr-04-photo-repaired-with-a-good-photo", "<b>Before and after.</b> Windows couldn&rsquo;t show this photo at all. With a reference photo from the same camera, the picture is back.")}
 {pv_fig("pvr-05-raw-camera-copy-rescued", "<b>RAW rescue.</b> The smaller copy the camera stored inside a damaged CR2 file, saved as a new photo.")}
 {pv_fig("pvr-08-repaired-copies-saved", "<b>Saved as new files.</b> The photo that opened fine was left alone; the originals are never changed.")}
 </div>
