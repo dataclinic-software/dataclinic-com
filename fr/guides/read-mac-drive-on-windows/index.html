@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lire un disque Mac sous Windows 10/11 (APFS et HFS+) | Data Clinic</title>
+<meta name="description" content="Windows veut formater votre disque Mac ? Surtout pas. Lisez les disques APFS et HFS+ sous Windows 10/11 et copiez les fichiers. Analyse et aperçu gratuits.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.dataclinic.com/fr/guides/read-mac-drive-on-windows/">
+<link rel="alternate" hreflang="en" href="https://www.dataclinic.com/guides/read-mac-drive-on-windows/">
+<link rel="alternate" hreflang="es" href="https://www.dataclinic.com/es/guides/read-mac-drive-on-windows/">
+<link rel="alternate" hreflang="de" href="https://www.dataclinic.com/de/guides/read-mac-drive-on-windows/">
+<link rel="alternate" hreflang="fr" href="https://www.dataclinic.com/fr/guides/read-mac-drive-on-windows/">
+<link rel="alternate" hreflang="en-GB" href="https://www.dataclinic.co.uk/read-mac-drive-on-windows/">
+<link rel="alternate" hreflang="x-default" href="https://www.dataclinic.com/guides/read-mac-drive-on-windows/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Lire un disque Mac sous Windows 10/11 (APFS et HFS+) | Data Clinic">
+<meta property="og:description" content="Windows veut formater votre disque Mac ? Surtout pas. Lisez les disques APFS et HFS+ sous Windows 10/11 et copiez les fichiers. Analyse et aperçu gratuits.">
+<meta property="og:url" content="https://www.dataclinic.com/fr/guides/read-mac-drive-on-windows/">
+<meta property="og:image" content="https://www.dataclinic.com/img/hdd-02-results-screen.jpg">
+<link rel="icon" type="image/png" href="/img/favicon-icon.png">
+<link rel="stylesheet" href="/site.css?v=08e80163">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lire un disque Mac sous Windows 10/11 (APFS et HFS+)", "description": "Windows veut formater votre disque Mac ? Surtout pas. Lisez les disques APFS et HFS+ sous Windows 10/11 et copiez les fichiers. Analyse et aperçu gratuits.", "author": {"@type": "Organization", "name": "Data Clinic Ltd"}, "publisher": {"@type": "Organization", "name": "Data Clinic Ltd", "logo": {"@type": "ImageObject", "url": "https://www.dataclinic.com/img/logo.png"}}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://www.dataclinic.com/fr/guides/read-mac-drive-on-windows/", "inLanguage": "fr"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Windows peut-il lire un disque dur Mac ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas sans logiciel supplémentaire. Windows ne prend en charge ni APFS ni HFS+."}}, {"@type": "Question", "name": "Peut-on récupérer sous Windows des fichiers supprimés d’un disque Mac ?", "acceptedAnswer": {"@type": "Answer", "text": "Souvent oui : les fichiers Mac supprimés reviennent avec leur nom tant qu’une ancienne copie de la table de fichiers existe encore (APFS et HFS+). Si le disque Mac est un SSD interne, le disque efface généralement lui-même les fichiers supprimés."}}, {"@type": "Question", "name": "Le logiciel modifie-t-il quelque chose sur le disque Mac ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Il lit le disque strictement en lecture seule et enregistre les fichiers sur un autre disque."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.dataclinic.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dataclinic.com/fr/guides/"}, {"@type": "ListItem", "position": 3, "name": "Lire un disque Mac sous Windows et en copier les fichiers", "item": "https://www.dataclinic.com/fr/guides/read-mac-drive-on-windows/"}]}</script>
+</head>
+<body>
+<div class="ukbar" id="ukbar" hidden><div class="wrap">Vous êtes au Royaume-Uni ? Notre site britannique et notre laboratoire de récupération de données sont sur <a href="https://www.dataclinic.co.uk/read-mac-drive-on-windows/">dataclinic.co.uk&nbsp;→</a><button aria-label="Fermer" onclick="dcCloseUk()">×</button></div></div>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="/fr/"><img src="/img/logo.png" alt="Data Clinic" width="163" height="28"><span>Recovery Software</span></a>
+<button class="menu-t" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+<nav class="nav"><a href="/fr/hard-drive-recovery-software/">Disques durs</a><a href="/fr/memory-card-recovery-software/">Cartes mémoire</a><a href="/photo-video-repair/">Photos et vidéos</a><a href="/drive-health-check/">État du disque</a><a href="/fr/pricing/">Tarifs</a><a href="/fr/guides/" class=on>Guides</a><a href="/fr/support/">Assistance</a>
+<div class="lang" id="lang"><button onclick="document.getElementById('lang').classList.toggle('open')" aria-haspopup="true">🌐 Français ▾</button><ul><li><a href="/guides/read-mac-drive-on-windows/" hreflang="en" lang="en">English</a></li><li><a href="/es/guides/read-mac-drive-on-windows/" hreflang="es" lang="es">Español</a></li><li><a href="/de/guides/read-mac-drive-on-windows/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/guides/read-mac-drive-on-windows/" hreflang="fr" lang="fr" class=cur>Français</a></li><li><a href="/fr/">Italiano <small>bientôt</small></a></li><li><a href="/fr/">Português (Brasil) <small>bientôt</small></a></li><li><a href="/fr/">Nederlands <small>bientôt</small></a></li><li><a href="/fr/">Polski <small>bientôt</small></a></li><li><a href="/fr/">Türkçe <small>bientôt</small></a></li><li><a href="/fr/">Русский <small>bientôt</small></a></li><li><a href="/fr/">हिन्दी <small>bientôt</small></a></li><li><a href="/fr/">日本語 <small>bientôt</small></a></li><li><a href="/fr/">简体中文 <small>bientôt</small></a></li></ul></div>
+<a class="btn sm" href="/fr/download/">Télécharger</a>
+</nav></div></header>
+<nav class="crumbs wrap" aria-label="Fil d’Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/guides/">Guides</a> › <span>Lire un disque Mac sous Windows et en copier les fichiers</span></nav>
+<main>
+<article>
+<section class="pagehead guidehead"><div class="wrap"><p class="eyebrow blue">Guide</p><h1>Lire un disque Mac sous Windows et en copier les fichiers</h1></div></section>
+<section class="tight"><div class="wrap guidegrid">
+<div class="prose">
+<div class="answer-box"><b>En bref :</b> Windows ne sait pas lire les disques formatés sur Mac (APFS, HFS+ ou HFS) : il les affiche comme illisibles ou vous propose de les formater — ne le faites pas. Le disque va bien. Recovery for Hard Drives lit les disques Mac sous Windows et copie les fichiers sur un disque Windows, y compris les fichiers supprimés sur le Mac tant qu’une ancienne copie de la table de fichiers existe encore.</div>
+
+<h2>Pourquoi Windows ne peut pas l’ouvrir</h2>
+<p>Les Mac utilisent leurs propres systèmes de fichiers : <b>APFS</b> sur les Mac récents et <b>HFS+</b> (« Mac OS étendu ») sur les plus anciens et sur beaucoup de disques Time Machine. Windows ne prend en charge ni l’un ni l’autre, et affiche donc le disque en RAW ou vous dit qu’il faut le formater. <b>Cliquez sur Annuler.</b></p>
+
+<h2>Copier les fichiers sous Windows</h2>
+<ol class="numbered">
+<li><b>Téléchargez et installez</b> <a href="/fr/hard-drive-recovery-software/">Data Clinic Recovery for Hard Drives</a> sur un <i>autre</i> disque que celui que vous voulez récupérer.</li>
+<li><b>Choisissez le disque.</b> Branchez-le et sélectionnez-le dans la liste. Le logiciel lit aussitôt son rapport d’état ; si le disque signale une défaillance, il s’arrête là (avec <a href="/fr/hard-drive-recovery-software/#failing-drive">une exception pour les SSD NVMe</a>).</li>
+<li><b>Recherchez les fichiers.</b> Lancez une <b>analyse rapide</b>. Elle lit directement APFS, HFS+ et HFS, et liste tous les fichiers encore présents sur le disque avec leurs noms et dossiers. Les fichiers Mac supprimés reviennent avec leur nom tant qu’une ancienne copie de la table de fichiers existe encore (APFS et HFS+).</li>
+<li><b>Choisissez les fichiers.</b> Parcourez les résultats avec aperçus, dossiers et filtres, et cochez ce dont vous avez besoin. Chaque fichier indique s’il est vraiment récupérable. L’analyse et l’aperçu sont gratuits.</li>
+<li><b>Enregistrez les fichiers</b> — sur un autre disque. Seule cette étape nécessite une licence.</li>
+</ol>
+<p>Les fichiers récupérés sont enregistrés sur un disque Windows (NTFS ou exFAT) et utilisables tout de suite.</p>
+
+<h2>Limites</h2>
+<ul>
+<li>Les volumes <b>chiffrés avec FileVault</b> sont détectés mais ne peuvent pas être lus.</li>
+<li>Certains fichiers qu’Apple stocke compressés peuvent ne pas revenir ; les <b>Fusion Drive</b> APFS nécessitent un laboratoire.</li>
+<li>Le logiciel fonctionne uniquement sous Windows — il n’existe pas encore de version Mac.</li>
+</ul>
+<p>Si, à l’avenir, vous voulez simplement échanger des fichiers entre Mac et PC, formatez un disque en <b>exFAT</b> — les deux systèmes savent le lire et y écrire.</p>
+
+</div>
+<aside class="side"><div class="sidebox"><h3>Recovery for Hard Drives</h3><p>Analyse et aperçu gratuits. Lit seulement, n’écrit jamais. Vérifie d’abord l’état du disque.</p><a class="btn sm" href="https://www.dataclinic.co.uk/wp-json/dc/v1/dl?f=DataClinic-HardDriveRecovery-Setup-1.1.3.exe&amp;src=com">Télécharger gratuitement</a><p class="small"><a href="/fr/hard-drive-recovery-software/">Comment ça marche →</a></p></div></aside>
+</div></section>
+</article>
+<section id="faq" class="faq"><div class="wrap narrow"><h2>Questions fréquentes</h2><details><summary>Windows peut-il lire un disque dur Mac ?</summary><p>Pas sans logiciel supplémentaire. Windows ne prend en charge ni APFS ni HFS+.</p></details><details><summary>Peut-on récupérer sous Windows des fichiers supprimés d’un disque Mac ?</summary><p>Souvent oui : les fichiers Mac supprimés reviennent avec leur nom tant qu’une ancienne copie de la table de fichiers existe encore (APFS et HFS+). Si le disque Mac est un SSD interne, le disque efface généralement lui-même les fichiers supprimés.</p></details><details><summary>Le logiciel modifie-t-il quelque chose sur le disque Mac ?</summary><p>Non. Il lit le disque strictement en lecture seule et enregistre les fichiers sur un autre disque.</p></details></div></section>
+<section class="band"><div class="wrap"><h2>Voyez gratuitement ce qui peut être récupéré</h2><p>Analyse et aperçu gratuits sous Windows 10 ou 11. Vous ne payez que pour enregistrer les fichiers.</p><a class="btn" href="https://www.dataclinic.co.uk/wp-json/dc/v1/dl?f=DataClinic-HardDriveRecovery-Setup-1.1.3.exe&amp;src=com">Télécharger Recovery for Hard Drives</a></div></section>
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="cols">
+<div><img src="/img/logo.png" alt="Data Clinic" width="140" height="24" style="margin-bottom:12px">
+<p>Logiciels de récupération de données de Data Clinic Ltd, société de récupération de données en activité depuis 2002.</p></div>
+<div><h4>Logiciels</h4><a href="/fr/hard-drive-recovery-software/">Recovery for Hard Drives</a><a href="/fr/memory-card-recovery-software/">Recovery for Memory Cards (gratuit)</a><a href="/drive-health-check/">Drive Health Check (gratuit)</a><a href="/photo-video-repair/">Photo &amp; Video Repair</a><a href="/fr/which-software/">Quel logiciel choisir ?</a><a href="/fr/pricing/">Tarifs</a><a href="/fr/download/">Téléchargements</a></div>
+<div><h4>Aide</h4><a href="/fr/guides/">Guides</a><a href="/fr/support/">Assistance</a><a href="/about/">À propos de Data Clinic</a><a href="https://www.dataclinic.co.uk/">Laboratoire de récupération au Royaume-Uni</a></div>
+<div><h4>Mentions légales</h4><a href="/legal/refund-policy/" hreflang="en">Remboursements</a><a href="/legal/licence-agreement/" hreflang="en">Contrat de licence</a><a href="/legal/privacy/" hreflang="en">Confidentialité</a><a href="#" onclick="return dcCookieSettings()">Réglages des cookies</a><p class="small" style="opacity:.8;margin-top:8px">Les documents juridiques sont en anglais ; seul le texte anglais fait foi.</p></div>
+</div>
+<div class="legal">© 2026 Data Clinic Ltd · Company no. 04417174 · VAT GB 793061422 · Registered office: The Pavilions, Bridge Hall Lane, Bury BL9 7NX, United Kingdom. Windows est une marque de Microsoft Corporation ; Mac, APFS et FileVault sont des marques d’Apple Inc. Les autres noms appartiennent à leurs propriétaires respectifs.</div>
+</div></footer>
+<script>
+document.addEventListener('click',e=>{const l=document.getElementById('lang');if(l&&!l.contains(e.target))l.classList.remove('open')});
+function dcCloseUk(){try{localStorage.setItem('dcUkBar','x')}catch(e){}document.getElementById('ukbar').hidden=true}
+(function(){try{if(localStorage.getItem('dcUkBar'))return}catch(e){}
+var l=(navigator.languages||[navigator.language||'']).join(',');var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+if(/en-GB/i.test(l)||tz==='Europe/London'){document.getElementById('ukbar').hidden=false}})();
+</script>
+<div class="ckbar" id="ckbar" hidden role="dialog" aria-label="Choix des cookies"><div class="wrap"><p>Pouvons-nous utiliser les cookies de Google Analytics pour voir quelles pages aident nos visiteurs ? Rien n’est enregistré sans votre accord. <a href="/legal/privacy/">Confidentialité (en anglais)</a></p>
+<div class="ckbtns"><button class="btn sm ghost" onclick="dcConsent('n')">Non merci</button><button class="btn sm" onclick="dcConsent('y')">Oui, d’accord</button></div></div></div>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+function dcGa(){if(window.dcGaOn)return;window.dcGaOn=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-6QEBHWDTVL';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-6QEBHWDTVL',{anonymize_ip:true})}
+function dcConsent(v){try{localStorage.setItem('dcCk',v)}catch(e){}document.getElementById('ckbar').hidden=true;if(v==='y')dcGa()}
+function dcCookieSettings(){document.getElementById('ckbar').hidden=false;return false}
+function dcEv(n,p){if(window.dcGaOn)gtag('event',n,p||{})}
+(function(){var v=null;try{v=localStorage.getItem('dcCk')}catch(e){}if(v==='y')dcGa();else if(v!=='n')document.getElementById('ckbar').hidden=false})();
+(function(){try{if(!window.fetch||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;var r='';try{if(document.referrer){var u=new URL(document.referrer);r=u.hostname}}catch(e){}fetch('https://www.dataclinic.co.uk/wp-json/dc/v1/pv?p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(r),{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){})}catch(e){}})();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';
+if(/\.exe($|[?&])/i.test(h))dcEv('dc_com_download_click',{product:/HardDrive/i.test(h)?'hdd':/HealthCheck/i.test(h)?'health':/PhotoVideo/i.test(h)?'repair':'card',page:location.pathname});
+else if(/buy\.stripe\.com/.test(h))dcEv('dc_com_buy_click',{plan:(/bJe5k/.test(h)?'personal_28d':/dRm6o/.test(h)?'personal_1y':'business_1y'),page:location.pathname})});
+</script>
+<script>try{localStorage.setItem('dcLang','fr')}catch(e){}</script>
+</body></html>

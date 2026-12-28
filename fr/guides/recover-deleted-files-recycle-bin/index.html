@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corbeille vidée ? Récupérer des fichiers supprimés (même avec Maj+Suppr) | Data Clinic</title>
+<meta name="description" content="Corbeille vidée ou Maj+Suppr ? Ce qu’il faut vérifier d’abord, pourquoi ne plus utiliser le disque, et comment récupérer les fichiers sous Windows — limites comprises.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.dataclinic.com/fr/guides/recover-deleted-files-recycle-bin/">
+<link rel="alternate" hreflang="en" href="https://www.dataclinic.com/guides/recover-deleted-files-recycle-bin/">
+<link rel="alternate" hreflang="es" href="https://www.dataclinic.com/es/guides/recover-deleted-files-recycle-bin/">
+<link rel="alternate" hreflang="de" href="https://www.dataclinic.com/de/guides/recover-deleted-files-recycle-bin/">
+<link rel="alternate" hreflang="fr" href="https://www.dataclinic.com/fr/guides/recover-deleted-files-recycle-bin/">
+<link rel="alternate" hreflang="x-default" href="https://www.dataclinic.com/guides/recover-deleted-files-recycle-bin/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Corbeille vidée ? Récupérer des fichiers supprimés (même avec Maj+Suppr) | Data Clinic">
+<meta property="og:description" content="Corbeille vidée ou Maj+Suppr ? Ce qu’il faut vérifier d’abord, pourquoi ne plus utiliser le disque, et comment récupérer les fichiers sous Windows — limites comprises.">
+<meta property="og:url" content="https://www.dataclinic.com/fr/guides/recover-deleted-files-recycle-bin/">
+<meta property="og:image" content="https://www.dataclinic.com/img/hdd-02-results-screen.jpg">
+<link rel="icon" type="image/png" href="/img/favicon-icon.png">
+<link rel="stylesheet" href="/site.css?v=08e80163">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Corbeille vidée ? Récupérer des fichiers supprimés (même avec Maj+Suppr)", "description": "Corbeille vidée ou Maj+Suppr ? Ce qu’il faut vérifier d’abord, pourquoi ne plus utiliser le disque, et comment récupérer les fichiers sous Windows — limites comprises.", "author": {"@type": "Organization", "name": "Data Clinic Ltd"}, "publisher": {"@type": "Organization", "name": "Data Clinic Ltd", "logo": {"@type": "ImageObject", "url": "https://www.dataclinic.com/img/logo.png"}}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://www.dataclinic.com/fr/guides/recover-deleted-files-recycle-bin/", "inLanguage": "fr"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Maj+Suppr supprime-t-il un fichier définitivement ?", "acceptedAnswer": {"@type": "Answer", "text": "Il contourne la corbeille, mais sur un disque dur les données restent en place jusqu’à ce qu’elles soient écrasées — c’est pourquoi on peut souvent les récupérer. Sur un SSD, le disque les efface généralement lui-même en quelques minutes."}}, {"@type": "Question", "name": "De combien de temps est-ce que je dispose pour récupérer un fichier supprimé ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur un disque dur, jusqu’à ce que quelque chose l’écrase — quelques minutes sur un disque système très sollicité, ou des mois sur un disque externe que vous n’utilisez pas. Arrêtez d’utiliser le disque dès que vous remarquez la perte."}}, {"@type": "Question", "name": "Peut-on récupérer des fichiers supprimés sans logiciel ?", "acceptedAnswer": {"@type": "Answer", "text": "Seulement à partir d’une copie : la corbeille, le dossier des fichiers supprimés d’un service cloud, l’Historique des fichiers ou une autre sauvegarde. Si tout est vide, il vous faut un logiciel de récupération."}}, {"@type": "Question", "name": "L’analyse est-elle gratuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. L’analyse et l’aperçu sont gratuits ; une licence n’est nécessaire que pour enregistrer les fichiers récupérés."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.dataclinic.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dataclinic.com/fr/guides/"}, {"@type": "ListItem", "position": 3, "name": "Récupérer des fichiers après avoir vidé la corbeille ou utilisé Maj+Suppr", "item": "https://www.dataclinic.com/fr/guides/recover-deleted-files-recycle-bin/"}]}</script>
+</head>
+<body>
+<div class="ukbar" id="ukbar" hidden><div class="wrap">Vous êtes au Royaume-Uni ? Notre site britannique et notre laboratoire de récupération de données sont sur <a href="https://www.dataclinic.co.uk/">dataclinic.co.uk&nbsp;→</a><button aria-label="Fermer" onclick="dcCloseUk()">×</button></div></div>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="/fr/"><img src="/img/logo.png" alt="Data Clinic" width="163" height="28"><span>Recovery Software</span></a>
+<button class="menu-t" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+<nav class="nav"><a href="/fr/hard-drive-recovery-software/">Disques durs</a><a href="/fr/memory-card-recovery-software/">Cartes mémoire</a><a href="/photo-video-repair/">Photos et vidéos</a><a href="/drive-health-check/">État du disque</a><a href="/fr/pricing/">Tarifs</a><a href="/fr/guides/" class=on>Guides</a><a href="/fr/support/">Assistance</a>
+<div class="lang" id="lang"><button onclick="document.getElementById('lang').classList.toggle('open')" aria-haspopup="true">🌐 Français ▾</button><ul><li><a href="/guides/recover-deleted-files-recycle-bin/" hreflang="en" lang="en">English</a></li><li><a href="/es/guides/recover-deleted-files-recycle-bin/" hreflang="es" lang="es">Español</a></li><li><a href="/de/guides/recover-deleted-files-recycle-bin/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/guides/recover-deleted-files-recycle-bin/" hreflang="fr" lang="fr" class=cur>Français</a></li><li><a href="/fr/">Italiano <small>bientôt</small></a></li><li><a href="/fr/">Português (Brasil) <small>bientôt</small></a></li><li><a href="/fr/">Nederlands <small>bientôt</small></a></li><li><a href="/fr/">Polski <small>bientôt</small></a></li><li><a href="/fr/">Türkçe <small>bientôt</small></a></li><li><a href="/fr/">Русский <small>bientôt</small></a></li><li><a href="/fr/">हिन्दी <small>bientôt</small></a></li><li><a href="/fr/">日本語 <small>bientôt</small></a></li><li><a href="/fr/">简体中文 <small>bientôt</small></a></li></ul></div>
+<a class="btn sm" href="/fr/download/">Télécharger</a>
+</nav></div></header>
+<nav class="crumbs wrap" aria-label="Fil d’Ariane"><a href="/fr/">Accueil</a> › <a href="/fr/guides/">Guides</a> › <span>Récupérer des fichiers après avoir vidé la corbeille ou utilisé Maj+Suppr</span></nav>
+<main>
+<article>
+<section class="pagehead guidehead"><div class="wrap"><p class="eyebrow blue">Guide</p><h1>Récupérer des fichiers après avoir vidé la corbeille ou utilisé Maj+Suppr</h1></div></section>
+<section class="tight"><div class="wrap guidegrid">
+<div class="prose">
+<div class="answer-box"><b>En bref :</b> Quand vous videz la corbeille ou appuyez sur Maj+Suppr, le fichier n’est pas effacé tout de suite d’un disque dur : Windows marque simplement l’espace comme libre, et le fichier reste là jusqu’à ce que quelque chose de nouveau soit écrit par-dessus. Arrêtez d’utiliser le disque, vérifiez les sauvegardes ci-dessous, puis analysez le disque avec un logiciel de récupération depuis un autre ordinateur ou un autre disque. Sur un SSD, la réponse honnête est différente — voir les limites.</div>
+
+<h2>D’abord : vérifiez les endroits où Windows garde des copies</h2>
+<ul>
+<li><b>La corbeille elle-même</b>, si vous ne l’avez pas encore vidée : faites un clic droit sur le fichier et choisissez <i>Restaurer</i>.</li>
+<li><b>OneDrive, Google Drive ou Dropbox</b> : chaque service a sa propre corbeille ou sa vue des fichiers supprimés sur son site, et conserve généralement les fichiers 30 jours ou plus.</li>
+<li><b>L’Historique des fichiers ou un disque de sauvegarde</b> : faites un clic droit sur le dossier qui contenait le fichier et choisissez <i>Propriétés → Versions précédentes</i>.</li>
+</ul>
+
+<h2>Ensuite : n’écrivez plus rien sur le disque</h2>
+<p>Chaque fichier que vous enregistrez, téléchargez ou installez peut atterrir exactement là où se trouve encore votre fichier supprimé. N’installez pas le logiciel de récupération sur ce disque et n’y enregistrez pas les fichiers récupérés.</p>
+<div class="callout"><b>Le fichier était sur le disque C: ?</b> Recovery for Hard Drives n’analyse jamais le disque sur lequel Windows fonctionne — les lectures et écritures permanentes de Windows mettraient vos fichiers en danger. Éteignez l’ordinateur, retirez le disque et branchez-le sur un autre PC Windows avec un adaptateur USB, où il pourra être analysé sans risque. Si ce n’est pas faisable, demandez à quelqu’un qui s’y connaît ou à un professionnel.</div>
+
+<h2>Récupérer les fichiers avec Recovery for Hard Drives</h2>
+<ol class="numbered">
+<li><b>Téléchargez et installez</b> <a href="/fr/hard-drive-recovery-software/">Data Clinic Recovery for Hard Drives</a> sur un <i>autre</i> disque que celui que vous voulez récupérer.</li>
+<li><b>Choisissez le disque.</b> Branchez-le et sélectionnez-le dans la liste. Le logiciel lit aussitôt son rapport d’état ; si le disque signale une défaillance, il s’arrête là (avec <a href="/fr/hard-drive-recovery-software/#failing-drive">une exception pour les SSD NVMe</a>).</li>
+<li><b>Recherchez les fichiers.</b> Lancez une <b>analyse rapide</b>. Elle lit les tables de fichiers du disque et liste les fichiers supprimés avec leurs noms et dossiers d’origine — y compris ceux retirés de la corbeille sur les disques NTFS, exFAT et FAT32. Si ce que vous cherchez n’y est pas, essayez une <b>analyse approfondie</b> (dans les autres options d’analyse), qui retrouve aussi les fichiers d’après leur contenu.</li>
+<li><b>Choisissez les fichiers.</b> Parcourez les résultats avec aperçus, dossiers et filtres, et cochez ce dont vous avez besoin. Chaque fichier indique s’il est vraiment récupérable. L’analyse et l’aperçu sont gratuits.</li>
+<li><b>Enregistrez les fichiers</b> — sur un autre disque. Seule cette étape nécessite une licence.</li>
+</ol>
+<p>Vous ne savez pas où chercher ? Activez <b>Ask Rex AI</b> et décrivez ce qui manque — <i>« le dossier Comptabilité 2025 que j’ai supprimé hier »</i>. Rex propose un plan, et rien ne démarre sans votre accord.</p>
+<p>Vous avez déjà essayé un autre logiciel comme Recuva sans rien trouver ? <a href="/guides/recuva-not-finding-files/">Pourquoi une analyse revient vide, et quand un second logiciel peut aider →</a></p>
+
+<h2>Les limites, honnêtement</h2>
+<ul>
+<li><b>Les fichiers écrasés sont perdus.</b> Si de nouvelles données ont été écrites par-dessus un fichier supprimé, aucun logiciel ne peut le récupérer. Le logiciel signale ces fichiers au lieu de faire semblant.</li>
+<li><b>Les SSD effacent généralement les fichiers supprimés en quelques minutes.</b> La plupart des ordinateurs portables ont aujourd’hui un SSD, qui nettoie lui-même les données supprimées (TRIM). Le logiciel le vérifie et signale ces fichiers comme « effacés par le disque ». <a href="/guides/ssd-deleted-files-trim/">Pourquoi les SSD sont différents →</a></li>
+<li><b>Les fichiers récupérés portent la date du jour</b>, pas leur date d’origine.</li>
+</ul>
+
+</div>
+<aside class="side"><div class="sidebox"><h3>Recovery for Hard Drives</h3><p>Analyse et aperçu gratuits. Lit seulement, n’écrit jamais. Vérifie d’abord l’état du disque.</p><a class="btn sm" href="https://www.dataclinic.co.uk/wp-json/dc/v1/dl?f=DataClinic-HardDriveRecovery-Setup-1.1.3.exe&amp;src=com">Télécharger gratuitement</a><p class="small"><a href="/fr/hard-drive-recovery-software/">Comment ça marche →</a></p></div></aside>
+</div></section>
+</article>
+<section id="faq" class="faq"><div class="wrap narrow"><h2>Questions fréquentes</h2><details><summary>Maj+Suppr supprime-t-il un fichier définitivement ?</summary><p>Il contourne la corbeille, mais sur un disque dur les données restent en place jusqu’à ce qu’elles soient écrasées — c’est pourquoi on peut souvent les récupérer. Sur un SSD, le disque les efface généralement lui-même en quelques minutes.</p></details><details><summary>De combien de temps est-ce que je dispose pour récupérer un fichier supprimé ?</summary><p>Sur un disque dur, jusqu’à ce que quelque chose l’écrase — quelques minutes sur un disque système très sollicité, ou des mois sur un disque externe que vous n’utilisez pas. Arrêtez d’utiliser le disque dès que vous remarquez la perte.</p></details><details><summary>Peut-on récupérer des fichiers supprimés sans logiciel ?</summary><p>Seulement à partir d’une copie : la corbeille, le dossier des fichiers supprimés d’un service cloud, l’Historique des fichiers ou une autre sauvegarde. Si tout est vide, il vous faut un logiciel de récupération.</p></details><details><summary>L’analyse est-elle gratuite ?</summary><p>Oui. L’analyse et l’aperçu sont gratuits ; une licence n’est nécessaire que pour enregistrer les fichiers récupérés.</p></details></div></section>
+<section class="band"><div class="wrap"><h2>Voyez gratuitement ce qui peut être récupéré</h2><p>Analyse et aperçu gratuits sous Windows 10 ou 11. Vous ne payez que pour enregistrer les fichiers.</p><a class="btn" href="https://www.dataclinic.co.uk/wp-json/dc/v1/dl?f=DataClinic-HardDriveRecovery-Setup-1.1.3.exe&amp;src=com">Télécharger Recovery for Hard Drives</a></div></section>
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="cols">
+<div><img src="/img/logo.png" alt="Data Clinic" width="140" height="24" style="margin-bottom:12px">
+<p>Logiciels de récupération de données de Data Clinic Ltd, société de récupération de données en activité depuis 2002.</p></div>
+<div><h4>Logiciels</h4><a href="/fr/hard-drive-recovery-software/">Recovery for Hard Drives</a><a href="/fr/memory-card-recovery-software/">Recovery for Memory Cards (gratuit)</a><a href="/drive-health-check/">Drive Health Check (gratuit)</a><a href="/photo-video-repair/">Photo &amp; Video Repair</a><a href="/fr/which-software/">Quel logiciel choisir ?</a><a href="/fr/pricing/">Tarifs</a><a href="/fr/download/">Téléchargements</a></div>
+<div><h4>Aide</h4><a href="/fr/guides/">Guides</a><a href="/fr/support/">Assistance</a><a href="/about/">À propos de Data Clinic</a><a href="https://www.dataclinic.co.uk/">Laboratoire de récupération au Royaume-Uni</a></div>
+<div><h4>Mentions légales</h4><a href="/legal/refund-policy/" hreflang="en">Remboursements</a><a href="/legal/licence-agreement/" hreflang="en">Contrat de licence</a><a href="/legal/privacy/" hreflang="en">Confidentialité</a><a href="#" onclick="return dcCookieSettings()">Réglages des cookies</a><p class="small" style="opacity:.8;margin-top:8px">Les documents juridiques sont en anglais ; seul le texte anglais fait foi.</p></div>
+</div>
+<div class="legal">© 2026 Data Clinic Ltd · Company no. 04417174 · VAT GB 793061422 · Registered office: The Pavilions, Bridge Hall Lane, Bury BL9 7NX, United Kingdom. Windows est une marque de Microsoft Corporation ; Mac, APFS et FileVault sont des marques d’Apple Inc. Les autres noms appartiennent à leurs propriétaires respectifs.</div>
+</div></footer>
+<script>
+document.addEventListener('click',e=>{const l=document.getElementById('lang');if(l&&!l.contains(e.target))l.classList.remove('open')});
+function dcCloseUk(){try{localStorage.setItem('dcUkBar','x')}catch(e){}document.getElementById('ukbar').hidden=true}
+(function(){try{if(localStorage.getItem('dcUkBar'))return}catch(e){}
+var l=(navigator.languages||[navigator.language||'']).join(',');var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+if(/en-GB/i.test(l)||tz==='Europe/London'){document.getElementById('ukbar').hidden=false}})();
+</script>
+<div class="ckbar" id="ckbar" hidden role="dialog" aria-label="Choix des cookies"><div class="wrap"><p>Pouvons-nous utiliser les cookies de Google Analytics pour voir quelles pages aident nos visiteurs ? Rien n’est enregistré sans votre accord. <a href="/legal/privacy/">Confidentialité (en anglais)</a></p>
+<div class="ckbtns"><button class="btn sm ghost" onclick="dcConsent('n')">Non merci</button><button class="btn sm" onclick="dcConsent('y')">Oui, d’accord</button></div></div></div>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+function dcGa(){if(window.dcGaOn)return;window.dcGaOn=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-6QEBHWDTVL';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-6QEBHWDTVL',{anonymize_ip:true})}
+function dcConsent(v){try{localStorage.setItem('dcCk',v)}catch(e){}document.getElementById('ckbar').hidden=true;if(v==='y')dcGa()}
+function dcCookieSettings(){document.getElementById('ckbar').hidden=false;return false}
+function dcEv(n,p){if(window.dcGaOn)gtag('event',n,p||{})}
+(function(){var v=null;try{v=localStorage.getItem('dcCk')}catch(e){}if(v==='y')dcGa();else if(v!=='n')document.getElementById('ckbar').hidden=false})();
+(function(){try{if(!window.fetch||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;var r='';try{if(document.referrer){var u=new URL(document.referrer);r=u.hostname}}catch(e){}fetch('https://www.dataclinic.co.uk/wp-json/dc/v1/pv?p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(r),{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){})}catch(e){}})();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';
+if(/\.exe($|[?&])/i.test(h))dcEv('dc_com_download_click',{product:/HardDrive/i.test(h)?'hdd':/HealthCheck/i.test(h)?'health':/PhotoVideo/i.test(h)?'repair':'card',page:location.pathname});
+else if(/buy\.stripe\.com/.test(h))dcEv('dc_com_buy_click',{plan:(/bJe5k/.test(h)?'personal_28d':/dRm6o/.test(h)?'personal_1y':'business_1y'),page:location.pathname})});
+</script>
+<script>try{localStorage.setItem('dcLang','fr')}catch(e){}</script>
+</body></html>

@@ -26,7 +26,7 @@ LANG_INFO = {
 
 # Languages switched live (indexed, in sitemaps, hreflang, linked from the language menu).
 # Add a code here only when its core set is complete (I18N.md "Going live").
-LIVE = {"es", "de"}  # Spanish live 14-12-2026, German live 21-12-2026
+LIVE = {"es", "de", "fr"}  # Spanish live 14-12-2026, German live 21-12-2026, French live 28-12-2026
 
 # Core set a language needs before it can go live (English paths). Plus at least 5 guides and the licence page strings.
 CORE = ["/", "/hard-drive-recovery-software/", "/memory-card-recovery-software/", "/pricing/",
@@ -132,6 +132,38 @@ UI = {
         "copied": "Link kopiert",
         "cur_note": ('Die Preise sind in britischen Pfund (GBP) festgelegt. <b>Beim Bezahlen sehen Sie den Preis in Ihrer eigenen Währung</b>, '
                      'die in Ihrem Land fälligen Steuern werden automatisch berechnet. Die Zahlung wird von Stripe abgewickelt.'),
+    },
+    "fr": {
+        "nav": ["Disques durs", "Cartes mémoire", "Photos et vidéos", "État du disque", "Tarifs", "Guides", "Assistance"],
+        "download": "Télécharger",
+        "menu": "Menu",
+        "close": "Fermer",
+        "coming_soon": "bientôt",
+        "ukbar": "Vous êtes au Royaume-Uni ? Notre site britannique et notre laboratoire de récupération de données sont sur",
+        "home": "Accueil",
+        "guides": "Guides",
+        "breadcrumb": "Fil d’Ariane",
+        "foot_about": "Logiciels de récupération de données de Data Clinic Ltd, société de récupération de données en activité depuis 2002.",
+        "foot_software": "Logiciels",
+        "foot_links": ["Recovery for Hard Drives", "Recovery for Memory Cards (gratuit)", "Drive Health Check (gratuit)",
+                       "Photo &amp; Video Repair", "Quel logiciel choisir ?", "Tarifs", "Téléchargements"],
+        "foot_help": "Aide",
+        "foot_help_links": ["Guides", "Assistance", "À propos de Data Clinic", "Laboratoire de récupération au Royaume-Uni"],
+        "foot_legal": "Mentions légales",
+        "foot_legal_links": ["Remboursements", "Contrat de licence", "Confidentialité", "Réglages des cookies"],
+        "foot_legal_note": "Les documents juridiques sont en anglais ; seul le texte anglais fait foi.",
+        "foot_tm": "Windows est une marque de Microsoft Corporation ; Mac, APFS et FileVault sont des marques d’Apple Inc. Les autres noms appartiennent à leurs propriétaires respectifs.",
+        "ck_label": "Choix des cookies",
+        "ck_text": "Pouvons-nous utiliser les cookies de Google Analytics pour voir quelles pages aident nos visiteurs ? Rien n’est enregistré sans votre accord.",
+        "ck_privacy": "Confidentialité (en anglais)",
+        "ck_no": "Non merci",
+        "ck_yes": "Oui, d’accord",
+        # used by translated page bodies
+        "not_windows": ('Ce logiciel fonctionne sur un PC Windows 10 ou 11, pas sur un téléphone, une tablette ou un Mac. '
+                        'Ouvrez cette page sur votre PC Windows pour le télécharger, ou <button class="linkbtn" onclick="dcCopy(this)">copiez le lien</button>.'),
+        "copied": "Lien copié",
+        "cur_note": ('Les prix sont fixés en livres sterling (GBP). <b>Au moment de payer, vous voyez le prix dans votre propre devise</b>, '
+                     'et les taxes dues dans votre pays sont calculées automatiquement. Le paiement est géré par Stripe.'),
     },
 }
 

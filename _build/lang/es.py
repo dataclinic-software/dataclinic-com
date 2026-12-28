@@ -553,7 +553,7 @@ PAGES["/memory-card-recovery-software/"] = dict(src="2026-12-17", uk_twin=CARD["
 <h2>¿Archivos en un disco duro, un SSD o una memoria USB?</h2>
 <p class="intro">Las memorias USB guardan muchos tipos de archivo que la herramienta para tarjetas no busca: hojas de cálculo, presentaciones, archivos comprimidos. Usa <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>: escanear y previsualizar es gratis.</p>
 <p class="intro">¿El video de la tarjeta no se reproduce después de que la cámara, la cámara de coche o el dron se quedara sin batería? <a href="/guides/repair-corrupted-mp4-video/">Cómo reparar un video MP4 o MOV dañado →</a></p>
-<p class="intro">¿Las fotos recuperadas se ven medio grises o no se abren? <a href="/guides/jpeg-photo-wont-open/">Cómo reparar una foto JPEG →</a> · <a href="/guides/raw-photo-wont-open/">¿Un archivo RAW no se abre? →</a></p>
+<p class="intro">¿Las fotos recuperadas se ven medio grises o no se abren? <a href="/guides/jpeg-photo-wont-open/">Cómo reparar una foto JPEG →</a> · <a href="/guides/raw-photo-wont-open/">¿Un archivo RAW no se abre? →</a> · <a href="/guides/recovered-photos-wont-open/">¿Las fotos recuperadas no se abren? →</a></p>
 <p class="muted small">Novedades de la {CARD['version']} ({_rel(CARD['released'])}): solo tarjetas de memoria (las memorias USB las cubre Recovery for Hard Drives); el escaneo profundo revisa cada foto de principio a fin y marca con sinceridad las dañadas; nueva pantalla de resultados con filtros y consejos.</p>
 </div></section>
 {faq_block(CARD_FAQ, "Preguntas")}
@@ -775,7 +775,7 @@ PAGES["/photo-video-repair/"] = dict(src="2026-12-17", uk_twin=REPAIR["cot_uk"],
 <h2>Comprobar es gratis. Una licencia para los dos programas.</h2>
 <p>Comprobar archivos y previsualizar cada reparación es gratis. Guardar los archivos reparados necesita una clave de licencia de Data Clinic: la misma clave que <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>, y sus tres licencias incluyen Photo &amp; Video Repair. ¿Ya tienes una? Pega tu clave y listo. <a href="/pricing/">Ver las licencias →</a></p>
 <p>¿Has perdido los archivos por completo? Photo &amp; Video Repair repara archivos que ya tienes. Encuentra fotos borradas en una tarjeta de memoria con el programa gratuito <a href="/memory-card-recovery-software/">Recovery for Memory Cards</a>, o en un disco duro, un SSD o una memoria USB con <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>, y después repara las que se abran dañadas.</p>
-<p>Paso a paso para videos: <a href="/guides/repair-corrupted-mp4-video/">reparar un video MP4 o MOV dañado que no se reproduce →</a> Paso a paso para fotos: <a href="/guides/jpeg-photo-wont-open/">una foto JPEG que no se abre o se ve medio gris →</a> RAW de cámara: <a href="/guides/raw-photo-wont-open/">una foto RAW que no se abre →</a></p>
+<p>Paso a paso para videos: <a href="/guides/repair-corrupted-mp4-video/">reparar un video MP4 o MOV dañado que no se reproduce →</a> Paso a paso para fotos: <a href="/guides/jpeg-photo-wont-open/">una foto JPEG que no se abre o se ve medio gris →</a> RAW de cámara: <a href="/guides/raw-photo-wont-open/">una foto RAW que no se abre →</a> Archivos recuperados que no se abren: <a href="/guides/recovered-photos-wont-open/">por qué ocurre y qué se puede arreglar →</a></p>
 <h2>Qué necesitas</h2>
 <ul>
 <li>Windows 10 u 11, 64 bits.</li>
@@ -984,6 +984,7 @@ dict(slug="recover-deleted-photos-sd-card", product="card", src="2026-12-17", pu
 <li>Los videos guardados en fragmentos pueden volver incompletos. Un video recuperado que no se reproduce quizá se pueda reparar: <a href="/guides/repair-corrupted-mp4-video/">reparar un MP4 o MOV dañado →</a></li>
 <li>Una foto recuperada que se abre medio gris, o que no se abre, quizá también se pueda reparar: <a href="/guides/jpeg-photo-wont-open/">reparar un JPEG que no se abre →</a></li>
 <li>¿Un archivo RAW de cámara recuperado (CR2, NEF, ARW, DNG) que no se abre? <a href="/guides/raw-photo-wont-open/">Rescata la imagen que lleva dentro →</a></li>
+<li>¿Muchas fotos o videos recuperados que no se abren? <a href="/guides/recovered-photos-wont-open/">Por qué los archivos recuperados vuelven dañados y qué se puede arreglar →</a></li>
 <li>Una tarjeta que muestra <b>0 MB</b>, no se reconoce o da errores constantes tiene una avería física: ningún software puede arreglar eso. Si muchas fotos recuperadas salen dañadas, puede que la propia tarjeta esté fallando; deja de usarla.</li>
 </ul>
 <p>¿Formatos RAW de cámara que no están en la lista, o una tarjeta en un lector USB con otros tipos de archivo? <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> también puede escanear una tarjeta en un lector y reconoce muchos más formatos.</p>

@@ -554,7 +554,7 @@ PAGES["/memory-card-recovery-software/"] = dict(src="2026-12-21", uk_twin=CARD["
 <h2>Dateien auf einer Festplatte, SSD oder einem USB-Stick?</h2>
 <p class="intro">Auf USB-Sticks liegen viele Dateitypen, nach denen das Programm für Speicherkarten nicht sucht – Tabellen, Präsentationen, Archive. Nutzen Sie stattdessen <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>: Scan und Vorschau sind kostenlos.</p>
 <p class="intro">Das Video auf der Karte lässt sich nicht abspielen, nachdem Kamera, Dashcam oder Drohne der Strom ausgegangen ist? <a href="/guides/repair-corrupted-mp4-video/">So reparieren Sie ein beschädigtes MP4- oder MOV-Video →</a></p>
-<p class="intro">Wiederhergestellte Fotos sind halb grau oder lassen sich nicht öffnen? <a href="/guides/jpeg-photo-wont-open/">So reparieren Sie ein JPEG-Foto →</a> · <a href="/guides/raw-photo-wont-open/">RAW-Datei lässt sich nicht öffnen →</a></p>
+<p class="intro">Wiederhergestellte Fotos sind halb grau oder lassen sich nicht öffnen? <a href="/guides/jpeg-photo-wont-open/">So reparieren Sie ein JPEG-Foto →</a> · <a href="/guides/raw-photo-wont-open/">RAW-Datei lässt sich nicht öffnen →</a> · <a href="/guides/recovered-photos-wont-open/">Wiederhergestellte Fotos lassen sich nicht öffnen →</a></p>
 <p class="muted small">Neu in {CARD['version']} ({_rel(CARD['released'])}): nur noch Speicherkarten (USB-Sticks übernimmt Recovery for Hard Drives); der Tiefenscan prüft jedes Foto von Anfang bis Ende und markiert beschädigte ehrlich; neuer Ergebnisbildschirm mit Filtern und Tipps.</p>
 </div></section>
 {faq_block(CARD_FAQ, "Häufige Fragen")}
@@ -758,6 +758,7 @@ dict(slug="recover-deleted-photos-sd-card", product="card", src="2026-12-21", pu
 <li>Videos, die in Fragmenten gespeichert sind, können unvollständig zurückkommen. Ein wiederhergestelltes Video, das sich nicht abspielen lässt, ist vielleicht noch zu reparieren – <a href="/guides/repair-corrupted-mp4-video/">beschädigte MP4- oder MOV-Datei reparieren →</a></li>
 <li>Ein wiederhergestelltes Foto, das sich halb grau oder gar nicht öffnet, lässt sich vielleicht ebenfalls reparieren – <a href="/guides/jpeg-photo-wont-open/">JPEG reparieren, das sich nicht öffnen lässt →</a></li>
 <li>Eine wiederhergestellte RAW-Datei der Kamera (CR2, NEF, ARW, DNG) lässt sich nicht öffnen? <a href="/guides/raw-photo-wont-open/">Das Bild darin retten →</a></li>
+<li>Viele wiederhergestellte Fotos oder Videos lassen sich nicht öffnen? <a href="/guides/recovered-photos-wont-open/">Warum wiederhergestellte Dateien beschädigt sind und was sich reparieren lässt →</a></li>
 <li>Eine Karte, die <b>0 MB</b> anzeigt, nicht erkannt wird oder ständig Fehler meldet, ist physisch defekt – das kann keine Software beheben. Sind viele wiederhergestellte Fotos beschädigt, ist womöglich die Karte selbst defekt; benutzen Sie sie nicht mehr.</li>
 </ul>
 <p>RAW-Formate von Kameras, die oben nicht aufgeführt sind, oder eine Karte in einem USB-Kartenleser mit anderen Dateitypen? <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> kann ebenfalls eine Karte im Kartenleser scannen und erkennt viel mehr Formate.</p>
