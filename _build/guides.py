@@ -517,7 +517,7 @@ dict(slug="jpeg-photo-wont-open", product="repair", twin=CO_UK + "/repair-corrup
 <li><b>Save the repaired copies</b> — one or all of them. They're saved as new files with “(repaired)” in the name; your originals are never changed. Saving needs a Data Clinic licence key — the same key as Recovery for Hard Drives. <a href="/pricing/">See the licences</a>.</li>
 </ol>
 <div class="hcshots">
-{pv_fig("pvr-02-photo-cut-short-before-and-after", "<b>Half grey: cut short.</b> About 73% of this photo survives, so it looks the same after the repair &mdash; but the file now opens in every program, phone and printing service. The grey part is gone for good.")}
+{pv_fig("pvr-02-photo-cut-short-verdict", "<b>Half grey: cut short.</b> About 73% of this photo survives. The repaired copy opens in every program, phone and printing service; the grey part is gone for good.")}
 {pv_fig("pvr-03-photo-wont-open-needs-a-good-photo", "<b>Won&rsquo;t open at all: damaged start.</b> It asks for a good photo from the same camera.")}
 {pv_fig("pvr-04-photo-repaired-with-a-good-photo", "<b>Before and after.</b> Windows couldn&rsquo;t show this photo at all; with a new start, the picture is back.")}
 {pv_fig("pvr-05-raw-camera-copy-rescued", "<b>RAW rescue.</b> The 800 &times; 600 copy the camera stored inside a CR2 file, saved as a new photo.")}
