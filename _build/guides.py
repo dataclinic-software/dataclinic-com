@@ -35,7 +35,7 @@ dict(slug="recover-deleted-files-recycle-bin", product="hdd",
 
 <h2>Then stop writing to the drive</h2>
 <p>Every file you save, download or install could land on the space your deleted file still occupies. Don't install recovery software on that drive, and don't save recovered files back onto it.</p>
-<div class="callout"><b>Was the file on your C: drive?</b> Recovery for Hard Drives never scans the drive Windows is running from — reading and writing to it all the time would put your files at risk. Shut the computer down, take the drive out and connect it to another Windows PC with a USB adapter, where it can be scanned safely. If that isn't practical, ask someone who can, or a professional.</div>
+<div class="callout"><b>Was the file on your C: drive?</b> Recovery for Hard Drives never scans the drive Windows is running from — reading and writing to it all the time would put your files at risk. Shut the computer down, take the drive out and connect it to another Windows PC with a USB adapter, where it can be scanned safely. If that isn't practical, ask someone who can, or a professional. <a href="/guides/recover-deleted-files-hard-drive/">How to recover from your computer's own drive →</a></div>
 
 <h2>Recover the files with Recovery for Hard Drives</h2>
 {SW_STEPS.format(scan="Run a <b>quick scan</b>. It reads the drive's file tables and lists deleted files with their original names and folders — including files emptied from the Recycle Bin on NTFS, exFAT and FAT32 drives. If what you need isn't there, try a <b>deep scan</b> (under “Other ways”), which also finds files by their content.")}
@@ -169,6 +169,8 @@ dict(slug="recover-deleted-files-external-hard-drive", product="hdd", twin=CO_UK
 <h2>Recover the files</h2>
 {SW_STEPS.format(scan="Run a <b>quick scan</b>: it lists deleted files the drive's file table still knows about, with their names and folders. If something's missing, a <b>deep scan</b> also searches the whole drive by file content. If the drive shows any warning signs, the software suggests <b>imaging it first</b> — copying it once to a file — so a weak drive isn't read over and over.")}
 
+<p>Deleted the files from the computer's own drive instead? <a href="/guides/recover-deleted-files-hard-drive/">Recover deleted files from your computer's hard drive →</a></p>
+
 <h2>External SSDs are different</h2>
 <p>Portable SSDs often erase deleted files themselves within minutes (TRIM). The software checks every deleted file and marks those the drive has erased. <a href="/guides/ssd-deleted-files-trim/">More on SSDs →</a></p>
 
@@ -245,7 +247,7 @@ dict(slug="ssd-deleted-files-trim", product="hdd",
 
 <h2>Check, rather than guess</h2>
 <p>Recovery for Hard Drives scans SSDs and checks each deleted file it finds. Files the drive has already erased are marked <b>“erased by the drive”</b>, so you can see what's genuinely recoverable before you pay — the scan and preview are free.</p>
-<p>If the SSD is the one Windows runs from, take it out and connect it to another PC — the software never scans the running system drive.</p>
+<p>If the SSD is the one Windows runs from, take it out and connect it to another PC — the software never scans the running system drive. <a href="/guides/recover-deleted-files-hard-drive/">How to do that safely →</a></p>
 
 <h2>Protect yourself next time</h2>
 <p>Because SSD deletions are so final, a backup is the only reliable protection: File History or another backup tool, plus a cloud service with a deleted-files folder.</p>
@@ -717,4 +719,74 @@ dict(slug="recovered-photos-wont-open", product="repair", published="2026-12-24"
       ("Why are my recovered files called Rescued_0001.jpg?", "Files found by their content, in a deep scan, come back without their original names and folders. That's normal and doesn't mean they're damaged."),
       ("Will repairing change my recovered files?", "No. Repaired copies are saved as new files with “(repaired)” in the name, and the originals are never changed."),
       ("Is it free?", "Checking your files and previewing the repairs are free. Saving repaired copies needs a Data Clinic licence key — the same key as Recovery for Hard Drives, so one key works for both.")]),
+# ------------------------------------------------------------------ 16
+dict(slug="recover-deleted-files-hard-drive", product="hdd", published="2026-12-31",
+ title="How to Recover Deleted Files from a Hard Drive (PC or Laptop)",
+ h1="Recover deleted files from your computer's hard drive",
+ desc="Deleted files from your PC or laptop's own hard drive? Why the drive Windows runs from needs care, how to tell HDD from SSD, and how to recover files safely.",
+ answer="On a hard drive (HDD), a deleted file usually stays where it was until something new is written over it. The catch is the drive Windows runs from: Windows writes to it all the time, so every minute the computer stays on is a risk. Check the Recycle Bin and your backups, then shut the computer down, take the drive out and scan it from another Windows PC. A second internal drive, such as D:, can be scanned straight away. If the drive is an SSD, deleted files are usually erased within minutes.",
+ body=f"""
+<h2>Find your situation first</h2>
+<div style="overflow-x:auto"><table class="tbl">
+<thead><tr><th>Where the files were</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>The drive Windows runs from (usually C:), and it's a hard drive</td><td>Check the Recycle Bin and backups, then shut down. Take the drive out and connect it to another PC to scan it.</td></tr>
+<tr><td>A second internal drive (D:, E: …)</td><td>Stop saving anything to it. Install the software on another drive and scan it directly.</td></tr>
+<tr><td>Any SSD (most laptops now use one)</td><td>Deleted files are usually erased by the drive within minutes. A free scan shows what's left. <a href="/guides/ssd-deleted-files-trim/">Why SSDs are different →</a></td></tr>
+<tr><td>The drive clicks, isn't detected, or the PC keeps freezing</td><td>Stop. That's a hardware fault and a lab job, not software.</td></tr>
+</tbody></table></div>
+<p><b>Hard drive or SSD?</b> Press Start, type <i>defrag</i> and open <i>Defragment and Optimise Drives</i> (spelt “Optimize” in US English Windows). The <i>Media type</i> column says <b>Hard disk drive</b> or <b>Solid state drive</b> for each drive.</p>
+
+<h2>First: check the copies Windows and your apps keep</h2>
+<ul>
+<li><b>The Recycle Bin</b>, if it hasn't been emptied: right-click the file and choose Restore.</li>
+<li><b>Previous Versions or File History</b>: right-click the folder the file was in and choose <i>Properties → Previous Versions</i>.</li>
+<li><b>OneDrive, Google Drive or Dropbox</b>: if the folder was synced, the service's website has its own deleted-files folder.</li>
+</ul>
+<p>Emptied the Recycle Bin or used Shift+Delete? <a href="/guides/recover-deleted-files-recycle-bin/">What that changes →</a></p>
+
+<h2>Then stop the computer writing to the drive</h2>
+<p>Deleted files stay on a hard drive only until their space is reused, and the drive Windows runs from is the busiest drive in the computer: updates, browser caches, temporary files and the page file are written to it all day. That's why this guide asks you to shut down rather than keep working.</p>
+<ul>
+<li><b>Don't download or install recovery software onto the same drive</b> — not even a “portable” version.</li>
+<li><b>Don't save recovered files back onto it.</b></li>
+<li><b>Don't run CHKDSK, defragment or “clean up”</b> the drive first. All of them write to it.</li>
+</ul>
+{STOP}
+
+<h2>Take the drive out and connect it to another PC</h2>
+<p>Recovery for Hard Drives never scans the drive Windows is running from — it doesn't appear in the drive list at all, to keep it safe. Connected to another Windows PC, the same drive shows up like any other drive.</p>
+<ul>
+<li><b>Desktop PCs:</b> unplug the drive's data and power cables, or fit it as a second drive in the other PC.</li>
+<li><b>Laptops:</b> many have a removable 2.5-inch drive or an M.2 SSD under a panel underneath. Use a USB adapter or enclosure that matches the drive: SATA for 2.5-inch drives, NVMe or SATA M.2 for M.2 drives.</li>
+<li><b>Storage soldered to the board:</b> some thin laptops can't have the drive removed. These are almost always SSDs; if the files matter, ask a professional.</li>
+</ul>
+<p>Not comfortable opening the computer? A local repair shop can remove the drive or fit it to an adapter. Ask them not to switch the old system on.</p>
+<p><b>Encrypted drives:</b> newer laptops often have BitLocker or Windows device encryption turned on, sometimes without the owner knowing. The software can't read BitLocker-encrypted drives.</p>
+
+<h2>Recover the files with Recovery for Hard Drives</h2>
+<div class="hcshots">
+<figure><img src="/img/hdd-01-drive-picker.jpg" alt="The drive picker lists only drives that can safely be read" width="925" height="511" loading="lazy"><figcaption>Choose drive: the drive Windows runs from never appears, and the health report is read before anything is scanned.</figcaption></figure>
+<figure><img src="/img/hdd-02-results-screen.jpg" alt="Scan results with previews, folders and filters" width="1400" height="724" loading="lazy"><figcaption>Pick files: previews, folders and filters, and every file shows whether it can really be recovered.</figcaption></figure>
+</div>
+{SW_STEPS.format(scan="Run a <b>quick scan</b>. It reads the file tables of NTFS, exFAT and FAT32 drives and lists deleted files with their original names and folders — usually the fastest way back to recently deleted documents. If what you need isn't there, a <b>deep scan</b> (under “Other ways”) reads the file tables first, then the whole drive, recognising photos, video, music, PDF and Office documents, Outlook files and archives by their content. If the drive shows warning signs, the software recommends <b>imaging it first</b>, so it's read only once.")}
+<p>Not sure where to look? Turn on <b>Ask Rex AI</b> and type what you lost — <i>"the Excel files I deleted from Documents last week"</i>. Rex proposes a plan, and nothing starts until you press Yes. Saving needs a licence — <a href="/pricing/">see prices</a>.</p>
+
+<h2>Honest limits</h2>
+<ul>
+<li><b>Overwritten files are gone</b>, with any software and at any lab. The longer the computer ran after the deletion, the more likely that is. The software marks files that can't really be recovered rather than pretending.</li>
+<li><b>SSDs usually erase deleted files themselves.</b> Files the drive has already erased are marked “erased by the drive”.</li>
+<li><b>Files found only by content</b> come back with numbered names, not their originals. Recovered files are dated the day you recover them.</li>
+<li><b>BitLocker-encrypted drives can't be read.</b> It runs on Windows 10 and 11, 64-bit.</li>
+<li>If the drive clicks, isn't detected or is physically damaged, stop — use a data recovery lab. {LAB}</li>
+</ul>
+<p>Worried the drive itself is on its way out? Our free <a href="/drive-health-check/">Drive Health Check</a> reads every drive's health report, including the system drive, and never writes to any drive.</p>
+<p>Related: <a href="/guides/recover-deleted-files-external-hard-drive/">deleted files on an external drive →</a> · <a href="/guides/recover-formatted-hard-drive/">formatted the drive →</a> · <a href="/guides/is-my-hard-drive-failing/">signs of a failing drive →</a></p>
+""",
+ faq=[("Can deleted files be recovered from a hard drive?", "Usually, if nothing has been written over them yet. On a hard drive (HDD), deleting a file only marks its space as free. On an SSD it's different: the drive normally erases deleted files within minutes."),
+      ("Why can't I scan the drive Windows is running from?", "Because Windows writes to it constantly, and scanning it in place would keep using the very drive you're trying to recover from. Recovery for Hard Drives never lists that drive. Take it out and connect it to another Windows PC, where it can be read safely."),
+      ("Can I recover deleted files without taking the drive out?", "Only from a copy — the Recycle Bin, Previous Versions, File History or a cloud service's deleted-files folder. If the files were on a second internal drive, such as D:, you can scan that directly from the same PC."),
+      ("How do I know whether my drive is a hard drive or an SSD?", "Open Defragment and Optimise Drives from the Start menu. The Media type column says Hard disk drive or Solid state drive."),
+      ("I deleted the files a while ago. Is it too late?", "Not necessarily on a hard drive: it depends how much has been written since. Shut the computer down now and scan the drive from another PC; the scan and preview are free, so you can see what's left before paying."),
+      ("Will the software change anything on my drive?", "No. It reads the drive read-only and saves recovered files only to a different drive.")]),
 ]
