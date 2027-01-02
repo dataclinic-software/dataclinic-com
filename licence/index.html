@@ -95,5 +95,5 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 if(/\.exe($|[?&])/i.test(h))dcEv('dc_com_download_click',{product:/HardDrive/i.test(h)?'hdd':/HealthCheck/i.test(h)?'health':/PhotoVideo/i.test(h)?'repair':'card',page:location.pathname});
 else if(/buy\.stripe\.com/.test(h))dcEv('dc_com_buy_click',{plan:(/bJe5k/.test(h)?'personal_28d':/dRm6o/.test(h)?'personal_1y':'business_1y'),page:location.pathname})});
 </script>
-<script>(function(){try{var t={"de": "/de/licence/", "fr": "/fr/licence/", "es": "/es/licence/"}[localStorage.getItem('dcLang')];if(t)location.replace(t+location.search)}catch(e){}})();</script>
+<script>(function(){try{var t={"es": "/es/licence/", "fr": "/fr/licence/", "de": "/de/licence/"}[localStorage.getItem('dcLang')];if(t)location.replace(t+location.search)}catch(e){}})();</script>
 </body></html>

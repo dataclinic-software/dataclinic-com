@@ -33,7 +33,7 @@ WHATSNEW = ("Behoben: Manche USB-Gehäuse (mit Realtek-Chip), in denen eine SATA
             "„Ein ausfallendes Laufwerk wird nicht gescannt“ (eine NVMe-SSD, deren einziger Fehler aufgezeichnete Datenfehler sind) sowie die anonymen "
             "Nutzungszahlen, Wort für Wort wie auf der Website. Einfach über Version 1.1.2 installieren: "
             "Ihr Lizenzschlüssel bleibt erhalten.") if WHATSNEW_SRC == HDD["whatsnew"] else HDD["whatsnew"]
-RELEASED = {"December 2026": "Dezember 2026", "November 2026": "November 2026", "28-10-2026": "28.10.2026"}
+RELEASED = {"December 2026": "Dezember 2026", "November 2026": "November 2026", "28-10-2026": "28.10.2026", "02-01-2027": "02.01.2027"}
 
 
 def price_cards(src):
@@ -555,7 +555,8 @@ PAGES["/memory-card-recovery-software/"] = dict(src="2026-12-21", uk_twin=CARD["
 <p class="intro">Auf USB-Sticks liegen viele Dateitypen, nach denen das Programm für Speicherkarten nicht sucht – Tabellen, Präsentationen, Archive. Nutzen Sie stattdessen <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>: Scan und Vorschau sind kostenlos.</p>
 <p class="intro">Das Video auf der Karte lässt sich nicht abspielen, nachdem Kamera, Dashcam oder Drohne der Strom ausgegangen ist? <a href="/guides/repair-corrupted-mp4-video/">So reparieren Sie ein beschädigtes MP4- oder MOV-Video →</a></p>
 <p class="intro">Wiederhergestellte Fotos sind halb grau oder lassen sich nicht öffnen? <a href="/guides/jpeg-photo-wont-open/">So reparieren Sie ein JPEG-Foto →</a> · <a href="/guides/raw-photo-wont-open/">RAW-Datei lässt sich nicht öffnen →</a> · <a href="/guides/recovered-photos-wont-open/">Wiederhergestellte Fotos lassen sich nicht öffnen →</a></p>
-<p class="muted small">Neu in {CARD['version']} ({_rel(CARD['released'])}): nur noch Speicherkarten (USB-Sticks übernimmt Recovery for Hard Drives); der Tiefenscan prüft jedes Foto von Anfang bis Ende und markiert beschädigte ehrlich; neuer Ergebnisbildschirm mit Filtern und Tipps.</p>
+<p class="muted small">Neu in {CARD['version']} ({_rel(CARD['released'])}): Beim Stoppen eines Tiefenscans konnten die bis dahin gefundenen Dateien verloren gehen; sie bleiben jetzt erhalten und werden aufgelistet. Vorschaubilder aus einem früheren Scan konnten weiter laden und den nächsten Scan verlangsamen; das ist behoben. Beim Melden eines Problems (im Hilfe-Menü) gibt es jetzt Gründe zum Ankreuzen und eine Erklärung, wann die Ursache meist bei den Daten auf der Karte liegt und nicht am Programm.</p>
+<p class="muted small">Version 1.1.0 (28.10.2026): nur noch Speicherkarten (USB-Sticks übernimmt Recovery for Hard Drives); der Tiefenscan prüft jedes Foto von Anfang bis Ende und markiert beschädigte ehrlich; neuer Ergebnisbildschirm mit Filtern und Tipps.</p>
 </div></section>
 {faq_block(CARD_FAQ, "Häufige Fragen")}
 {band("Holen Sie Ihre Fotos zurück – kostenlos", "Windows 10 und 11, 64 Bit. Ohne Registrierung.", dl_card("Kostenlos herunterladen"))}

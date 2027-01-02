@@ -347,7 +347,8 @@ CARD_PAGE = page("/memory-card-recovery-software/", "Free Memory Card & SD Card 
 <p class="intro">USB sticks hold many file types the card tool doesn't look for — spreadsheets, presentations, archives. Use <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> instead: free to scan and preview.</p>
 <p class="intro">Video on the card won't play after the camera, dashcam or drone lost power? <a href="/guides/repair-corrupted-mp4-video/">How to repair a corrupted MP4 or MOV video →</a></p>
 <p class="intro">Recovered photos open half grey, or won't open? <a href="/guides/jpeg-photo-wont-open/">How to repair a JPEG photo →</a> · <a href="/guides/raw-photo-wont-open/">RAW file won't open →</a> · <a href="/guides/recovered-photos-wont-open/">Recovered photos won't open →</a></p>
-<p class="muted small">What's new in {CARD['version']} ({CARD['released']}): memory cards only (USB sticks are covered by Recovery for Hard Drives); deep scan checks every photo all the way through and marks damaged ones honestly; new results screen with filters and helper tips.</p>
+<p class="muted small">What's new in {CARD['version']} ({CARD['released']}): pressing Stop during a deep scan could lose the files found so far; they are now kept and listed. Previews from an earlier scan could keep loading and slow down the next one; that's fixed. Help &gt; Report a problem now has reasons to tick, and explains when the cause is usually the data on the card, not the program.</p>
+<p class="muted small">Version 1.1.0 (28-10-2026): memory cards only (USB sticks are covered by Recovery for Hard Drives); deep scan checks every photo all the way through and marks damaged ones honestly; new results screen with filters and helper tips.</p>
 </div></section>
 {faq_block(CARD_FAQ)}
 {band("Get your photos back — free", "Windows 10 and 11, 64-bit. No registration.", dl_card("Free download"))}

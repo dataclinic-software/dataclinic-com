@@ -32,7 +32,7 @@ WHATSNEW = ("Corregido: algunas cajas USB (con chip Realtek) con un disco duro S
             "único fallo son errores de datos registrados) y los recuentos de uso anónimos, palabra por palabra como en el sitio web. "
             "Instálala encima de la 1.1.2: "
             "tu clave de licencia se conserva.") if WHATSNEW_SRC == HDD["whatsnew"] else HDD["whatsnew"]
-RELEASED = {"December 2026": "diciembre de 2026", "November 2026": "noviembre de 2026", "28-10-2026": "28-10-2026"}
+RELEASED = {"December 2026": "diciembre de 2026", "November 2026": "noviembre de 2026", "28-10-2026": "28-10-2026", "02-01-2027": "02-01-2027"}
 
 
 def price_cards(src):
@@ -554,7 +554,8 @@ PAGES["/memory-card-recovery-software/"] = dict(src="2026-12-17", uk_twin=CARD["
 <p class="intro">Las memorias USB guardan muchos tipos de archivo que la herramienta para tarjetas no busca: hojas de cálculo, presentaciones, archivos comprimidos. Usa <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a>: escanear y previsualizar es gratis.</p>
 <p class="intro">¿El video de la tarjeta no se reproduce después de que la cámara, la cámara de coche o el dron se quedara sin batería? <a href="/guides/repair-corrupted-mp4-video/">Cómo reparar un video MP4 o MOV dañado →</a></p>
 <p class="intro">¿Las fotos recuperadas se ven medio grises o no se abren? <a href="/guides/jpeg-photo-wont-open/">Cómo reparar una foto JPEG →</a> · <a href="/guides/raw-photo-wont-open/">¿Un archivo RAW no se abre? →</a> · <a href="/guides/recovered-photos-wont-open/">¿Las fotos recuperadas no se abren? →</a></p>
-<p class="muted small">Novedades de la {CARD['version']} ({_rel(CARD['released'])}): solo tarjetas de memoria (las memorias USB las cubre Recovery for Hard Drives); el escaneo profundo revisa cada foto de principio a fin y marca con sinceridad las dañadas; nueva pantalla de resultados con filtros y consejos.</p>
+<p class="muted small">Novedades de la {CARD['version']} ({_rel(CARD['released'])}): al detener un escaneo profundo se podían perder los archivos encontrados hasta ese momento; ahora se conservan y aparecen en la lista. Las vistas previas de un escaneo anterior podían seguir cargándose y ralentizar el siguiente; ya está corregido. En el menú de ayuda, la opción para informar de un problema ahora ofrece motivos que puedes marcar y explica cuándo la causa suele estar en los datos de la tarjeta y no en el programa.</p>
+<p class="muted small">Versión 1.1.0 (28-10-2026): solo tarjetas de memoria (las memorias USB las cubre Recovery for Hard Drives); el escaneo profundo revisa cada foto de principio a fin y marca con sinceridad las dañadas; nueva pantalla de resultados con filtros y consejos.</p>
 </div></section>
 {faq_block(CARD_FAQ, "Preguntas")}
 {band("Recupera tus fotos, gratis", "Windows 10 y 11, 64 bits. Sin registro.", dl_card("Descarga gratis"))}

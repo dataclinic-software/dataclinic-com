@@ -33,7 +33,7 @@ WHATSNEW = ("Corrigé : certains boîtiers USB (à puce Realtek) contenant un di
             "dont le seul défaut est d’avoir enregistré des erreurs de données) ainsi que les statistiques d’utilisation anonymes, mot pour mot comme sur le site. "
             "Installez-la simplement par-dessus la version 1.1.2 : "
             "votre clé de licence est conservée.") if WHATSNEW_SRC == HDD["whatsnew"] else HDD["whatsnew"]
-RELEASED = {"December 2026": "décembre 2026", "November 2026": "novembre 2026", "28-10-2026": "28/10/2026"}
+RELEASED = {"December 2026": "décembre 2026", "November 2026": "novembre 2026", "28-10-2026": "28/10/2026", "02-01-2027": "02/01/2027"}
 
 
 def price_cards(src):
@@ -555,7 +555,8 @@ PAGES["/memory-card-recovery-software/"] = dict(src="2026-12-24", uk_twin=CARD["
 <p class="intro">Les clés USB contiennent beaucoup de types de fichiers que le logiciel pour cartes ne recherche pas — tableurs, présentations, archives. Utilisez plutôt <a href="/hard-drive-recovery-software/">Recovery for Hard Drives</a> : analyse et aperçu gratuits.</p>
 <p class="intro">La vidéo de la carte ne se lit plus après une coupure d’alimentation de l’appareil photo, de la dashcam ou du drone ? <a href="/guides/repair-corrupted-mp4-video/">Comment réparer une vidéo MP4 ou MOV endommagée →</a></p>
 <p class="intro">Des photos récupérées à moitié grises, ou qui ne s’ouvrent pas ? <a href="/guides/jpeg-photo-wont-open/">Comment réparer une photo JPEG →</a> · <a href="/guides/raw-photo-wont-open/">Un fichier RAW qui ne s’ouvre pas →</a> · <a href="/guides/recovered-photos-wont-open/">Des photos récupérées qui ne s’ouvrent pas →</a></p>
-<p class="muted small">Nouveautés de la {CARD['version']} ({_rel(CARD['released'])}) : cartes mémoire uniquement (les clés USB relèvent de Recovery for Hard Drives) ; l’analyse approfondie vérifie chaque photo du début à la fin et signale honnêtement celles qui sont endommagées ; nouvel écran de résultats avec filtres et conseils.</p>
+<p class="muted small">Nouveautés de la {CARD['version']} ({_rel(CARD['released'])}) : arrêter une analyse approfondie pouvait faire perdre les fichiers déjà trouvés ; ils sont désormais conservés et affichés dans la liste. Les aperçus d’une analyse précédente pouvaient continuer à se charger et ralentir la suivante ; c’est corrigé. Dans le menu d’aide, le signalement d’un problème propose maintenant des motifs à cocher et explique dans quels cas la cause vient généralement des données de la carte, et non du programme.</p>
+<p class="muted small">Version 1.1.0 (28/10/2026) : cartes mémoire uniquement (les clés USB relèvent de Recovery for Hard Drives) ; l’analyse approfondie vérifie chaque photo du début à la fin et signale honnêtement celles qui sont endommagées ; nouvel écran de résultats avec filtres et conseils.</p>
 </div></section>
 {faq_block(CARD_FAQ, "Questions fréquentes")}
 {band("Récupérez vos photos — gratuitement", "Windows 10 et 11, 64 bits. Sans inscription.", dl_card("Télécharger gratuitement"))}
